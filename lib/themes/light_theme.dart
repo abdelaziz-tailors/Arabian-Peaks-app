@@ -1,15 +1,17 @@
 
+import 'package:arabian_peaks_app/main.dart';
 import 'package:flutter/material.dart';
 
 ThemeData light({Color? primaryColor, Color? secondaryColor}) => ThemeData(
-  fontFamily: 'Alexandria',
-  primaryColor: primaryColor ?? const Color(0xFF1455AC),
+  fontFamily: prefs?.getString('lang') == 'ar' ? 'Cairo' : 'Alexandria',
+  primaryColor: primaryColor ?? const Color(0xFF146AA1),
+  scaffoldBackgroundColor: Color(0xffFCFCFC),
   brightness: Brightness.light,
   highlightColor: Colors.white,
   hintColor: const Color(0xFF9E9E9E),
   splashColor: Colors.transparent,
   colorScheme: ColorScheme.light(
-    primary: const Color(0xFF1455AC),
+    primary: const Color(0xFF146AA1),
     secondary: const Color(0xFF004C8E),
     tertiary: const Color(0xFFF9D4A8),
     tertiaryContainer: const Color(0xFFADC9F3),

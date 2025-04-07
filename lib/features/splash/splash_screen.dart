@@ -1,12 +1,7 @@
-import 'dart:async';
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
-import '../../localization/language_constrants.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'dart:math' as math;
 import 'dart:ui';
-
-import 'package:vector_graphics/vector_graphics.dart';
-
 const _animationDuration = 3000;
 
 const _fadeTransitionStart = 1050.0;
@@ -51,48 +46,6 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
 
-  late StreamSubscription<ConnectivityResult> _onConnectivityChanged;
-  @override
-  void initState() {
-    super.initState();
-    bool firstTime = true;
-    _onConnectivityChanged = Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
-      if(!firstTime) {
-        bool isNotConnected = result != ConnectivityResult.wifi && result != ConnectivityResult.mobile;
-        isNotConnected ? const SizedBox() : ScaffoldMessenger.of(context).hideCurrentSnackBar();
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            backgroundColor: isNotConnected ? Colors.red : Colors.green,
-            duration: Duration(seconds: isNotConnected ? 6000 : 3),
-            content: Text(isNotConnected ? getTranslated('no_connection', context)! : getTranslated('connected', context)!,
-                textAlign: TextAlign.center)));
-        // if(!isNotConnected) {
-        //   _route();
-        // }
-      }
-      firstTime = false;
-    }
-    );
-
-    // _route();
-  }
-  //
-  // @override
-  // void dispose() {
-  //   super.dispose();
-  //   _onConnectivityChanged.cancel();
-  // }
-  //
-  // void _route() {
-  //   Timer(const Duration(seconds: 3), () {
-  //     // if(Provider.of<AuthController>(Get.context!, listen: false).isLoggedIn()){
-  //     //
-  //     //   Navigator.of(Get.context!).pushReplacement(MaterialPageRoute(builder: (BuildContext context) =>  MainScreen()));
-  //     // }else{
-  //     //   Navigator.of(Get.context!).pushReplacement(MaterialPageRoute(builder: (BuildContext context) => const AuthScreen()));
-  //     // }
-  //     Navigator.of(Get.context!).pushReplacement(MaterialPageRoute(builder: (BuildContext context) =>  HomeScreen()));
-  //   });
-  // }
   late final _opacity = Tween<double>(begin: 1, end: 0)
       .chain(
     CurveTween(
@@ -134,14 +87,14 @@ class _Background extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const ColoredBox(
-      color: Color(0xffF5F5F5),
+    return  ColoredBox(
+      color: Color(0xffE3F0FB),
       child: Center(
-        child: VectorGraphic(
-          loader: AssetBytesLoader('assets/svg/logo.svg'),
-          height: 90,
-          width: 90,
-        ),
+        child:
+           Image.asset(
+               height: 150,
+               width: 150,
+               'assets/images/Logo-(10 1.png'),
       ),
     );
   }
@@ -244,8 +197,8 @@ class _ForegroundState extends State<_Foreground> {
               progress: _frontTrackProgress,
               expansion: _frontTrackHeadExpansion,
             ),
-            child: VectorGraphic(
-              loader: AssetBytesLoader('assets/svg/logo.svg'),
+            child: SvgPicture.asset(
+              'assets/svg/logo.svg',
               height: 90,
               width: 90,
             ),
@@ -360,44 +313,6 @@ class _Delegate extends SingleChildLayoutDelegate {
         oldDelegate.expansion != expansion;
   }
 }
-
-class _CirclePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final side = size.shortestSide;
-
-    final circlePaint = Paint()
-      ..style = PaintingStyle.fill
-      ..color = const Color(0xFF3279C5);
-
-    canvas.drawCircle(
-      Offset(side * 0.5, side * 0.5),
-      side * 0.5,
-      circlePaint,
-    );
-
-    final arrowPath = Path()
-      ..moveTo(side * 0.7156863, side * 0.4648235)
-      ..lineTo(side * 0.5, side * 0.2529510)
-      ..lineTo(side * 0.2843137, side * 0.4648235)
-      ..moveTo(side * 0.5, side * 0.7470392)
-      ..lineTo(side * 0.5, side * 0.2745098);
-
-    final arrowPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..color = const Color(0xFF1C395E)
-      ..strokeJoin = StrokeJoin.round
-      ..strokeWidth = side / 15 - 2.8;
-
-    canvas.drawPath(arrowPath, arrowPaint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) {
-    return true;
-  }
-}
-
 class _Track {
   const _Track._({
     required this.path,

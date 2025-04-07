@@ -1,43 +1,123 @@
 #!/bin/bash
 
 FEATURE_NAME=$1
+CAP_FEATURE_NAME=$(echo "$FEATURE_NAME" | awk '{print toupper(substr($0,1,1)) substr($0,2)}')
+FEATURE_PATH="lib/features/$FEATURE_NAME"
 
 # Create the feature folder structure
-mkdir -p lib/features/$FEATURE_NAME/{screens,widgets,domain/{models,domain,services},controller}
+mkdir -p $FEATURE_PATH/{screens,widgets,domain/{models,domain,services},controller}
 
 # Create necessary files
-touch lib/features/$FEATURE_NAME/screens/${FEATURE_NAME}_screen.dart
-touch lib/features/$FEATURE_NAME/widgets/.gitkeep
-touch lib/features/$FEATURE_NAME/domain/models/model.dart
-touch lib/features/$FEATURE_NAME/domain/domain/${FEATURE_NAME}_repo.dart
-touch lib/features/$FEATURE_NAME/domain/domain/${FEATURE_NAME}_repo_interface.dart
-touch lib/features/$FEATURE_NAME/domain/services/${FEATURE_NAME}_service.dart
-touch lib/features/$FEATURE_NAME/domain/services/${FEATURE_NAME}_service_interface.dart
-touch lib/features/$FEATURE_NAME/controller/${FEATURE_NAME}_controller.dart
+touch $FEATURE_PATH/screens/${FEATURE_NAME}_screen.dart
+touch $FEATURE_PATH/widgets/.gitkeep
+touch $FEATURE_PATH/domain/models/model.dart
+touch $FEATURE_PATH/domain/domain/${FEATURE_NAME}_repo.dart
+touch $FEATURE_PATH/domain/domain/${FEATURE_NAME}_repo_interface.dart
+touch $FEATURE_PATH/domain/services/${FEATURE_NAME}_service.dart
+touch $FEATURE_PATH/domain/services/${FEATURE_NAME}_service_interface.dart
+touch $FEATURE_PATH/controller/${FEATURE_NAME}_controller.dart
 
-# Add imports to each of the files
+# Add default content to each file
 
-# Add import to _screen.dart
-echo "import 'package:flutter/material.dart';" > lib/features/$FEATURE_NAME/screens/${FEATURE_NAME}_screen.dart
+# Screen file
+cat <<EOF > $FEATURE_PATH/screens/${FEATURE_NAME}_screen.dart
+import 'package:flutter/material.dart';
 
-# Add import to _controller.dart
-echo "import 'package:flutter/material.dart';" > lib/features/$FEATURE_NAME/controller/${FEATURE_NAME}_controller.dart
-echo "import 'package:provider/provider.dart';" >> lib/features/$FEATURE_NAME/controller/${FEATURE_NAME}_controller.dart
-echo "import 'package:your_project_name/features/$FEATURE_NAME/domain/services/${FEATURE_NAME}_service.dart';" >> lib/features/$FEATURE_NAME/controller/${FEATURE_NAME}_controller.dart
+class ${CAP_FEATURE_NAME}Screen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('${CAP_FEATURE_NAME} Screen')),
+      body: Center(child: Text('Welcome to ${CAP_FEATURE_NAME} Screen!')),
+    );
+  }
+}
+EOF
 
-# Add imports to _repo_interface.dart
-echo "import '../../../../data/models/api_response.dart';" > lib/features/$FEATURE_NAME/domain/domain/${FEATURE_NAME}_repo_interface.dart
-echo "import '../../../../interfaces/repo_interface.dart';" >> lib/features/$FEATURE_NAME/domain/domain/${FEATURE_NAME}_repo_interface.dart
+# Controller file
+cat <<EOF > $FEATURE_PATH/controller/${FEATURE_NAME}_controller.dart
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../domain/domain/${FEATURE_NAME}_repo_interface.dart';
 
-# Add imports to _repo.dart
-echo "import 'package:your_project_name/features/$FEATURE_NAME/domain/domain/${FEATURE_NAME}_repo_interface.dart';" > lib/features/$FEATURE_NAME/domain/domain/${FEATURE_NAME}_repo.dart
+import '../domain/services/${FEATURE_NAME}_repo_interface_service.dart';
 
-# Add imports to _service.dart
-echo "import 'package:your_project_name/features/$FEATURE_NAME/domain/domain/${FEATURE_NAME}_repo_interface.dart';" > lib/features/$FEATURE_NAME/domain/services/${FEATURE_NAME}_service.dart
-echo "import 'package:your_project_name/features/$FEATURE_NAME/domain/services/${FEATURE_NAME}_service_interface.dart';" >> lib/features/$FEATURE_NAME/domain/services/${FEATURE_NAME}_service.dart
+class ${CAP_FEATURE_NAME}Controller with ChangeNotifier {
+  final ${CAP_FEATURE_NAME}RepositoryInterface repositoryInterface;
 
-# Add imports to _service_interface.dart
-echo "import '../../../../data/models/api_response.dart';" > lib/features/$FEATURE_NAME/domain/services/${FEATURE_NAME}_service_interface.dart
+  ${CAP_FEATURE_NAME}Controller({required this.repositoryInterface});
+}
+EOF
 
-# Add a success message
-echo "Feature '$FEATURE_NAME' created successfully! 🚀"
+# Repository Interface file
+cat <<EOF > $FEATURE_PATH/domain/domain/${FEATURE_NAME}_repo_interface.dart
+import '../../../../data/models/api_response.dart';
+
+abstract class ${CAP_FEATURE_NAME}RepositoryInterface {
+  Future<ApiResponse> fetchData();
+}
+EOF
+
+# Repository Implementation file
+cat <<EOF > $FEATURE_PATH/domain/domain/${FEATURE_NAME}_repo.dart
+import 'package:dio/dio.dart';
+import '../../../../data/datasource/remote/dio/dio_client.dart';
+import '../../../../data/datasource/remote/exception/api_error_handler.dart';
+import '../../../../data/models/api_response.dart';
+import '${CAP_FEATURE_NAME}_repo_interface.dart';
+
+class ${CAP_FEATURE_NAME}Repository implements ${CAP_FEATURE_NAME}RepositoryInterface {
+  final DioClient? dioClient;
+  ${CAP_FEATURE_NAME}Repository({required this.dioClient});
+
+  @override
+    Future<ApiResponse> fetchData() async {
+      try {
+        Response response = await dioClient!.get('');
+        return ApiResponse.withSuccess(response);
+      } catch (e) {
+        return ApiResponse.withError(ApiErrorHandler.getMessage(e));
+      }
+    }
+}
+EOF
+
+# Service Interface file
+cat <<EOF > $FEATURE_PATH/domain/services/${FEATURE_NAME}_service_interface.dart
+import '../../../../data/models/api_response.dart';
+
+abstract class ${CAP_FEATURE_NAME}ServiceInterface {
+  Future<ApiResponse> fetchData();
+}
+EOF
+
+# Service Implementation file
+cat <<EOF > $FEATURE_PATH/domain/services/${FEATURE_NAME}_service.dart
+import '${FEATURE_NAME}_service_interface.dart';
+import '../domain/${FEATURE_NAME}_repo_interface.dart';
+import '../../../../data/models/api_response.dart';
+
+class ${CAP_FEATURE_NAME}Service implements ${CAP_FEATURE_NAME}ServiceInterface {
+  final ${CAP_FEATURE_NAME}RepositoryInterface repository;
+
+  ${CAP_FEATURE_NAME}Service({required this.repository});
+
+  @override
+  Future<ApiResponse> fetchData() async {
+    return repository.fetchData();
+  }
+}
+EOF
+
+# Model file
+cat <<EOF > $FEATURE_PATH/domain/models/model.dart
+class ${CAP_FEATURE_NAME}Model {
+  final int id;
+  final String name;
+
+  ${CAP_FEATURE_NAME}Model({required this.id, required this.name});
+}
+EOF
+
+# Confirmation message
+echo "Feature '$FEATURE_NAME' created successfully with default content! 🚀"

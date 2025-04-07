@@ -1,9 +1,15 @@
-import 'package:arabian_peaks_app/features/home/screens/home_screen.dart';
+import 'package:arabian_peaks_app/app.dart';
+import 'package:arabian_peaks_app/features/home/widgets/bottom_nav_bar.dart';
+import 'package:arabian_peaks_app/features/onboarding/screens/get_started_screen.dart';
+import 'package:arabian_peaks_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:arabian_peaks_app/features/splash/splash_screen.dart';
+import 'package:arabian_peaks_app/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 import 'app_data.dart';
+import 'features/auth/controller/auth_controller.dart';
 
 
 class AppLoader extends StatefulWidget {
@@ -22,16 +28,22 @@ class _AppLoaderState extends State<AppLoader>
   late final _controller = SplashScreen.createController(this);
 
   Future<void>? _loader;
+  bool? firstTime;
+  bool? Onboarding;
+  bool? token;
 
   @override
   void initState() {
     super.initState();
-
     _controller.addStatusListener(
           (AnimationStatus status) {
         _isSplashScreenVisible.value = !status.isCompleted;
       },
     );
+  }
+  void fcm() async{
+    await Provider.of<AuthController>(context, listen: false).updateToken(context);
+
   }
 
   @override
@@ -57,6 +69,9 @@ class _AppLoaderState extends State<AppLoader>
     SchedulerBinding.instance.addPostFrameCallback((_) {
       _controller.forward().ignore();
     });
+    prefs?.getBool('firstTime') == null? firstTime= false :  firstTime = true ;
+    prefs?.getBool('Onboarding') == null? Onboarding= false :  Onboarding = true ;
+    prefs?.getString('token') == null? token= false :  token = true ;
   }
 
   @override
@@ -76,10 +91,13 @@ class _AppLoaderState extends State<AppLoader>
               builder: (context, data, _) {
                 if (data == null) {
                   return const SizedBox.shrink();
-                }
-
-                return HomeScreen();
-              },
+                }else {
+                 return firstTime! ?
+                 Onboarding! ? token != null ? BottomNavBar()
+                     : GetStartedScreen() :
+                 OnboardingScreen()
+                :  App(data: data) ;
+                }},
             ),
             ValueListenableBuilder(
               valueListenable: _isSplashScreenVisible,

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../main.dart';
+
 ThemeData dark = ThemeData(
-  fontFamily: 'Alexandria',
+  fontFamily: prefs?.getString('lang') == 'ar' ? 'Cairo' : 'Alexandria',
   primaryColor: const Color(0xFF1455AC),
   brightness: Brightness.dark,
   highlightColor: const Color(0xFF252525),

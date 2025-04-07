@@ -1,0 +1,62 @@
+import 'package:arabian_peaks_app/utils/custom_themes.dart';
+import 'package:flutter/material.dart';
+
+import 'package:flutter_svg/svg.dart';
+
+import '../../../shared/widgets/arrow_back_widget.dart';
+
+class CustomProfileOption extends StatelessWidget {
+  CustomProfileOption(
+      {super.key,
+      required this.title,
+      this.ontap,
+      required this.image,
+      this.showicon,
+      this.showimgae});
+  final String title;
+  final String image;
+
+  final bool? showicon;
+  final bool? showimgae;
+
+  void Function()? ontap;
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: ontap,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 14),
+            child: Row(
+              spacing: 20,
+              children: [
+                showimgae ?? true ? SvgPicture.asset(image) : Container(),
+                Text(
+                  title,
+                  style: TextStyles().getSupTitleStyle().copyWith(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.black),
+                ),
+              ],
+            ),
+          ),
+          showicon ?? true
+              ?  Padding(
+                padding: EdgeInsetsDirectional.only(
+                  end: 10
+                ),
+                child: ArrowBackWidget(
+                            width: 24,
+                height: 24,
+                icon: 'assets/svg/arrow_right.svg'
+                          ),
+              )
+              : Container(),
+        ],
+      ),
+    );
+  }
+}

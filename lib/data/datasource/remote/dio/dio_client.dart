@@ -31,7 +31,7 @@ class DioClient {
         'Content-Type': 'application/json; charset=UTF-8',
         'Authorization': 'Bearer $token',
         'Accept': 'application/json',
-        AppConstants.langKey : countryCode == 'US' ? 'en' : countryCode!.toLowerCase(),
+        AppConstants.lang : countryCode == 'US' ? 'en' : countryCode!.toLowerCase(),
       };
 
     dio!.interceptors.add(loggingInterceptor);
@@ -45,7 +45,7 @@ class DioClient {
     dio!.options.headers = {
       'Content-Type': 'application/json; charset=UTF-8',
       'Authorization': 'Bearer $token',
-      AppConstants.langKey: countryCode,
+      AppConstants.lang: countryCode,
     };
   }
 

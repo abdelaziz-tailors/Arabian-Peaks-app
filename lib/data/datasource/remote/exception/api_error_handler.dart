@@ -1,10 +1,12 @@
 import 'dart:developer';
 
-import 'package:arabian_peaks_app/features/auth/screens/auth_screen.dart';
+import 'package:arabian_peaks_app/features/auth/screens/login_screen.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../localization/language_constrants.dart';
 import '../../../../main.dart';
+import '../../../../shared/widgets/show_custom_snakbar_widget.dart';
 import '../../../models/error_response.dart';
 
 class ApiErrorHandler {
@@ -17,24 +19,26 @@ class ApiErrorHandler {
       switch (error.type) {
         case DioExceptionType.connectionError:
           log("⚠️ مشكلة في الاتصال: ${error.message}");
-          errorDescription = "لا يوجد اتصال بالإنترنت.";
+          errorDescription = showCustomSnackBar(getTranslated('no_internet_connection', Get.context!),isError: true, Get.context!);
           break;
 
         case DioExceptionType.connectionTimeout:
-          errorDescription = "⏳ انتهت مهلة الاتصال بالسيرفر.";
+          errorDescription = showCustomSnackBar(getTranslated('connection_time_out', Get.context!),isError: true, Get.context!);
           break;
 
         case DioExceptionType.receiveTimeout:
-          errorDescription = "⏳ انتهت مهلة استقبال البيانات.";
+          errorDescription = showCustomSnackBar(getTranslated('receive_timeout', Get.context!),isError: true, Get.context!);
           break;
 
         case DioExceptionType.sendTimeout:
-          errorDescription = "⏳ انتهت مهلة إرسال البيانات.";
+          errorDescription = showCustomSnackBar(getTranslated('send_timeout', Get.context!),isError: true, Get.context!);
           break;
 
         case DioExceptionType.badResponse:
           log("📌 خطأ في الاستجابة: ${error.response?.data}");
-
+          if(error.response?.statusCode == 401){
+            Navigator.pushAndRemoveUntil( Get.context!, MaterialPageRoute(builder: (context) => LoginScreen()), (route) => false, );
+          }
           if (error.response != null && error.response?.data is Map<String, dynamic>) {
             final responseData = error.response?.data;
             final message = responseData?['message'];
@@ -44,22 +48,22 @@ class ApiErrorHandler {
               ErrorResponse errorResponse = ErrorResponse.fromJson(responseData);
               errorDescription = errorResponse.errors?.username?.first ?? "حدث خطأ غير متوقع";
             } else {
-              errorDescription = "❌ خطأ في الطلب - كود الحالة: ${error.response?.statusCode}";
+              errorDescription = showCustomSnackBar(getTranslated('request_error_status_code', Get.context!),isError: true, Get.context!);
             }
             if (error.response?.statusCode == 404){
-              Navigator.pushAndRemoveUntil( Get.context!, MaterialPageRoute(builder: (context) => const AuthScreen()), (route) => false, );
+              Navigator.pushAndRemoveUntil( Get.context!, MaterialPageRoute(builder: (context) => LoginScreen()), (route) => false, );
             }
           } else {
-            errorDescription = "❌ خطأ غير معروف في الاستجابة.";
+            errorDescription = showCustomSnackBar(getTranslated('unknown_response_error', Get.context!),isError: true, Get.context!);
           }
           break;
 
         case DioExceptionType.unknown:
-          errorDescription = "❌ حدث خطأ غير معروف أثناء الاتصال.";
+          errorDescription = showCustomSnackBar(getTranslated('unknown_connection_error', Get.context!),isError: true, Get.context!);
           break;
 
         default:
-          errorDescription = "⚠️ خطأ غير معروف: ${error.message}";
+          errorDescription = showCustomSnackBar(getTranslated('unknown_error', Get.context!),isError: true, Get.context!);
           break;
       }
     } else {

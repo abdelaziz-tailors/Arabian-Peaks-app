@@ -1,0 +1,205 @@
+import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/utils/images.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
+import '../../../localization/language_constrants.dart';
+import '../../../shared/component/button/custom_button.dart';
+import '../../../utils/custom_themes.dart';
+import '../../../utils/flutter_toast.dart';
+import '../../reserve/screens/reserve_screen.dart';
+import '../../wishlist/controller/wishlist_controller.dart';
+import '../domain/models/recommended_boats.dart';
+class RecommendedBoatsItem extends StatelessWidget {
+  final RecommendedBoats recommendedBoats;
+  const RecommendedBoatsItem({super.key, required this.recommendedBoats});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        recommendedBoats.port!.name != null ?
+        Navigator.push(context, PageRouteBuilder(
+            pageBuilder: (context, animation, secondaryAnimation) {
+              return ReserveScreen(
+                isUpdate: false,
+
+                boatName: recommendedBoats.name??'',
+                id: "${recommendedBoats.id}",
+                boatId: "${recommendedBoats.id}",
+                checkIn:'',
+                checkOut: '',
+                hours: '',
+                passengers: '',
+                location: '',
+                port: recommendedBoats.port?.name??'',
+              );
+            },
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) {
+              const begin = 1.2;
+              const end = 1.0;
+              const curve = Curves.fastEaseInToSlowEaseOut;
+              var tween = Tween(begin: begin, end: end)
+                  .chain(CurveTween(curve: curve));
+              var scaleAnimation = animation.drive(tween);
+
+              return ScaleTransition(scale: scaleAnimation, child: child);
+            }
+        )) :
+        FlutterToast.showToast('Port not available',type: ToastType.warning);
+      },
+
+      child: _buildCard(context,recommendedBoats),
+    );
+  }
+  Widget _buildCard(context,RecommendedBoats recommendedBoats) {
+    return Card(
+      child: Container(
+        padding: EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: Colors.white,
+        ),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: CachedNetworkImage(
+                imageUrl: recommendedBoats.photos?[0]??'',
+                placeholder: (context, url) => Shimmer.fromColors(
+                  baseColor: Colors.grey[300]!,
+                  highlightColor: Colors.grey[100]!,
+                  child: Container(
+                    height: 150,
+                    width: 120,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                errorWidget: (context, url, error) =>
+                    Image.asset('assets/images/3793096.jpg'),
+                height: 150,
+                width: 120,
+                fit: BoxFit.cover,
+              ),
+            ),
+            SizedBox(width: 8),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  recommendedBoats.name??'',
+                  style: TextStyles().getTitleStyle().copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: ColorResources.primaryColor2700,
+                    fontSize: 16,
+                  ),
+                ),
+                Row(
+                  spacing: 4,
+                  children: [
+                    Text(
+                      recommendedBoats.boatShape??'',
+                      style: TextStyles().getTitleStyle().copyWith(
+                        fontWeight: FontWeight.w300,
+      
+                        fontSize: 16,
+                      ),
+                    ),
+                    Container(
+                      width: 4,
+                      height: 4,
+                      decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color:ColorResources.primaryColor2700
+                      ),
+                    ),
+                    Text('${recommendedBoats.passengersCapacity??''} ${getTranslated('passenger', context)}',
+                        style: TextStyles().getTitleStyle().copyWith(
+                            fontWeight: FontWeight.w300)),
+                  ],
+                ),
+                SizedBox(
+                  width: 125,
+                  child: Text('${recommendedBoats.locations!.isNotEmpty?
+                  recommendedBoats.locations![0].title : ''}',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyles().getTitleStyle().copyWith(
+                      fontWeight: FontWeight.w300,
+      
+                      fontSize: 16,
+                    ),
+                  ),
+                ),
+                SizedBox(height: 12),
+                SizedBox(
+                  width: 156,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: CustomButton(
+                          onTap: () {
+                            Navigator.push(context, PageRouteBuilder(
+                              pageBuilder: (context, animation, secondaryAnimation) {
+                                return ReserveScreen(
+                                  isUpdate: false,
+      
+                                  boatName: recommendedBoats.name??'',
+                                  id: "${recommendedBoats.id}",
+                                  boatId: "${recommendedBoats.id}",
+                                  checkIn:'',
+                                  checkOut: '',
+                                  hours: '',
+                                  passengers: '',
+                                  location: '',
+                                  port: recommendedBoats.port?.name??'',
+                                );
+                              },
+                              transitionsBuilder:
+                                  (context, animation, secondaryAnimation, child) {
+                                const begin = 1.2;
+                                const end = 1.0;
+                                const curve = Curves.fastEaseInToSlowEaseOut;
+                                var tween = Tween(begin: begin, end: end)
+                                    .chain(CurveTween(curve: curve));
+                                var scaleAnimation = animation.drive(tween);
+      
+                                return ScaleTransition(scale: scaleAnimation, child: child);
+                              }
+                            ));
+                          },
+                          title: '${getTranslated("reserve", context)}',
+                          color: ColorResources.primaryColor2700,
+                        ),
+                      ),
+                      SizedBox(width: 8),
+                      GestureDetector(
+                        onTap: () {
+                          final wishlist = Provider.of<WishlistController>(context, listen: false);
+                          wishlist.wishlistToggle(context, recommendedBoats);                        },
+                        child: SvgPicture.asset(
+                          height: 24,
+                          width: 24,
+                          recommendedBoats.isFavourite! ? 'assets/svg/fav.svg' : Images.hearticonsvg,
+                          color: recommendedBoats.isFavourite! ? null : Colors.black,
+                        ),
+                      )
+      
+                    ],
+                  ),
+                )
+              ],
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+}

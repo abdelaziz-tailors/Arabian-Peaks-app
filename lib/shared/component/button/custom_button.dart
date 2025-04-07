@@ -1,8 +1,11 @@
 
+import 'package:arabian_peaks_app/utils/colors.dart';
 import 'package:flutter/material.dart';
 
-import '../../../utils/size_utils.dart';
+import '../../../utils/custom_themes.dart';
 import '../animation/ tap_effect. dart.dart';
+import '../loading_spinner. dart.dart';
+import '../svg_icon.dart';
 
 class CustomButton extends StatelessWidget {
   final VoidCallback _onTap;
@@ -70,13 +73,13 @@ class CustomButton extends StatelessWidget {
       data: ThemeData(),
       child: SizedBox(
         width: _width ?? MediaQuery.of(context).size.width,
-        height: (_height ?? 50),
+        height: (_height ?? 48),
         child: TapEffect(
           isClickable: !_loading,
           onClick: _loading ? null : _onTap,
           child: MaterialButton(
-            height: _height ?? 50,
-            color: _isOutlined ? Colors.transparent : (_color ?? Colors.white),
+            height: _height ?? 48,
+            color: _isOutlined ? Colors.transparent : (_color ?? ColorResources.primaryColor2700),
             highlightElevation: 0,
             onPressed: _loading ? () {} : _onTap,
             padding: !_widerPadding
@@ -86,14 +89,14 @@ class CustomButton extends StatelessWidget {
             shape: _isRounded
                 ? RoundedRectangleBorder(
                 borderRadius:
-                BorderRadius.circular(_buttonRadius ?? AppSize.s12),
+                BorderRadius.circular(_buttonRadius ?? 12),
                 side: BorderSide(
                   color: _borderColor ?? Colors.transparent,
                   width: 1.0,
                 ))
                 : RoundedRectangleBorder(
               borderRadius:
-              BorderRadius.circular(_buttonRadius ?? AppSize.s12),
+              BorderRadius.circular(_buttonRadius ?? 12),
               side: BorderSide(
                 color: Colors.grey.shade300,
                 width: 1.0,
@@ -115,16 +118,16 @@ class CustomButton extends StatelessWidget {
                       ? const SizedBox()
                       : Padding(
                     padding:
-                    EdgeInsets.symmetric(horizontal: 8.w),
+                    EdgeInsets.symmetric(horizontal: 8),
                     child: SVGIcon(
                       _icon ?? '',
-                      width: 24.w,
-                      height: 24.h,
+                      width: 24,
+                      height: 24,
                       color: _iconColor,
                     ),
                   ),
                   SizedBox(
-                    width: 6.w,
+                    width: 6,
                   ),
                   Text(
                     _title,

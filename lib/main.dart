@@ -1,14 +1,32 @@
 import "package:arabian_peaks_app/app_loader.dart";
-import "package:arabian_peaks_app/features/splash/splash_screen.dart";
+import "package:arabian_peaks_app/features/auth/controller/auth_controller.dart";
+import "package:arabian_peaks_app/features/boat_details/controller/boat_details_controller.dart";
+import "package:arabian_peaks_app/features/boats/controller/boats_controller.dart";
+import "package:arabian_peaks_app/features/booking/controller/booking_controller.dart";
+import "package:arabian_peaks_app/features/company/controller/company_controller.dart";
+import "package:arabian_peaks_app/features/department/controller/department_controller.dart";
+import "package:arabian_peaks_app/features/employees/controller/employees_controller.dart";
+import "package:arabian_peaks_app/features/home/controller/home_controller.dart";
+import "package:arabian_peaks_app/features/notification/controller/notification_controller.dart";
+import "package:arabian_peaks_app/features/passenger/controller/passenger_controller.dart";
+import "package:arabian_peaks_app/features/profile/controller/profile_controller.dart";
+import "package:arabian_peaks_app/features/reserve/controller/reserve_controller.dart";
+import "package:arabian_peaks_app/shared/widgets/country/controller/country_controller.dart";
+import "package:arabian_peaks_app/shared/widgets/time_picker/date_time_provider.dart";
+import "package:firebase_core/firebase_core.dart";
 import "package:flutter/material.dart";
 import "dart:io";
 import "package:flutter_localizations/flutter_localizations.dart";
 import "package:firebase_messaging/firebase_messaging.dart";
 import "package:flutter_local_notifications/flutter_local_notifications.dart";
+import 'package:hive_flutter/hive_flutter.dart';
 import "package:permission_handler/permission_handler.dart";
 import "package:provider/provider.dart";
 import "package:shared_preferences/shared_preferences.dart";
 import "di_container.dart" as di;
+import "features/company/domain/models/region_model.dart";
+import "features/search/controller/search_controller.dart";
+import "features/wishlist/controller/wishlist_controller.dart";
 import "localization/app_localization.dart";
 import "localization/controllers/localization_controller.dart";
 import "notification/my_notification.dart";
@@ -43,23 +61,48 @@ Future<void> requestNotificationPermission() async {
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   prefs = await SharedPreferences.getInstance();
-
-  // await Firebase.initializeApp();
-
+  await Hive.initFlutter();
+  Hive.registerAdapter(RegionModelAdapter());
+  await Hive.openBox<RegionModel>('regionsBox');
+  if(Firebase.apps.isEmpty){
+    if(Platform.isAndroid){
+      await Firebase.initializeApp(options: const FirebaseOptions(
+          apiKey: "AIzaSyAFvpUtqMR5rvtNgz8BN8SFt5_1YawRjtw",
+          projectId: "1:559392514748:android:bcf3e35b25b26aa23266b9",
+          messagingSenderId: "559392514748",
+          appId: "arabian-peaks"
+      ));
+    }else{
+      await Firebase.initializeApp();
+    }
+  }
   await di.init();
-  // await requestNotificationPermission();
-
+  await requestNotificationPermission();
   if (await Permission.notification.isDenied) {
     await Permission.notification.request();
   }
-
   await MyNotification.initialize(flutterLocalNotificationsPlugin);
   FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
-
   runApp(MultiProvider(
     providers: [
       ChangeNotifierProvider(create: (context) => di.sl<ThemeController>()),
       ChangeNotifierProvider(create: (context) => di.sl<LocalizationController>()),
+      ChangeNotifierProvider(create: (context) => di.sl<AuthController>()),
+      ChangeNotifierProvider(create: (context) => di.sl<ProfileController>()),
+      ChangeNotifierProvider(create: (context) => di.sl<HomeController>()),
+      ChangeNotifierProvider(create: (context) => di.sl<BoatsController>()),
+      ChangeNotifierProvider(create: (context) => di.sl<SearchResultsController>()),
+      ChangeNotifierProvider(create: (context) => di.sl<CountryController>()),
+      ChangeNotifierProvider(create: (context) => di.sl<CompanyController>()),
+      ChangeNotifierProvider(create: (context) => di.sl<WishlistController>()),
+      ChangeNotifierProvider(create: (context) => di.sl<BoatDetailsController>()),
+      ChangeNotifierProvider(create: (context) => di.sl<ReserveController>()),
+      ChangeNotifierProvider(create: (context) => di.sl<PassengerController>()),
+      ChangeNotifierProvider(create: (context) => di.sl<BookingController>()),
+      ChangeNotifierProvider(create: (context) => di.sl<DepartmentController>()),
+      ChangeNotifierProvider(create: (context) => di.sl<EmployeesController>()),
+      ChangeNotifierProvider(create: (context) => di.sl<NotificationController>()),
+      ChangeNotifierProvider(create: (context) => di.sl<DateTimeProvider>()),
     ],
     child: const MyApp(),
   ));

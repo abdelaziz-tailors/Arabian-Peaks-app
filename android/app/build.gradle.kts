@@ -1,8 +1,9 @@
 plugins {
     id("com.android.application")
     id("kotlin-android")
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    id("com.google.gms.google-services") version "4.3.15"
+
 }
 
 android {
@@ -16,13 +17,13 @@ android {
         jvmTarget = "17"
     }
 
-    namespace = "com.example.arabian_peaks_app"
+    namespace = "com.arabian_peaks.arabian_peaks_app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.arabian_peaks_app"
+        applicationId = "com.arabian_peaks.arabian_peaks_app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

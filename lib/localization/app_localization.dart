@@ -24,7 +24,6 @@ class AppLocalization {
   }
 
   String? translate(String? key) {
-    throwIf(_localizedValues[key] == null, 'key [$key] is missing');
     return _localizedValues[key!];
   }
 

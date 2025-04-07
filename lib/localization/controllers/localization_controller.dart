@@ -1,17 +1,14 @@
+import 'package:arabian_peaks_app/main.dart';
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import '../../data/datasource/remote/dio/dio_client.dart';
 import '../../utils/app_constants.dart';
 
 class LocalizationController extends ChangeNotifier {
-  final SharedPreferences? sharedPreferences;
-  final DioClient? dioClient;
-
-  LocalizationController({required this.sharedPreferences, required this.dioClient}) {
+  final DioClient dioClient;
+  LocalizationController({required this.dioClient}) {
     _loadCurrentLanguage();
   }
-
-  Locale _locale = Locale(AppConstants.languages[0].languageCode!, AppConstants.languages[0].countryCode);
+  Locale _locale = Locale(prefs?.getString('lang')??'en');
   bool _isLtr = true;
   int? _languageIndex;
 
@@ -19,12 +16,16 @@ class LocalizationController extends ChangeNotifier {
   bool get isLtr => _isLtr;
   int? get languageIndex => _languageIndex;
 
-  void setLanguage(Locale locale) {
+  void updateHeader(countryCode) {
+    var token = prefs?.getString('token');
+    dioClient.updateHeader(token, countryCode);
+  }
+
+  void setLanguage(Locale locale, countryCode) {
     _locale = locale;
     _isLtr = _locale.languageCode != 'ar';
-    dioClient!.updateHeader(null, locale.countryCode);
-    for(int index=0; index<AppConstants.languages.length; index++) {
-      if(AppConstants.languages[index].languageCode == locale.languageCode) {
+    for (int index = 0; index < AppConstants.languages.length; index++) {
+      if (AppConstants.languages[index].languageCode == locale.languageCode) {
         _languageIndex = index;
         break;
       }
@@ -34,11 +35,10 @@ class LocalizationController extends ChangeNotifier {
   }
 
   _loadCurrentLanguage() async {
-    _locale = Locale(sharedPreferences!.getString(AppConstants.languageCode) ?? AppConstants.languages[0].languageCode!,
-        sharedPreferences!.getString(AppConstants.countryCode) ?? AppConstants.languages[0].countryCode);
+    _locale = Locale(prefs?.getString('lang')??'en');
     _isLtr = _locale.languageCode != 'ar';
-    for(int index=0; index<AppConstants.languages.length; index++) {
-      if(AppConstants.languages[index].languageCode == locale.languageCode) {
+    for (int index = 0; index < AppConstants.languages.length; index++) {
+      if (AppConstants.languages[index].languageCode == locale.languageCode) {
         _languageIndex = index;
         break;
       }
@@ -47,11 +47,12 @@ class LocalizationController extends ChangeNotifier {
   }
 
   _saveLanguage(Locale locale) async {
-    sharedPreferences!.setString(AppConstants.languageCode, locale.languageCode);
-    sharedPreferences!.setString(AppConstants.countryCode, locale.countryCode!);
+    prefs!.setString(AppConstants.languageCode, locale.languageCode);
+    prefs!.setString(AppConstants.countryCode, locale.countryCode ?? 'en');
+    prefs!.setString(AppConstants.lang, locale.languageCode ?? 'en');
   }
 
   String? getCurrentLanguage() {
-    return sharedPreferences!.getString(AppConstants.countryCode) ?? "US";
+    return prefs!.getString(AppConstants.countryCode) ?? "US";
   }
 }

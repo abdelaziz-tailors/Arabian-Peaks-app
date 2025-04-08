@@ -170,7 +170,7 @@ class _CountriesDropdownState extends State<CountriesDropdown> {
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.2),
+              color: Colors.black.withOpacity(0.1),
               offset: Offset(0, 4), // ظل من الأسفل
               blurRadius: 4,
               spreadRadius: 0,
@@ -179,7 +179,7 @@ class _CountriesDropdownState extends State<CountriesDropdown> {
         ),
         child: Row(
           children: [
-            Text(
+             Text(
               selectedCountry?.title ??
                   widget.country ??
                   '${getTranslated('select_your_country', context)}',

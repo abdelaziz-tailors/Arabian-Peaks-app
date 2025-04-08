@@ -32,7 +32,7 @@ class LogOutConfirmationDialogWidget extends StatelessWidget {
                       isDelete ? Dimensions.paddingSizeDefault : Dimensions.paddingSizeLarge, 0
                   ),
                   child: Text('Do you want to exit the application?',
-                      style: textRegular.copyWith(fontSize: Dimensions.fontSizeDefault ),
+                      style: TextStyles().getSupDescriptionStyle().copyWith(fontSize: Dimensions.fontSizeDefault ),
                       textAlign: TextAlign.center),
                 ),
                 SizedBox(height: 80,

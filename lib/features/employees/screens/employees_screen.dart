@@ -16,7 +16,7 @@ class EmployeesScreen extends StatelessWidget {
     return Scaffold(
       appBar: CustomAppBar(
         showIcon: true,
-        title: getTranslated('Employees', context),
+        title: getTranslated('employees', context),
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(
@@ -57,7 +57,7 @@ class EmployeesScreen extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const Icon(Icons.add, color: Colors.blue),
-                            Text("Add New Employee",
+                            Text("${getTranslated('add_new_employee', context)}",
                                 style: TextStyles().getRegularStyle().copyWith(
                                     color: ColorResources.primaryColor2700)),
                           ],
@@ -68,7 +68,7 @@ class EmployeesScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 16),
                 CustomButton(
-                  title: 'Cancel',
+                  title: '${getTranslated('cancel', context)}',
                   textColor: Colors.white,
                   color: ColorResources.primaryColor2700,
                   onTap: () {

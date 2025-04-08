@@ -3,16 +3,20 @@ import 'package:flutter/material.dart';
 import '../../main.dart';
 
 class FontConstants {
-  static String fontFamilyBold = prefs?.getString('lang')=='ar'?'Cairo':'Alexandria';
-  static  String fontFamilyRegular = prefs?.getString('lang')=='ar'?'Cairo':'Alexandria';
+  static String getFontFamily(String? langCode) {
+    return langCode == 'ar' ? 'Tajawal' : 'Alexandria';
+  }
 }
+
 
 class FontWeightManager {
   static const FontWeight extraBold = FontWeight.w900;
   static const FontWeight bold = FontWeight.w800;
   static const FontWeight medium = FontWeight.w700;
   static const FontWeight regular = FontWeight.w600;
+  static const FontWeight semiRegular = FontWeight.w500;
   static const FontWeight light = FontWeight.w400;
+  static const FontWeight extraLight = FontWeight.w300;
 }
 
 class FontSize {
@@ -25,6 +29,7 @@ class FontSize {
   static const double s22 = 22.0;
   static const double s24 = 24.0;
   static const double s28 = 28.0;
+  static const double s32 = 32.0;
   static const double s42 = 42.0;
   static const double s48 = 48.0;
 }

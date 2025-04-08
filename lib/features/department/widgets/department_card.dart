@@ -3,6 +3,7 @@ import 'package:arabian_peaks_app/features/department/widgets/update_department_
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
+import '../../../localization/language_constrants.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../utils/colors.dart';
 import '../../../utils/custom_themes.dart';
@@ -58,8 +59,8 @@ class DepartmentCard extends StatelessWidget {
                             padding: const EdgeInsets.all(12.0),
                             child: Row(
                               children: [
-                                Text('Employees N.',
-                                  style: TextStyles().getRegularStyle(),
+                                Text('${getTranslated('employees', context)}',
+                                  style: TextStyles().getSupTitleStyle(fontSize: 16),
                                 ),
                                 const Spacer(),
                                 Text('${allDepartments.employeesCount??'0'}',
@@ -157,13 +158,13 @@ class DepartmentCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              Text("Remove Department", style: TextStyles().getSupTitleStyle(fontSize: 16)),
+              Text("${getTranslated('remove_department', context)}", style: TextStyles().getSupTitleStyle(fontSize: 16)),
               const SizedBox(height: 12),
               Padding(
                 padding: EdgeInsets.symmetric(
                     horizontal: 20
                 ),
-                child: Text("Do you want to remove this Department from the Department list?", style: TextStyles().getSupTitleStyle().copyWith(
+                child: Text("${getTranslated('remove_department_confirm', context)}", style: TextStyles().getSupTitleStyle().copyWith(
                     fontSize: 16,
                     fontWeight: FontWeight.w300
                 )),
@@ -179,7 +180,7 @@ class DepartmentCard extends StatelessWidget {
                         onTap: (){
                           Navigator.pop(context);
                         },
-                        title: 'Cancel',
+                        title: '${getTranslated('cancel', context)}',
                         color: ColorResources.primaryColor2700,
                       ),
                     ),
@@ -190,7 +191,7 @@ class DepartmentCard extends StatelessWidget {
                           onTap: (){
                             value.deleteDepartment(context, departmentID: allDepartments.id??'');
                           },
-                          title: 'Yes, Remove',
+                          title: '${getTranslated('yes_remove', context)}',
                           textColor: const Color(0xffEF676B),
                           loadColor:const Color(0xffEF676B) ,
                           loading: value.isLoading,

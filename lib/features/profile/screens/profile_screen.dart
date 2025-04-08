@@ -21,6 +21,7 @@ import '../../../utils/colors.dart';
 import 'package:http/http.dart' as http;
 
 import '../../department/screens/department_screen.dart';
+import '../widgets/update_profile_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -81,46 +82,48 @@ class _ProfileScreenState extends State<ProfileScreen>{
   Widget build(BuildContext context) {
     final company = Provider.of<CompanyController>(context);
     return Scaffold(
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.0),
-        child: RefreshIndicator(
-          backgroundColor: ColorResources.primaryColor2700,
-          color: Colors.white,
-          onRefresh:_handleRefresh,
-          child: ListView(
-            children: [
-              SizedBox(height: 12,),
-              _buildSwitch(),
-              SizedBox(
-                height: 12,
-              ),
-              !isSwitched ?
-              company.getMyProfileCompany?.data == null ?  NoDataFoundScreen(
-                text:
-                '${getTranslated('no_company_found', context)}',
-
-                desc:
-                '${getTranslated('please_add_company_first', context)}',
-
-              )  : _buildCompanyProfile() :
-              _buildProfile(),
-              SizedBox(
-                height: 16,
-              ),
-              !isSwitched
-                  ?company.getMyProfileCompany?.data == null ? CustomButton(
-                onTap: (){
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => CompanyScreen()));
-                },
-                title:
-                '${getTranslated('add_company', context)}',
-
-                color: ColorResources.primaryColor600,
-                textColor: Colors.white,
-              ) :  _buildCompany(
-                  company.getMyProfileCompany?.data?.description ?? '')
-                  : _buildTabs()
-            ],
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.0),
+          child: RefreshIndicator(
+            backgroundColor: ColorResources.primaryColor2700,
+            color: Colors.white,
+            onRefresh:_handleRefresh,
+            child: ListView(
+              children: [
+                SizedBox(height: 8,),
+                _buildSwitch(),
+                SizedBox(
+                  height: 12,
+                ),
+                !isSwitched ?
+                company.getMyProfileCompany?.data == null ?  NoDataFoundScreen(
+                  text:
+                  '${getTranslated('no_company_found', context)}',
+        
+                  desc:
+                  '${getTranslated('please_add_company_first', context)}',
+        
+                )  : _buildCompanyProfile() :
+                _buildProfile(),
+                SizedBox(
+                  height: 16,
+                ),
+                !isSwitched
+                    ?company.getMyProfileCompany?.data == null ? CustomButton(
+                  onTap: (){
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => CompanyScreen()));
+                  },
+                  title:
+                  '${getTranslated('add_company', context)}',
+        
+                  color: ColorResources.primaryColor600,
+                  textColor: Colors.white,
+                ) :  _buildCompany(
+                    company.getMyProfileCompany?.data?.description ?? '')
+                    : _buildTabs()
+              ],
+            ),
           ),
         ),
       ),
@@ -132,6 +135,14 @@ class _ProfileScreenState extends State<ProfileScreen>{
       width: double.infinity,
       height: 50,
       decoration: BoxDecoration(
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 24,
+            spreadRadius: 0,
+            offset: Offset(0, 4),
+          ),
+        ],
           color: Colors.white, borderRadius: BorderRadius.circular(12)),
       padding: EdgeInsets.symmetric(horizontal: 22),
       child: Row(
@@ -219,16 +230,30 @@ class _ProfileScreenState extends State<ProfileScreen>{
           final products = viewModel.myProfileModel?.data;
           return Column(
             children: [
-            CircleAvatar(
-            maxRadius: 45,
-            backgroundColor: Colors.white,
-            backgroundImage: _isValidImage
-                ? CachedNetworkImageProvider(products?.image ?? '')
-                : null, // لا تحمل الصورة إذا لم تكن صالحة
-            child: !_isValidImage
-                ? SvgPicture.asset('assets/svg/person.svg')
-                : null, // استخدم الصورة الافتراضية إذا لم تكن الصورة صالحة
-          ),
+            Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 10,
+                    spreadRadius: 0,
+                    offset: Offset(0, 4),
+                  ),
+                ],
+              ),
+
+              child: CircleAvatar(
+              maxRadius: 45,
+              backgroundColor: Colors.white,
+              backgroundImage: _isValidImage
+                  ? CachedNetworkImageProvider(products?.image ?? '')
+                  : null, // لا تحمل الصورة إذا لم تكن صالحة
+              child: !_isValidImage
+                  ? SvgPicture.asset('assets/svg/person.svg')
+                  : null, // استخدم الصورة الافتراضية إذا لم تكن الصورة صالحة
+                        ),
+            ),
               SizedBox(
                 height: 12,
               ),
@@ -246,11 +271,20 @@ class _ProfileScreenState extends State<ProfileScreen>{
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.1),
+                        blurRadius: 15,
+                        spreadRadius: 0,
+                        offset: Offset(0, 4),
+                      ),
+                    ],
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12)),
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: GestureDetector(
                   onTap: () {
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => UpdateProfileScreen()));
                   },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -339,6 +373,14 @@ class _ProfileScreenState extends State<ProfileScreen>{
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              blurRadius: 24,
+              spreadRadius: 0,
+              offset: Offset(0, 4),
+            ),
+          ],
           color: Colors.white, borderRadius: BorderRadius.circular(12)),
       padding: EdgeInsets.all(8),
       child: ListView.builder(
@@ -389,18 +431,32 @@ class _ProfileScreenState extends State<ProfileScreen>{
 
           return   Column(
             children: [
-              CircleAvatar(
-                maxRadius: 45,
-                backgroundColor: Colors.white,
-                backgroundImage: _isValidImageCompany
-                    ? CachedNetworkImageProvider(company?.logo ?? '')
-                    : null, // لا تحمل الصورة إذا لم تكن صالحة
-                child: !_isValidImageCompany
-                    ? Padding(
-                      padding: const EdgeInsets.all(18.0),
-                      child: SvgPicture.asset('assets/svg/logo.svg'),
-                    )
-                    : null, // استخدم الصورة الافتراضية إذا لم تكن الصورة صالحة
+              Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.1),
+                      blurRadius: 10,
+                      spreadRadius: 0,
+                      offset: Offset(0, 4),
+                    ),
+                  ],
+                ),
+
+                child: CircleAvatar(
+                  maxRadius: 45,
+                  backgroundColor: Colors.white,
+                  backgroundImage: _isValidImageCompany
+                      ? CachedNetworkImageProvider(company?.logo ?? '')
+                      : null, // لا تحمل الصورة إذا لم تكن صالحة
+                  child: !_isValidImageCompany
+                      ? Padding(
+                        padding: const EdgeInsets.all(18.0),
+                        child: SvgPicture.asset('assets/svg/logo.svg'),
+                      )
+                      : null, // استخدم الصورة الافتراضية إذا لم تكن الصورة صالحة
+                ),
               ),
               SizedBox(
                 height: 12,
@@ -419,16 +475,24 @@ class _ProfileScreenState extends State<ProfileScreen>{
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.1),
+                        blurRadius: 15,
+                        spreadRadius: 0,
+                        offset: Offset(0, 4),
+                      ),
+                    ],
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12)),
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: GestureDetector(
                   onTap: () {
                     Navigator.push(context, MaterialPageRoute(builder: (context) => EditCompanyProfileScreen(
-                        image: '${company?.logo}',
-                        name: '${company?.name}',
-                        description: '${company?.description}',
-                        country: '${company?.country?.title}',
+                        image: company?.logo??'',
+                        name: company?.name??'',
+                        description: company?.description??'',
+                        country: company?.country?.title??'',
                     )));
                   },
                   child: Row(
@@ -458,7 +522,16 @@ class _ProfileScreenState extends State<ProfileScreen>{
         Container(
           width: double.infinity,
           decoration: BoxDecoration(
-              color: Colors.white, borderRadius: BorderRadius.circular(12)),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.1),
+                  blurRadius: 15,
+                  spreadRadius: 0,
+                  offset: Offset(0, 4),
+                ),
+              ],
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12)),
           padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -492,6 +565,14 @@ class _ProfileScreenState extends State<ProfileScreen>{
           child: Container(
               width: double.infinity,
               decoration: BoxDecoration(
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.1),
+                      blurRadius: 15,
+                      spreadRadius: 0,
+                      offset: Offset(0, 4),
+                    ),
+                  ],
                   color: Colors.white, borderRadius: BorderRadius.circular(12)),
               padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
               child: Row(

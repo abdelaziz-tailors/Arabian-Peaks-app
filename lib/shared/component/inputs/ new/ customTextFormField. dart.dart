@@ -116,7 +116,7 @@ class _CustomTextFormFiledState extends State<CustomTextFormFiled> {
                   borderRadius: BorderRadius.circular(12),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.2),
+                      color: Colors.black.withOpacity(0.1),
                       offset: Offset(0, 4), // ظل من الأسفل
                       blurRadius: 4,
                       spreadRadius: 0,
@@ -139,7 +139,7 @@ class _CustomTextFormFiledState extends State<CustomTextFormFiled> {
                     enabledBorder: OutlineInputBorder(
                       borderSide: BorderSide(
                           width: widget.borderWidth ?? 1,
-                          color: widget.borderColor ?? Colors.grey.shade300),
+                          color: widget.borderColor ?? Colors.transparent),
                       borderRadius:
                       BorderRadius.circular(widget.borderRadius ?? 12),
                     ),

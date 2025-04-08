@@ -1,3 +1,4 @@
+import 'package:arabian_peaks_app/shared/widgets/arrow_back_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -83,17 +84,22 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(10),
                             color: Colors.white,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.1),
+                                blurRadius: 24,
+                                spreadRadius: 0,
+                                offset: Offset(0, 4),
+                              ),
+                            ],
                           ),
-                          child:  SvgPicture.asset(
-                              height: 24,
-                              width: 24,
-                              'assets/svg/arrow left.svg'),
+                          child:  ArrowBackWidget(icon: 'assets/svg/arrow left.svg'),
                         )),
                   ),
                   const Spacer(),
                   titleWidget ??
                       (title != null
-                          ? Text(title ?? '', style: TextStyles().getTitleStyle())
+                          ? Text(title ?? '', style: TextStyles().getTitleStyle(fontSize: 16))
                           : centerLogo ?? const SizedBox.shrink()),
                   const Spacer(),
                   Visibility(

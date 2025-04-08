@@ -1,11 +1,9 @@
-import 'package:arabian_peaks_app/features/auth/controller/auth_controller.dart';
 import 'package:arabian_peaks_app/features/company/controller/company_controller.dart';
 import 'package:arabian_peaks_app/features/home/controller/home_controller.dart';
 import 'package:arabian_peaks_app/utils/colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../../../helpers/validator.dart';
 import '../../../localization/language_constrants.dart';
 import '../../../shared/component/appbars/ custom_app_bar.dart';
@@ -69,12 +67,12 @@ class _CompanyScreenState extends State<CompanyScreen> {
                         SizedBox(
                           height: 12,
                         ),
-                        Text("Add Your Company ", style: TextStyles().getRegularStyle()),
+                        Text("${getTranslated('add_your_company', context)}", style: TextStyles().getRegularStyle()),
                         SizedBox(
                           height: 8,
                         ),
                         Text(
-                            'Lorem ipsum dolor sit amet consectetur. Consectetur non tincidunt.',
+                            '${getTranslated('lorem_text', context)}',
                             style: TextStyles().getSupDescriptionStyle().copyWith(
                                 fontWeight: FontWeight.w100,
                                 fontSize: 16,
@@ -86,27 +84,27 @@ class _CompanyScreenState extends State<CompanyScreen> {
                         ),
                         const CompanyPickImage(),
                         SizedBox(height: 26),
-                        const CustomText('Company Name'),
+                         CustomText('${getTranslated('company_name', context)}'),
                         SizedBox(height: 8),
                         CustomTextFormFiled(
                           borderColor: Colors.white,
                           height: 12,
                           controller: view.companyNameController,
-                          hintText: 'Enter your Company Name',
+                          hintText: '${getTranslated('enter_company_name', context)}',
                           textInputType: TextInputType.text,
                           readOnly:  view.userAddCompany!=null ? true : false,
                           validator: Validator.validateUsername,
                         ),
                         SizedBox(height: 12),
-                        const CustomText('Country'),
+                         CustomText('${getTranslated('country', context)}'),
                         SizedBox(height: 8),
                         const CountryWidget(),
                         SizedBox(height: 12),
-                        const CustomText('Description'),
+                         CustomText('${getTranslated('description', context)}'),
                         SizedBox(height: 8),
                         CustomTextFormFiled(
                           controller: view.companyDescriptionController,
-                          hintText: "Enter your Description here...",
+                          hintText: "${getTranslated('enter_description', context)}",
                           maxLines: 3,
                           borderColor: Colors.white,
                           readOnly:  view.userAddCompany!=null ? true : false,
@@ -125,7 +123,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
                           child: Row(
                             children: [
                               Text(
-                                'Add Departments',
+                                '${getTranslated('add_departments', context)}',
                                 style: TextStyles().getSupTitleStyle(fontSize: 16),
                               ),
                               const Spacer(),
@@ -149,7 +147,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
                         SizedBox(height: 32),
                         // Save Button
                         view.userAddCompany!=null ?  CustomButton(
-                          title: 'GO Home',
+                          title: '${getTranslated('go_home', context)}',
                           textColor: Colors.white,
                           color: ColorResources.primaryColor2700,
                           onTap: () {
@@ -160,7 +158,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
                         ) :  CustomButton(
                           loading: view.isLoading,
                           loadColor: Colors.white,
-                          title: 'Save',
+                          title: '${getTranslated('save', context)}',
                           textColor: Colors.white,
                           color: ColorResources.primaryColor2700,
                           onTap: () {
@@ -173,7 +171,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
                         Visibility(
                           visible: view.userAddCompany!=null ? false  : true ,
                           child: CustomButton(
-                            title: 'Skip Now',
+                            title: '${getTranslated('skip_now', context)}',
                             textColor: ColorResources.primaryColor2700,
                             color: ColorResources.white,
                             onTap: () {

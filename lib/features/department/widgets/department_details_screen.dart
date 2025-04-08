@@ -49,7 +49,7 @@ class _DepartmentDetailsScreenState extends State<DepartmentDetailsScreen> {
             },
             child: SvgPicture.asset('assets/svg/EditIcon.svg',height: 30,width: 30,)),
         titleWidget: Text(
-          "Department Details",
+          "${getTranslated('department_details', context)}",
           style: TextStyles().getRegularStyle(),
         ),
       ),

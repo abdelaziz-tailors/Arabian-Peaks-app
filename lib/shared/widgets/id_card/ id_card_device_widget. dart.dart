@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import '../../../features/passenger/widgets/custom_upload_id_back.dart';
 import '../../../features/passenger/widgets/custom_upload_id_front.dart';
+import '../../../localization/language_constrants.dart';
 import '../../../main.dart';
 import '../../../utils/custom_themes.dart';
 import '../../../utils/flutter_toast.dart';
@@ -30,7 +31,7 @@ class IdCardWidget extends StatelessWidget {
     return Scaffold(
       appBar:  CustomAppBar(
         showIcon: true,
-        title: appBarTitle??'ID Card',
+        title: appBarTitle??'${getTranslated('id_card', context)}',
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -38,11 +39,11 @@ class IdCardWidget extends StatelessWidget {
           children: [
             SvgPicture.asset(Images.idImage),
             SizedBox(height: 20),
-            _buildText('ID Card',
+            _buildText('${getTranslated('id_card', context)}',
                 TextStyles().getSupTitleStyle(fontSize: 20), Colors.black),
             SizedBox(height: 20),
             _buildText(
-                "Document's photo from the front side",
+                '${getTranslated('document_photo_front_side', context)}',
                 TextStyles()
                     .getSupTitleStyle(fontSize: 16)
                     .copyWith(fontWeight: FontWeight.w300),
@@ -52,15 +53,15 @@ class IdCardWidget extends StatelessWidget {
             CustomUploadIdFront(
               buttonText: passengersViewModel.idCardFront ==
                   null
-                  ? "Upload"
-                  : "Reupload",
+                  ? "${getTranslated('upload', context)}"
+                  : "${getTranslated('reupload', context)}",
               idFront: idFront,
               idFrontNet: idFrontNet,
             ),
             SizedBox(height: 30),
 
             _buildText(
-                "Document's photo from the back side",
+                "${getTranslated('document_photo_back_side', context)}",
                 TextStyles()
                     .getSupTitleStyle(fontSize: 16)
                     .copyWith(fontWeight: FontWeight.w300),
@@ -69,8 +70,8 @@ class IdCardWidget extends StatelessWidget {
             CustomUploadIdBack(
               buttonText: passengersViewModel.idCardBack ==
                   null
-                  ? "Upload"
-                  : "Reupload",
+                  ? "${getTranslated('upload', context)}"
+                  : "${getTranslated('reupload', context)}",
               idBack: idBack,
               idBackNet: idBackNet,
             ),
@@ -78,9 +79,9 @@ class IdCardWidget extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 35),
               child: CustomButton(
                 onTap: () {
-                  isImageSelected ? Get.navigator?.pop() : FlutterToast.showToast('Please upload both images',type: ToastType.warning);
+                  isImageSelected ? Get.navigator?.pop() : FlutterToast.showToast('${getTranslated('please_upload_both_images', context)}',type: ToastType.warning);
                 },
-                title: 'Send',
+                title: '${getTranslated('send', context)}',
                 color:
                 isImageSelected ? ColorResources.primaryColor600 : Colors.grey,
                 textColor: ColorResources.white,

@@ -1,11 +1,18 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:arabian_peaks_app/features/profile/domain/domain/profile_repo_interface.dart';
 import 'package:arabian_peaks_app/helpers/api_checker.dart';
+import 'package:arabian_peaks_app/main.dart';
+import 'package:arabian_peaks_app/utils/app_constants.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../../data/models/api_response.dart';
 import '../../../utils/toast_helper.dart';
 import '../domain/models/about_us_model.dart';
 import '../domain/models/profile_model.dart';
 import '../domain/models/terms_conditions_model.dart';
+import 'package:http/http.dart' as http;
 class ProfileController with ChangeNotifier {
    ProfileRepositoryInterface repositoryInterface;
 
@@ -22,13 +29,24 @@ class ProfileController with ChangeNotifier {
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
+   bool _updateProfileLoading = false;
+   bool get updateProfileLoading => _updateProfileLoading;
   ProfileModel? _myProfileModel;
   ProfileModel? get myProfileModel => _myProfileModel;
    AboutUsModel? _aboutUsModel;
    AboutUsModel? get aboutUsModel => _aboutUsModel;
    TermsConditionsModel? _termsConditionsModel;
    TermsConditionsModel? get termsAndConditionsModel => _termsConditionsModel;
+   String? imagePath;
 
+   final ImagePicker picker = ImagePicker();
+   Future<void> pickImage(ImageSource source) async {
+     final pickedFile = await picker.pickImage(source: source);
+     if (pickedFile != null) {
+       imagePath = pickedFile.path;
+       notifyListeners();
+     }
+   }
 
   Future<ApiResponse> getMyProfile(context) async {
     _isLoading = true;
@@ -115,5 +133,60 @@ class ProfileController with ChangeNotifier {
      return responseModel;
    }
 
+   void initializeControllers() {
+     fullNameController.text = myProfileModel?.data?.fullName ?? "";
+     emailController.text = myProfileModel?.data?.email ?? "";
+     phoneController.text = myProfileModel?.data?.phone ?? "";
+
+   }
+
+   Future<void> updateProfile(context) async {
+     final uri = Uri.parse('${AppConstants.baseUrl}v1/me/profile');
+     String token = '${prefs?.getString('token')}';
+     _updateProfileLoading = true;
+     notifyListeners();
+
+     try {
+       var request = http.MultipartRequest('POST', uri);
+       request.headers['Authorization'] = 'Bearer $token';
+       request.headers['lang'] = '${prefs?.getString('lang')}';
+       request.fields['phone'] = phoneController.text;
+       request.fields['fullName'] = fullNameController.text;
+       request.fields['email'] = emailController.text;
+       request.fields['_method'] = 'PUT';
+       if (imagePath != null && File(imagePath!).existsSync()) {
+         request.files.add(await http.MultipartFile.fromPath('image', imagePath!));
+       }
+       var response = await request.send();
+       String responseData = await response.stream.bytesToString();
+
+       dynamic jsonData;
+       try {
+         jsonData = jsonDecode(responseData);
+       } catch (e) {
+         _updateProfileLoading = false;
+         notifyListeners();
+         return;
+       }
+
+       if (response.statusCode == 200 ) {
+         if(jsonData['status'] == 200){
+           Navigator.pop(context);
+           imagePath = null ;
+           getMyProfile(context) ;
+           ToastHelper.showSuccess(jsonData['message'] ?? 'حدث خطأ غير معروف');
+         }else{
+           ToastHelper.showError(jsonData['message'] ?? 'حدث خطأ غير معروف');
+         }
+
+       } else {
+         ToastHelper.showError(jsonData['message'] ?? 'حدث خطأ غير معروف');
+       }
+     } catch (e, stackTrace) {
+     } finally {
+       _updateProfileLoading = false;
+       notifyListeners();
+     }
+   }
 
 }

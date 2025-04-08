@@ -1,4 +1,5 @@
 import 'package:arabian_peaks_app/main.dart';
+import 'package:arabian_peaks_app/shared/widgets/arrow_back_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
@@ -98,7 +99,7 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 12,),
-        Text('${getTranslated('hi', context)}', style: TextStyles().getTitleStyle()),
+        Text('${getTranslated('hi', context)}', style: TextStyles().getRegularStyle()),
         const SizedBox(height: 12,),
         Text(
           '${getTranslated('required_fields_fill', context)}',
@@ -121,7 +122,7 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
           CustomTextFormFiled(
             borderColor: Colors.white,
             textInputType: textInputType,
-            validator: validator?? (value) => value == null || value.isEmpty ? 'Please enter $label' : null,
+            validator: validator?? (value) => value == null || value.isEmpty ? '${getTranslated('please_enter', context)} $label' : null,
             height: 14,
             hintText: hint,
             controller: controller,
@@ -151,7 +152,7 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 8, vertical: 0,),
           child: CustomButton(
-            title: 'Cancel',
+            title: '${getTranslated('cancel', context)}',
             textColor: ColorResources.primaryColor2700,
             color: ColorResources.white,
             onTap: () {
@@ -218,7 +219,7 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
             builder: (context) =>  IdCardWidget(
               idFrontNet: widget.idFront,
               idBackNet: widget.idBack,
-              appBarTitle: '${getTranslated('add_passenger  ', context)}',
+              appBarTitle: '${getTranslated('add_passenger', context)}',
             ),
           ),
         ),
@@ -231,7 +232,7 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
           child: Row(
             children: [
               Padding(
-                padding: const EdgeInsets.only(left: 8.0),
+                padding:  EdgeInsetsDirectional.only(start: 8.0),
                 child: Text(
                   '${getTranslated('id_card', context)}',
                   style: TextStyles().getSupTitleStyle(fontSize: 16),
@@ -245,7 +246,7 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
                   borderRadius: BorderRadius.circular(5),
                   color: Colors.white,
                 ),
-                child: SvgPicture.asset('assets/svg/Icons_arrow.svg'),
+                child: ArrowBackWidget(icon: 'assets/svg/Icons_arrow.svg', height: 22, width: 22),
               ),
             ],
           ),

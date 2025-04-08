@@ -36,13 +36,7 @@ class _LoginScreenState extends State<LoginScreen> {
     _passwordController = TextEditingController();
   }
 
-  @override
-  void dispose() {
-    _emailController!.dispose();
-    _passwordController!.dispose();
-    super.dispose();
 
-  }
 
   final FocusNode _emailNode = FocusNode();
   final FocusNode _passNode = FocusNode();

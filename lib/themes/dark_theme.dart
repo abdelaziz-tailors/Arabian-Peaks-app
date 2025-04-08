@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../core/resources/ font_manager.dart';
 import '../main.dart';
 
-ThemeData dark = ThemeData(
-  fontFamily: prefs?.getString('lang') == 'ar' ? 'Cairo' : 'Alexandria',
+ThemeData dark(String langCode) => ThemeData(
+  fontFamily: FontConstants.getFontFamily(langCode),
   primaryColor: const Color(0xFF1455AC),
   brightness: Brightness.dark,
   highlightColor: const Color(0xFF252525),

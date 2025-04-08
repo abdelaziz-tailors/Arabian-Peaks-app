@@ -16,10 +16,14 @@ class LocalizationController extends ChangeNotifier {
   bool get isLtr => _isLtr;
   int? get languageIndex => _languageIndex;
 
-  void updateHeader(countryCode) {
+  void updateHeader(String lang) {
     var token = prefs?.getString('token');
-    dioClient.updateHeader(token, countryCode);
+
+    // التحديث في الـ dio
+    dioClient.updateHeader(token, lang);
+    notifyListeners();
   }
+
 
   void setLanguage(Locale locale, countryCode) {
     _locale = locale;

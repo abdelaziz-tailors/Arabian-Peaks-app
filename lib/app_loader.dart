@@ -4,12 +4,15 @@ import 'package:arabian_peaks_app/features/onboarding/screens/get_started_screen
 import 'package:arabian_peaks_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:arabian_peaks_app/features/splash/splash_screen.dart';
 import 'package:arabian_peaks_app/main.dart';
+import 'package:arabian_peaks_app/utils/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'app_data.dart';
 import 'features/auth/controller/auth_controller.dart';
+import 'localization/controllers/localization_controller.dart';
+import 'localization/language_constrants.dart';
 
 
 class AppLoader extends StatefulWidget {
@@ -31,6 +34,10 @@ class _AppLoaderState extends State<AppLoader>
   bool? firstTime;
   bool? Onboarding;
   bool? token;
+  String selectedLanguage = "${getTranslated('english_uk', Get.context!)}";
+  int selectedIndex = 0;
+  bool en = false;
+  bool ar = false;
 
   @override
   void initState() {
@@ -69,6 +76,15 @@ class _AppLoaderState extends State<AppLoader>
     SchedulerBinding.instance.addPostFrameCallback((_) {
       _controller.forward().ignore();
     });
+    prefs?.getString('lang') == 'ar'? selectedIndex = 0: selectedIndex = 1;
+    Provider.of<AuthController>(context, listen: false).getCountry(context);
+    Provider.of<LocalizationController>(context, listen: false).updateHeader('${prefs?.getString('lang')}');
+    Provider.of<LocalizationController>(context, listen: false).setLanguage(
+        Locale(
+          AppConstants.languages[selectedIndex].languageCode!,
+          AppConstants.languages[selectedIndex].countryCode,
+        ),
+        '${prefs?.getString('lang')}');
     prefs?.getBool('firstTime') == null? firstTime= false :  firstTime = true ;
     prefs?.getBool('Onboarding') == null? Onboarding= false :  Onboarding = true ;
     prefs?.getString('token') == null? token= false :  token = true ;
@@ -81,37 +97,43 @@ class _AppLoaderState extends State<AppLoader>
         systemNavigationBarColor: Colors.transparent,
         systemNavigationBarIconBrightness: Brightness.light,
       ),
-      child: Directionality(
-        textDirection: TextDirection.ltr,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            ValueListenableBuilder(
-              valueListenable: _data,
-              builder: (context, data, _) {
-                if (data == null) {
-                  return const SizedBox.shrink();
-                }else {
-                 return firstTime! ?
-                 Onboarding! ? token != null ? BottomNavBar()
-                     : GetStartedScreen() :
-                 OnboardingScreen()
-                :  App(data: data) ;
-                }},
-            ),
-            ValueListenableBuilder(
-              valueListenable: _isSplashScreenVisible,
-              builder: (context, isSplashScreenVisible, splashScreen) {
-                if (isSplashScreenVisible) {
-                  return splashScreen!;
-                }
+      child: Consumer<LocalizationController>(
+        builder: (context, localizationController, _) {
+          final isArabic = localizationController.locale.languageCode == 'ar';
 
-                return const SizedBox.shrink();
-              },
-              child: SplashScreen(controller: _controller),
+          return Directionality(
+            textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                ValueListenableBuilder(
+                  valueListenable: _data,
+                  builder: (context, data, _) {
+                    if (data == null) {
+                      return const SizedBox.shrink();
+                    } else {
+                      return firstTime!
+                          ? (Onboarding!
+                          ? (token != null ? BottomNavBar() : GetStartedScreen())
+                          : OnboardingScreen())
+                          : App(data: data);
+                    }
+                  },
+                ),
+                ValueListenableBuilder(
+                  valueListenable: _isSplashScreenVisible,
+                  builder: (context, isSplashScreenVisible, splashScreen) {
+                    if (isSplashScreenVisible) {
+                      return splashScreen!;
+                    }
+                    return const SizedBox.shrink();
+                  },
+                  child: SplashScreen(controller: _controller),
+                ),
+              ],
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

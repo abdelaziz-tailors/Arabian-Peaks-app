@@ -59,7 +59,7 @@ class _RatingBoatScreenState extends State<RatingBoatScreen> {
                 ),
               ),
               Text(
-                'How was the trip?',
+                '${getTranslated('trip_feedback', context)}',
                 style: TextStyles().getSupTitleStyle(fontSize: 16)
               ),
               const SizedBox(height: 12,),
@@ -93,7 +93,7 @@ class _RatingBoatScreenState extends State<RatingBoatScreen> {
                 child: CustomTextFormFiled(
                   controller: viewModel.reviewController,
                   borderColor: Colors.transparent,
-                  hintText:'Write your comment here...',
+                  hintText:'${getTranslated('write_comment', context)}',
                   maxLines: 6,
                 ),
               ),

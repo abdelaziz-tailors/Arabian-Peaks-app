@@ -124,7 +124,7 @@ class _EmployeeCardWidgetState extends State<EmployeeCardWidget> {
                   )
               ) ;
             },):
-          const DepartmentNotFound(title: 'No Employees',),
+           DepartmentNotFound(title: '${getTranslated('no_employees', context)}',),
         )
     );
   }

@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../localization/language_constrants.dart';
 import '../../../utils/custom_text.dart';
 import '../../component/inputs/ new/ customTextFormField. dart.dart';
 import '../country/controller/country_controller.dart';
@@ -37,14 +38,14 @@ class _CustomIdCardNumberFieldState extends State<CustomIdCardNumberField> {
     final countryController = Provider.of<CountryController>(context, listen:  false) ;
 
     if (value == null || value.isEmpty) {
-      return 'Please enter your ID number';
+      return '${getTranslated('enter_id_number', context)}';
     }
     final int requiredLength = countryController.countryIDLengths[countryController.selectedCode] ?? 14;
     if (value.length != requiredLength) {
-      return 'ID number must be exactly $requiredLength digits';
+      return '${getTranslated('id_number_exact_digits', context)} $requiredLength';
     }
     if (!RegExp(r'^\d+$').hasMatch(value)) {
-      return 'ID number must contain only numbers';
+      return '${getTranslated('id_number_only_numbers', context)}';
     }
     return null;
   }
@@ -56,13 +57,13 @@ class _CustomIdCardNumberFieldState extends State<CustomIdCardNumberField> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const CustomText('ID Number'),
+          CustomText('${getTranslated('id_number', context)}'),
           SizedBox(height: 8),
           CustomTextFormFiled(
             borderColor: Colors.white,
             textInputType: TextInputType.number,
             validator: validateID,
-            hintText: "Enter the passenger's ID number",
+            hintText: "${getTranslated('enter_passenger_id_number', context)}",
             controller: widget.controller,
           ),
         ],

@@ -1,6 +1,7 @@
 import 'package:arabian_peaks_app/utils/colors.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../localization/language_constrants.dart';
 import '../../../../shared/component/button/custom_button.dart';
 import '../../../../utils/custom_themes.dart';
 import '../../../../utils/dimensions.dart';
@@ -37,7 +38,7 @@ class NewPasswordConfirmedSuccessful extends StatelessWidget {
                   height: 8,
                 ),
                 Text(
-                  'Congratulations!',
+                  '${getTranslated('congratulations', context)}',
                   style: TextStyles().getRegularStyle()
                       .copyWith(color: ColorResources.primaryColor700),
                 ),
@@ -48,7 +49,7 @@ class NewPasswordConfirmedSuccessful extends StatelessWidget {
                       Dimensions.paddingSizeLarge,
                       0),
                   child: Text(
-                      'You have successfully confirm your new password. please use your new password when logging in',
+                    '${getTranslated('congratulations_successfully', context)}',
                       style: TextStyles().getSupDescriptionStyle().copyWith(),
                       textAlign: TextAlign.center),
                 ),
@@ -58,7 +59,7 @@ class NewPasswordConfirmedSuccessful extends StatelessWidget {
                     onTap: () {
                       Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const LoginScreen()) , (route) => false);
                     },
-                    title: 'Get Started',
+                    title: '${getTranslated('get_started', context)}',
                     textColor: Colors.white,
                     color: ColorResources.primaryColor2700,
                   ),

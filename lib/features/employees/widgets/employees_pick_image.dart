@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
+import '../../../localization/language_constrants.dart';
 import '../../../utils/colors.dart';
 
 class EmployeesPickImage extends StatelessWidget {
@@ -64,7 +65,7 @@ class EmployeesPickImage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-               Text("Attach Image", style: TextStyles().getRegularStyle()),
+               Text("${getTranslated('attach_image', context)}", style: TextStyles().getRegularStyle()),
 
               const SizedBox(height: 12),
               Row(
@@ -88,7 +89,7 @@ class EmployeesPickImage extends StatelessWidget {
                       ),
                       SizedBox(height: 8,),
                       Text(
-                        'Gallery',
+                        '${getTranslated('gallery', context)}',
                         style: TextStyles().getRegularStyle(),
                       )
                     ],
@@ -113,7 +114,7 @@ class EmployeesPickImage extends StatelessWidget {
                       ),
                       SizedBox(height: 8,),
                       Text(
-                        'Camera',
+                        '${getTranslated('camera', context)}',
                         style: TextStyles().getRegularStyle(),
                       )
                     ],

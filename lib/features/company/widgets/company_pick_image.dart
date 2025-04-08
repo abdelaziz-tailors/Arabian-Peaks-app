@@ -165,7 +165,7 @@ class _CompanyPickImageState extends State<CompanyPickImage> {
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.2),
+                  color: Colors.black.withOpacity(0.1),
                   blurRadius: 10,
                   spreadRadius: 0,
                   offset: Offset(0, 4),
@@ -190,7 +190,7 @@ class _CompanyPickImageState extends State<CompanyPickImage> {
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.2),
+                  color: Colors.black.withOpacity(0.1),
                   blurRadius: 10,
                   spreadRadius: 0,
                   offset: Offset(0, 4),

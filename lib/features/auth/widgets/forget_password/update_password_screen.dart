@@ -61,10 +61,10 @@ class _UpdatePasswordScreenState extends State<UpdatePasswordScreen> {
                     controller: Provider.of<AuthController>(context, listen: false).passwordUpdate,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'يرجى إدخال كلمة المرور';
+                        return '${getTranslated('enter_password', context)}';
                       }
                       if (value.length < 8) {
-                        return 'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
+                        return '${getTranslated('password_min_length', context)}';
                       }
                       return null;
                     },
@@ -78,10 +78,10 @@ class _UpdatePasswordScreenState extends State<UpdatePasswordScreen> {
                     controller: Provider.of<AuthController>(context, listen: false).ConfirmPassword,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'يرجى تأكيد كلمة المرور';
+                        return '${getTranslated('enter_confirm_password', context)}';
                       }
                       if (value != Provider.of<AuthController>(context, listen: false).passwordUpdate.text) {
-                        return 'كلمة المرور غير متطابقة';
+                        return '${getTranslated('password_mismatch', context)}';
                       }
                       return null;
                     },

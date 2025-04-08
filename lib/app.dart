@@ -32,15 +32,24 @@ class App extends StatefulWidget {
 class _AppState extends State<App> with SingleTickerProviderStateMixin {
   late AnimationController controller;
   late StreamSubscription<ConnectivityResult> _onConnectivityChanged;
-  String selectedLanguage = "${getTranslated('arabic_ksa', Get.context!)}";
-  int selectedIndex = 1;
+  String selectedLanguage = "${getTranslated('english_uk', Get.context!)}";
+  int selectedIndex = 0;
   bool en = false;
   bool ar = false;
 
   @override
   void initState() {
     super.initState();
+    prefs?.getString('lang') == 'ar'? selectedIndex = 0: selectedIndex = 1;
     Provider.of<AuthController>(context, listen: false).getCountry(context);
+    Provider.of<LocalizationController>(context, listen: false).updateHeader('${prefs?.getString('lang')}');
+    Provider.of<LocalizationController>(context, listen: false).setLanguage(
+        Locale(
+          AppConstants.languages[selectedIndex].languageCode!,
+          AppConstants.languages[selectedIndex].countryCode,
+        ),
+        '${prefs?.getString('lang')}'
+    );
     controller = AnimationController(vsync: this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _onConnectivityChanged = Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
@@ -70,7 +79,7 @@ class _AppState extends State<App> with SingleTickerProviderStateMixin {
             builder: (context, setSheetState) {
               return DraggableScrollableSheet(
                 expand: false,
-                initialChildSize: 0.5,
+                initialChildSize: 0.55,
                 maxChildSize: 0.9,
                 minChildSize: 0.3,
                 builder: (_, controller) =>
@@ -165,8 +174,7 @@ class _AppState extends State<App> with SingleTickerProviderStateMixin {
             child: CustomButton(
               onTap: (){
                 setState((){
-                  var lang = selectedIndex == 0 ? 'ar' : 'en';
-                  prefs?.setBool('firstTime', true) ;
+                  var lang = selectedIndex == 0 ? 'ar' : selectedIndex == 1 ? 'en' : 'en';
                   Provider.of<LocalizationController>(context, listen: false).setLanguage(
                       Locale(
                         AppConstants.languages[selectedIndex].languageCode!,
@@ -174,8 +182,9 @@ class _AppState extends State<App> with SingleTickerProviderStateMixin {
                       ),
                       lang
                   );
-                  prefs?.setString('lang',lang);
-                  Provider.of<LocalizationController>(context, listen: false).updateHeader(lang) ;
+                  prefs?.setString('lang', lang);
+                  prefs?.setBool('firstTime', true);
+                  Provider.of<LocalizationController>(context, listen: false).updateHeader(lang);
                   Navigator.pushAndRemoveUntil(Get.context!, MaterialPageRoute(builder: (_) => OnboardingScreen()),(route) => false);
 
                 });

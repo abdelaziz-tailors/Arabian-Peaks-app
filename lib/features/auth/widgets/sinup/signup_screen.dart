@@ -26,13 +26,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool _isTermsAccepted = false;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-
-    Provider.of<ProfileController>(context, listen: false).termsAndConditions(context);
-  }
-  @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
@@ -237,18 +230,16 @@ class TermsAndConditionsDialog {
             style: TextStyles().getTitleStyle(),
           ),
           content:  Consumer<ProfileController>(builder: (context, viewModel, child) {
-            return Flexible(
-              child: SingleChildScrollView(
-                physics: const NeverScrollableScrollPhysics(),
-                child: Padding(
-                  padding:EdgeInsets.symmetric(
-                      horizontal: 16
-                  ),
-                  child: Text(
-                      style:
-                      TextStyles().getSupDescriptionStyle(),
-                      viewModel.termsAndConditionsModel?.data.description ?? ''),
+            return SingleChildScrollView(
+              physics: BouncingScrollPhysics(),
+              child: Padding(
+                padding:EdgeInsets.symmetric(
+                    horizontal: 16
                 ),
+                child: Text(
+                    style:
+                    TextStyles().getSupDescriptionStyle(),
+                    viewModel.termsAndConditionsModel?.data.description ?? ''),
               ),
             );
           }),

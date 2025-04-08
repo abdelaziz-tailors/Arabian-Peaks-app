@@ -1,201 +1,200 @@
+import 'package:arabian_peaks_app/main.dart';
 import 'package:arabian_peaks_app/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../core/resources/ font_manager.dart';
 import '../themes/controllers/theme_controller.dart';
 
-const titleSemiLight = TextStyle(
-    fontFamily: 'Alexandria',
-    fontSize: 12,
-    fontWeight: FontWeight.w300
-);
-const titleRegular = TextStyle(
-  fontFamily: 'Alexandria',
-  fontWeight: FontWeight.w500,
-  fontSize: 14,
+String getLangCode(BuildContext context) => Localizations.localeOf(context).languageCode;
 
-);
-const titleHeader = TextStyle(
-  fontFamily: 'Alexandria',
-  fontWeight: FontWeight.w600,
-  fontSize: 16,
-
-);
-const titleSemiBold = TextStyle(
-  fontFamily: 'Alexandria',
-  fontSize: 12,
-  fontWeight: FontWeight.w600,
+TextStyle titleSemiLight() => TextStyle(
+  fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
+  fontSize: FontSize.s12,
+  fontWeight: FontWeightManager.extraLight,
 );
 
-const titilliumBold = TextStyle(
-  fontFamily: 'Alexandria',
-  fontSize: 14,
-  fontWeight: FontWeight.w700,
+TextStyle titleRegular() => TextStyle(
+  fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
+  fontWeight: FontWeightManager.semiRegular,
+  fontSize: FontSize.s14,
 );
-const titilliumItalic = TextStyle(
-  fontFamily: 'Alexandria',
-  fontSize: 14,
+
+TextStyle titleHeader() => TextStyle(
+  fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
+  fontWeight: FontWeightManager.regular,
+  fontSize: FontSize.s16,
+);
+
+TextStyle titleSemiBold() => TextStyle(
+  fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
+  fontSize: FontSize.s12,
+  fontWeight: FontWeightManager.regular,
+);
+
+TextStyle titilliumBold() => TextStyle(
+  fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
+  fontSize: FontSize.s14,
+  fontWeight: FontWeightManager.medium,
+);
+
+TextStyle titilliumItalic() => TextStyle(
+  fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
+  fontSize: FontSize.s14,
   fontStyle: FontStyle.italic,
 );
 
-const textRegular = TextStyle(
-  fontFamily: 'Alexandria',
-  fontWeight: FontWeight.w300,
-  fontSize: 14,
+TextStyle textRegular() => TextStyle(
+  fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
+  fontWeight: FontWeightManager.extraLight,
+  fontSize: FontSize.s14,
 );
 
-const textMedium = TextStyle(
-    fontFamily: 'Alexandria',
-    fontSize: 14,
-    fontWeight: FontWeight.w500
-);
-const textBold = TextStyle(
-    fontFamily: 'Alexandria',
-    fontSize: 14,
-    fontWeight: FontWeight.w600
+TextStyle textMedium() => TextStyle(
+  fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
+  fontSize: FontSize.s14,
+  fontWeight: FontWeightManager.semiRegular,
 );
 
-const robotoBold = TextStyle(
-  fontFamily: 'Alexandria',
-  fontSize: 14,
-  fontWeight: FontWeight.w700,
+TextStyle textBold() => TextStyle(
+  fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
+  fontSize: FontSize.s14,
+  fontWeight: FontWeightManager.regular,
 );
 
+TextStyle robotoBold() => TextStyle(
+  fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
+  fontSize: FontSize.s14,
+  fontWeight: FontWeightManager.medium,
+);
 
 class ThemeShadow {
-  static List <BoxShadow> getShadow(BuildContext context) {
-    List<BoxShadow> boxShadow =  [BoxShadow(color: Provider.of<ThemeController>(context, listen: false).darkTheme? Colors.black26:
-    Theme.of(context).primaryColor.withOpacity(.075), blurRadius: 5,spreadRadius: 1,offset: const Offset(1,1))];
-    return boxShadow;
+  static List<BoxShadow> getShadow(BuildContext context) {
+    return [
+      BoxShadow(
+        color: Provider.of<ThemeController>(context, listen: false).darkTheme
+            ? Colors.black26
+            : Theme.of(context).primaryColor.withOpacity(.075),
+        blurRadius: 5,
+        spreadRadius: 1,
+        offset: const Offset(1, 1),
+      ),
+    ];
   }
 }
+
 class TextStyles {
-  TextStyle getSupTitleStyle({double fontSize = 14}) {
+  TextStyle getSupTitleStyle({double fontSize = FontSize.s14}) {
     return TextStyle(
       fontSize: fontSize,
-      fontWeight: FontWeight.w400,
-      fontFamily: FontConstants.fontFamilyRegular,
+      fontWeight: FontWeightManager.light,
+      fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
     );
   }
 
-  TextStyle getTitleStyle({double fontSize = 14}) {
+  TextStyle getTitleStyle({double fontSize = FontSize.s14}) {
     return TextStyle(
       fontSize: fontSize,
-      fontWeight: FontWeight.w500,
-      fontFamily: FontConstants.fontFamilyRegular,
+      fontWeight: FontWeightManager.semiRegular,
+      fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
     );
   }
 
-  TextStyle getDisplayMediumStyle({double fontSize = 24}) {
+  TextStyle getDisplayMediumStyle({double fontSize = FontSize.s24}) {
     return TextStyle(
-        fontSize: fontSize,
-        fontWeight: FontWeight.w600,
-        fontFamily: FontConstants.fontFamilyRegular,
-    
+      fontSize: fontSize,
+      fontWeight: FontWeightManager.regular,
+      fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
     );
   }
 
-  TextStyle getDisplayBoldStyle({double fontSize = 32}) {
+  TextStyle getDisplayBoldStyle({double fontSize = FontSize.s32}) {
     return TextStyle(
-        fontSize: fontSize,
-        fontWeight: FontWeight.w700,
-        fontFamily: FontConstants.fontFamilyRegular,
+      fontSize: fontSize,
+      fontWeight: FontWeightManager.medium,
+      fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
     );
   }
 
-  TextStyle getRegularStyle({double fontSize = 16}) {
+  TextStyle getRegularStyle({double fontSize = FontSize.s16}) {
     return TextStyle(
-        fontSize: fontSize,
-        fontWeight: FontWeight.w600,
-        fontFamily: FontConstants.fontFamilyRegular,
-    
+      fontSize: fontSize,
+      fontWeight: FontWeightManager.regular,
+      fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
     );
   }
 
-  TextStyle getDescriptionStyle({double fontSize = 12}) {
+  TextStyle getDescriptionStyle({double fontSize = FontSize.s12}) {
     return TextStyle(
-        fontSize: fontSize,
-        fontWeight: FontWeight.w500,
-        fontFamily: FontConstants.fontFamilyRegular);
+      fontSize: fontSize,
+      fontWeight: FontWeightManager.semiRegular,
+      fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
+    );
   }
-  TextStyle getSupDescriptionStyle({double fontSize = 16}) {
+
+  TextStyle getSupDescriptionStyle({double fontSize = FontSize.s16}) {
     return TextStyle(
-        fontSize: fontSize,
-        fontWeight: FontWeight.w300,
-        fontFamily: FontConstants.fontFamilyRegular);
+      fontSize: fontSize,
+      fontWeight: FontWeightManager.extraLight,
+      fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
+    );
   }
 }
 
 extension TextCustom on TextStyle {
-  ///use
-  TextStyle textColor() => (this).copyWith(color: color ?? ColorResources.gray);
-  TextStyle textCustomColor(Color? color) =>
-      (this).copyWith(color: color ?? ColorResources.gray);
-  TextStyle hintColor() => (this).copyWith(color: ColorResources.gray);
-  TextStyle normalColor() => (this).copyWith(color: ColorResources.primaryColor);
-  TextStyle activeColor() => (this).copyWith(color: ColorResources.second);
-  TextStyle customColor(Color color) => (this).copyWith(color: color);
-  TextStyle colorWhite() => (this).copyWith(color: Colors.white);
-  TextStyle activeLiteColor() => (this).copyWith(color: ColorResources.second);
-  TextStyle errorStyle() => (this).copyWith(color: ColorResources.errorColor);
-  TextStyle hintStyle() => (this).copyWith(color: ColorResources.second);
-
-  TextStyle textFamily({String? fontFamily}) =>
-      (this).copyWith(fontFamily: fontFamily);
-  TextStyle boldStyle() => (this).copyWith(fontWeight: FontWeight.bold);
-  TextStyle boldBlackStyle() =>
-      (this).copyWith(fontWeight: FontWeight.bold, color: Colors.black);
-  TextStyle boldLiteStyle() => (this).copyWith(fontWeight: FontWeight.w500);
-  TextStyle blackStyle() => (this).copyWith(color: Colors.black);
-  TextStyle underLineStyle() =>
-      (this).copyWith(decoration: TextDecoration.underline);
-  TextStyle lineThroughStyle() =>
-      (this).copyWith(decoration: TextDecoration.lineThrough);
-  TextStyle ellipsisStyle({int line = 1}) => (this).copyWith(
-    overflow: TextOverflow.ellipsis,
-  );
-  TextStyle heightStyle({double height = 1}) => (this).copyWith(height: height);
-  TextStyle shadows() => (this).copyWith(
-    shadows: <Shadow>[
-      const Shadow(
-        offset: Offset(0.0, 3.0),
-        blurRadius: 3.0,
-        color: Colors.grey,
-      ),
-      const Shadow(
-        offset: Offset(0.0, 0.0),
-        blurRadius: 8.0,
-        color: Colors.grey,
-      )
+  TextStyle textColor() => copyWith(color: color ?? ColorResources.gray);
+  TextStyle textCustomColor(Color? color) => copyWith(color: color ?? ColorResources.gray);
+  TextStyle hintColor() => copyWith(color: ColorResources.gray);
+  TextStyle normalColor() => copyWith(color: ColorResources.primaryColor);
+  TextStyle activeColor() => copyWith(color: ColorResources.second);
+  TextStyle customColor(Color color) => copyWith(color: color);
+  TextStyle colorWhite() => copyWith(color: Colors.white);
+  TextStyle activeLiteColor() => copyWith(color: ColorResources.second);
+  TextStyle errorStyle() => copyWith(color: ColorResources.errorColor);
+  TextStyle hintStyle() => copyWith(color: ColorResources.second);
+  TextStyle textFamily({String? fontFamily}) => copyWith(fontFamily: fontFamily);
+  TextStyle boldStyle() => copyWith(fontWeight: FontWeight.bold);
+  TextStyle boldBlackStyle() => copyWith(fontWeight: FontWeight.bold, color: Colors.black);
+  TextStyle boldLiteStyle() => copyWith(fontWeight: FontWeight.w500);
+  TextStyle blackStyle() => copyWith(color: Colors.black);
+  TextStyle underLineStyle() => copyWith(decoration: TextDecoration.underline);
+  TextStyle lineThroughStyle() => copyWith(decoration: TextDecoration.lineThrough);
+  TextStyle ellipsisStyle({int line = 1}) => copyWith(overflow: TextOverflow.ellipsis);
+  TextStyle heightStyle({double height = 1}) => copyWith(height: height);
+  TextStyle shadows() => copyWith(
+    shadows: const <Shadow>[
+      Shadow(offset: Offset(0.0, 3.0), blurRadius: 3.0, color: Colors.grey),
+      Shadow(offset: Offset(0.0, 0.0), blurRadius: 8.0, color: Colors.grey),
     ],
   );
+  TextStyle semiBoldStyle({double height = 1}) => copyWith(fontWeight: FontWeight.w600);
+  TextStyle titleStyle({double fontSize = FontSize.s20}) => copyWith(
+    fontSize: fontSize,
+    color: Colors.black,
+    fontWeight: FontWeight.w700,
+    fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
 
-  TextStyle semiBoldStyle({double height = 1}) => (this).copyWith(
-    fontWeight: FontWeight.w600,
   );
+  TextStyle bodyStyle({double fontSize = FontSize.s14}) => copyWith(
+    fontSize: fontSize,
+    fontWeight: FontWeight.w400,
+    fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
 
-  ///use
-  TextStyle titleStyle({double fontSize = FontSize.s20}) => (this).copyWith(
-      fontSize: fontSize,
-      color: Colors.black,
-      fontWeight: FontWeight.w700,
-      fontFamily: FontConstants.fontFamilyBold);
-  TextStyle bodyStyle({double fontSize = FontSize.s14}) => (this).copyWith(
-      fontSize: fontSize,
-      fontWeight: FontWeight.w400,
-      fontFamily: FontConstants.fontFamilyRegular);
-  TextStyle regularStyle({double fontSize = 14}) => (this).copyWith(
-      fontSize: fontSize,
-      fontWeight: FontWeight.w400,
-      fontFamily: FontConstants.fontFamilyRegular);
-  TextStyle descriptionStyle({double fontSize = 12}) => (this).copyWith(
-      fontSize: fontSize,
-      color: Colors.black,
-      fontWeight: FontWeight.w300,
-      fontFamily: FontConstants.fontFamilyRegular);
+  );
+  TextStyle regularStyle({double fontSize = 14}) => copyWith(
+    fontSize: fontSize,
+    fontWeight: FontWeight.w400,
+    fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
+
+  );
+  TextStyle descriptionStyle({double fontSize = 12}) => copyWith(
+    fontSize: fontSize,
+    color: Colors.black,
+    fontWeight: FontWeight.w300,
+    fontFamily: FontConstants.getFontFamily(getLangCode(Get.context!)),
+
+  );
 }
 
-///round a double
 extension Ex on double {
   double toPrecision(int n) => double.parse(toStringAsFixed(n));
 }

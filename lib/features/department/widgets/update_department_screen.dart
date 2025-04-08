@@ -1,7 +1,7 @@
 import 'package:arabian_peaks_app/features/department/controller/department_controller.dart';
+import 'package:arabian_peaks_app/localization/language_constrants.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../../../helpers/validator.dart';
 import '../../../shared/component/appbars/ custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
@@ -38,9 +38,9 @@ class _UpdateDepartmentScreenState extends State<UpdateDepartmentScreen> {
         FocusManager.instance.primaryFocus?.unfocus();
       },
       child: Scaffold(
-        appBar: const CustomAppBar(
+        appBar:  CustomAppBar(
           showIcon: true,
-          title: 'Update Department',
+          title: '${getTranslated('update_department', context)}',
         ),
         body: Form(
           key: formKey,
@@ -60,30 +60,30 @@ class _UpdateDepartmentScreenState extends State<UpdateDepartmentScreen> {
                           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                           children: [
                             Text(
-                              'Update Department',
+                              '${getTranslated('update_department', context)}',
                               style: TextStyles().getRegularStyle(),
                             ),
                             SizedBox(height: 8),
                             Text(
-                              'Lorem ipsum dolor sit amet consectetur.\nConsectetur non tincidunt.',
+                              '${getTranslated('lorem_text', context)}',
                               style: TextStyles().getSupDescriptionStyle(),
                             ),
                             SizedBox(height: 24.0),
-                            const CustomText('Department Name'),
+                             CustomText('${getTranslated('department_name', context)}'),
                             SizedBox(height: 8),
                             CustomTextFormFiled(
-                              hintText: 'Ex: Customer Service',
+                              hintText: '${getTranslated('ex_customer_service', context)}',
                               controller: value.departmentNameController,
                               borderColor: Colors.white,
                               validator: Validator.validateDepartmentName,
                             ),
                             SizedBox(height: 12),
-                            const CustomText('Department Description'),
+                             CustomText('${getTranslated('department_description', context)}'),
                             SizedBox(height: 8),
                             CustomTextFormFiled(
                               controller: value.departmentDescriptionController,
                               hintText:
-                              'Write a brief description of the department’s role and responsibilities within the company',
+                              '${getTranslated('write_description', context)}',
                               maxLines: 4,
                               borderColor: Colors.white,
 
@@ -103,14 +103,14 @@ class _UpdateDepartmentScreenState extends State<UpdateDepartmentScreen> {
                               value.updateDepartment(context,id: widget.id );
                             }
                           },
-                          title: 'Save',
+                          title: '${getTranslated('save', context)}',
                         ),
                         SizedBox(height: 16),
                         CustomButton(
                           onTap: () {
                             Navigator.pop(context) ;
                           },
-                          title: 'Cancel',
+                          title: '${getTranslated('cancel', context)}',
                           textColor: ColorResources.primaryColor2700,
                           color: Colors.white,
                         ),

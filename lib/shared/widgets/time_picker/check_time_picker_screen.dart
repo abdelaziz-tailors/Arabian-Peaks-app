@@ -11,7 +11,6 @@ import '../../../utils/custom_themes.dart';
 import '../../component/button/custom_button.dart';
 import 'date_time_provider.dart';
 
-
 class DateTimePickerScreen extends StatelessWidget {
   final TextEditingController checkInController;
   final TextEditingController checkOutController;
@@ -27,12 +26,9 @@ class DateTimePickerScreen extends StatelessWidget {
   void _showDateTimePicker(BuildContext context, bool isCheckIn) {
     DateTime now = DateTime.now();
     DateTime selectedDateTime = now;
-    DateTime minDate = isCheckIn ? now : (Provider.of<DateTimeProvider>(context, listen: false).checkIn ?? now);
-
-    if (!isCheckIn && Provider.of<DateTimeProvider>(context, listen: false).checkOut != null &&
-        Provider.of<DateTimeProvider>(context, listen: false).checkOut!.isBefore(minDate)) {
-      selectedDateTime = minDate;
-    }
+    DateTime minDate = isCheckIn
+        ? now
+        : (Provider.of<DateTimeProvider>(context, listen: false).checkIn ?? now);
 
     DateTime initialDateTime = isCheckIn
         ? (Provider.of<DateTimeProvider>(context, listen: false).checkIn != null &&
@@ -73,23 +69,30 @@ class DateTimePickerScreen extends StatelessWidget {
                       textColor: ColorResources.white,
                     ),
                   ),
-                  SizedBox(width: 10),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: CustomButton(
                       title: getTranslated('confirm', context),
                       onTap: () {
                         if (isCheckIn) {
-                          Provider.of<DateTimeProvider>(context, listen: false).updateCheckIn(selectedDateTime);
-                          checkInController.text = DateFormat("yyyy-MM-dd hh:mm a").format(selectedDateTime);
+                          Provider.of<DateTimeProvider>(context, listen: false)
+                              .updateCheckIn(selectedDateTime);
+                          checkInController.text = DateFormat("yyyy-MM-dd hh:mm a")
+                              .format(selectedDateTime);
                         } else {
-                          if (selectedDateTime.isBefore(Provider.of<DateTimeProvider>(context, listen: false).checkIn!)) {
+                          if (selectedDateTime.isBefore(
+                              Provider.of<DateTimeProvider>(context, listen: false)
+                                  .checkIn!)) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text("Check-Out cannot be before Check-In")),
+                              const SnackBar(
+                                  content: Text("Check-Out cannot be before Check-In")),
                             );
                             return;
                           }
-                          Provider.of<DateTimeProvider>(context, listen: false).updateCheckOut(selectedDateTime);
-                          checkOutController.text = DateFormat("yyyy-MM-dd hh:mm a").format(selectedDateTime);
+                          Provider.of<DateTimeProvider>(context, listen: false)
+                              .updateCheckOut(selectedDateTime);
+                          checkOutController.text = DateFormat("yyyy-MM-dd hh:mm a")
+                              .format(selectedDateTime);
                         }
                         Navigator.pop(context);
                       },
@@ -118,14 +121,16 @@ class DateTimePickerScreen extends StatelessWidget {
                 Expanded(
                   child: GestureDetector(
                     onTap: () => _showDateTimePicker(context, true),
-                    child: _buildDateTimeField(context,'${getTranslated('check_in', context)}', provider.checkIn),
+                    child: _buildDateTimeField(
+                        context, '${getTranslated('check_in', context)}', provider.checkIn),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: GestureDetector(
                     onTap: () => _showDateTimePicker(context, false),
-                    child: _buildDateTimeField(context,'${getTranslated('check_out', context)}', provider.checkOut),
+                    child: _buildDateTimeField(
+                        context, '${getTranslated('check_out', context)}', provider.checkOut),
                   ),
                 ),
               ],
@@ -138,7 +143,7 @@ class DateTimePickerScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDateTimeField(context,String label, DateTime? dateTime) {
+  Widget _buildDateTimeField(BuildContext context, String label, DateTime? dateTime) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -152,19 +157,17 @@ class DateTimePickerScreen extends StatelessWidget {
             color: Colors.white,
             boxShadow: [
               BoxShadow(
-                color:Colors.black.withOpacity(0.2), // لون الظل
-                offset: Offset(0, 4), // x:0 → ما فيه ظل يمين/يسار، y:4 → ظل من الأسفل
-                blurRadius: 24,       // نعومة الظل
-                spreadRadius: 0,      // مدى انتشار الظل
+                color: Colors.black.withOpacity(0.1),
+                offset: const Offset(0, 4),
+                blurRadius: 24,
+                spreadRadius: 0,
               ),
             ],
           ),
           child: Row(
             children: [
               Text(
-                '${dateTime == null
-                    ? getTranslated('select_date', context)
-                    : DateFormat('dd-MM-yyyy').format(dateTime)}',
+                '${dateTime == null ? getTranslated('select_date', context) : DateFormat('dd-MM-yyyy').format(dateTime)}',
                 style: TextStyles()
                     .getTitleStyle()
                     .copyWith(color: dateTime != null ? Colors.black : ColorResources.hintText),
@@ -192,8 +195,8 @@ class DateTimePickerScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.2),
-                offset: Offset(0, 4), // ظل من الأسفل
+                color: Colors.black.withOpacity(0.1),
+                offset: const Offset(0, 4),
                 blurRadius: 24,
                 spreadRadius: 0,
               ),

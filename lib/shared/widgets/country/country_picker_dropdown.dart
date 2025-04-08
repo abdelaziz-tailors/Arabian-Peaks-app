@@ -180,6 +180,14 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              blurRadius: 18,
+              spreadRadius: 0,
+              offset: Offset(0, 2),
+            ),
+          ],
         ),
         child: Row(
           children: [

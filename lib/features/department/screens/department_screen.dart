@@ -1,5 +1,6 @@
 import 'package:arabian_peaks_app/features/department/controller/department_controller.dart';
 import 'package:arabian_peaks_app/features/department/widgets/add_new_department.dart';
+import 'package:arabian_peaks_app/localization/language_constrants.dart';
 import 'package:arabian_peaks_app/utils/colors.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
@@ -34,9 +35,9 @@ class _DepartmentsScreenState extends State<DepartmentsScreen> {
   Widget build(BuildContext context) {
     final load = context.watch<DepartmentController>().isLoading ;
     return Scaffold(
-      appBar: const CustomAppBar(
+      appBar:  CustomAppBar(
         showIcon: true,
-        title: "Departments",
+        title: "${getTranslated('departments', context)}",
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -71,7 +72,7 @@ class _DepartmentsScreenState extends State<DepartmentsScreen> {
                           ));
                     },
                   )
-                      :  const DepartmentNotFound(title: 'No Departments',) :
+                      :   DepartmentNotFound(title: '${getTranslated('no_departments', context)}',) :
                   const SizedBox()
                   ,
 
@@ -112,7 +113,7 @@ class _DepartmentsScreenState extends State<DepartmentsScreen> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 const Icon(Icons.add, color: ColorResources.primaryColor2700),
-                                Text("Add New Department",
+                                Text("${getTranslated('add_new_department', context)}",
                                     style: TextStyles().getTitleStyle().copyWith(
                                         color: ColorResources.primaryColor2700
                                     )),
@@ -124,7 +125,7 @@ class _DepartmentsScreenState extends State<DepartmentsScreen> {
                     ),
                     SizedBox(height: 16),
                     CustomButton(
-                      title: 'Cancel',
+                      title: '${getTranslated('cancel', context)}',
                       textColor: Colors.white,
                       color: ColorResources.primaryColor2700,
                       onTap: () {

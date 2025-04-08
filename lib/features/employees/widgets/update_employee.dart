@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../helpers/validator.dart';
+import '../../../localization/language_constrants.dart';
 import '../../../shared/component/appbars/ custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/component/custom_text.dart';
@@ -50,9 +51,9 @@ class _UpdateEmployeeState extends State<UpdateEmployee> {
         FocusManager.instance.primaryFocus?.unfocus();
       },
       child: Scaffold(
-        appBar: const CustomAppBar(
+        appBar:  CustomAppBar(
           showIcon: true,
-          title: 'Update Employee',
+          title: '${getTranslated('update_employee', context)}',
         ),
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
@@ -68,26 +69,26 @@ class _UpdateEmployeeState extends State<UpdateEmployee> {
                       child: ListView(
                         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                         children: [
-                          const CustomText('Full Name'),
+                           CustomText('${getTranslated('full_name', context)}'),
                           SizedBox(height: 8,),
                           CustomTextFormFiled(
                             validator: Validator.validateUsername,
-                            hintText: 'Enter full name',
+                            hintText: '${getTranslated('enter_full_name', context)}',
                             borderColor: Colors.white,
                             controller: value.fullNameController,
                           ),
                           SizedBox(height: 12,),
-                          const CustomText('Email Address'),
+                           CustomText('${getTranslated('email_address', context)}'),
                           SizedBox(height: 8,),
                           CustomTextFormFiled(
                             validator: Validator.validateEmail,
-                            hintText: 'Enter email address',
+                            hintText: '${getTranslated('enter_email', context)}',
                             borderColor: Colors.white,
                             controller: value.emailController,
                           ),
                     IDPhoneValidationScreen(controller: value.phoneController,),
                           SizedBox(height: 12,),
-                          const CustomText('Responsibility'),
+                           CustomText('${getTranslated('responsibility', context)}'),
                           SizedBox(height: 8,),
                           Row(
                             children: [
@@ -127,7 +128,7 @@ class _UpdateEmployeeState extends State<UpdateEmployee> {
                                                   vertical: 8
                                               ),
                                               child: Text(
-                                                'Head',
+                                                '${getTranslated('head', context)}',
                                                 style: TextStyles().getSupTitleStyle(fontSize: 16),
                                               ),
                                             ),
@@ -175,7 +176,7 @@ class _UpdateEmployeeState extends State<UpdateEmployee> {
                                                   vertical: 8
                                               ),
                                               child: Text(
-                                                'Employee',
+                                                '${getTranslated('employee', context)}',
                                                 style: TextStyles().getSupTitleStyle(fontSize: 16),
                                               ),
                                             ),
@@ -196,7 +197,7 @@ class _UpdateEmployeeState extends State<UpdateEmployee> {
                         value.updateEmployees(context, id: widget.id, departmentId: widget.departmentId);
                       }
                     },
-                    title: 'Save',
+                    title: '${getTranslated('save', context)}',
                     color: ColorResources.primaryColor2700,
                     loading: value.isNewEmployee,
                     loadColor: Colors.white,
@@ -206,7 +207,7 @@ class _UpdateEmployeeState extends State<UpdateEmployee> {
                     onTap:(){
                       Navigator.pop(context);
                     },
-                    title: 'Cancel',
+                    title: '${getTranslated('cancel', context)}',
                     textColor: ColorResources.primaryColor2700,
                     color: ColorResources.white,
                   ) ,

@@ -22,12 +22,12 @@ class NoInternetOrDataScreenWidget extends StatelessWidget {
       child: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
         Image.asset(isNoInternet ? Images.noInternet :icon != null? icon! : Images.noData, width: 75),
         if(isNoInternet)
-          Text(getTranslated('OPPS', context)!, style: titilliumBold.copyWith(fontSize: 30,
+          Text(getTranslated('OPPS', context)!, style: TextStyles().getDisplayBoldStyle().copyWith(fontSize: 30,
               color: Colors.white)),
 
         const SizedBox(height: Dimensions.paddingSizeDefault),
         Text(isNoInternet ? getTranslated('no_internet_connection', context)! : message != null? getTranslated(message, context)??'' : getTranslated('no_data_found', context)??'',
-            textAlign: TextAlign.center, style: textRegular.copyWith()),
+            textAlign: TextAlign.center, style:TextStyles().getSupDescriptionStyle()),
         const SizedBox(height: 20),
         isNoInternet ? Container(height: 45,
           margin: const EdgeInsets.symmetric(horizontal: 40),
@@ -41,7 +41,7 @@ class NoInternetOrDataScreenWidget extends StatelessWidget {
             child: Container(
               width: double.infinity,
               alignment: Alignment.center,
-              child: Text(getTranslated('RETRY', context)!, style: titleSemiBold.copyWith(color: Theme.of(context).highlightColor, fontSize: Dimensions.fontSizeLarge)),
+              child: Text(getTranslated('RETRY', context)!, style: TextStyles().getDisplayMediumStyle().copyWith(color: Theme.of(context).highlightColor, fontSize: Dimensions.fontSizeLarge)),
             ),
           ),
         ) : const SizedBox.shrink(),

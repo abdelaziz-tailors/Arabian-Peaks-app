@@ -140,7 +140,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   child: Row(
                     children: [
                       Text(
-                        'Results for ‘${searchController.text}’',
+                        '${getTranslated('results_for', context)} ‘${searchController.text}’',
                         style: TextStyles().getTitleStyle(fontSize: 16),
                       ) ,
                       Spacer(),
@@ -232,7 +232,7 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
           SizedBox(height: 8),
           CustomTextFieldWidget(
-            hintText: 'Ex:',
+            hintText: '${getTranslated('ex', context)}',
             controller: capacityController,
             borderColor: Colors.transparent,
           ),
@@ -249,7 +249,7 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
           SizedBox(height: 8),
           CustomTextFieldWidget(
-            hintText: 'Ex:',
+            hintText: '${getTranslated('ex', context)}',
             controller: locationController,
             borderColor: Colors.transparent,
             readOnly: true,
@@ -268,7 +268,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     locationController.clear();
                     // تطبيق الفلتر
                   },
-                  title: 'Clear All',
+                  title: '${getTranslated('clear_all', context)}',
                   color: Colors.white,
                   textColor: ColorResources.primaryColor2700,
                 ),
@@ -285,7 +285,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     );
                     Navigator.pop(context);
                   },
-                  title: 'Apply',
+                  title: '${getTranslated('apply', context)}',
                   textColor: Colors.white,
                   color: ColorResources.primaryColor2700,
                 ),

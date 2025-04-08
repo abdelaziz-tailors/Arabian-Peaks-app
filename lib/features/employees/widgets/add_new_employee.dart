@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../helpers/validator.dart';
+import '../../../localization/language_constrants.dart';
 import '../../../shared/component/appbars/ custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/component/custom_text.dart';
@@ -43,9 +44,9 @@ class _AddNewEmployeeState extends State<AddNewEmployee> {
         FocusManager.instance.primaryFocus?.unfocus();
       },
       child: Scaffold(
-        appBar: const CustomAppBar(
+        appBar:  CustomAppBar(
           showIcon: true,
-          title: 'Add Employee',
+          title: '${getTranslated('add_new_employee', context)}',
         ),
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
@@ -61,37 +62,37 @@ class _AddNewEmployeeState extends State<AddNewEmployee> {
                       child: ListView(
                         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                     children: [
-                      const CustomText('Full Name'),
+                       CustomText('${getTranslated('full_name', context)}'),
                       SizedBox(height: 8,),
                       CustomTextFormFiled(
                         validator: Validator.validateUsername,
-                        hintText: 'Enter full name',
+                        hintText: '${getTranslated('enter_full_name', context)}',
                         borderColor: Colors.white,
                         controller: value.fullNameController,
                       ),
                       SizedBox(height: 12,),
-                      const CustomText('Email Address'),
+                       CustomText('${getTranslated('email_address', context)}'),
                       SizedBox(height: 8,),
                       CustomTextFormFiled(
                         validator: Validator.validateEmail,
-                        hintText: 'Enter email address',
+                        hintText: '${getTranslated('enter_email', context)}',
                         borderColor: Colors.white,
                         controller: value.emailController,
                         textInputType: TextInputType.emailAddress,
                       ),
                       IDPhoneValidationScreen(controller: value.phoneController,),
                       SizedBox(height: 12,),
-                      const CustomText('Password'),
+                       CustomText('${getTranslated('password', context)}'),
                       SizedBox(height: 8,),
                       CustomTextFieldWidget(
                         isPassword: true,
                         validator: Validator.validatePassword,
-                        hintText: 'Enter password',
+                        hintText: '${getTranslated('enter_password', context)}',
                         controller: value.passwordController,
                         borderColor: Colors.white,
                       ),
                       SizedBox(height: 12,),
-                      const CustomText('Responsibility'),
+                       CustomText('${getTranslated('responsibility', context)}'),
                       SizedBox(height: 8,),
                       Row(
                         children: [
@@ -131,7 +132,7 @@ class _AddNewEmployeeState extends State<AddNewEmployee> {
                                               vertical: 8
                                           ),
                                           child: Text(
-                                            'Head',
+                                            '${getTranslated('head', context)}',
                                             style: TextStyles().getSupTitleStyle(fontSize: 16),
                                           ),
                                         ),
@@ -179,7 +180,7 @@ class _AddNewEmployeeState extends State<AddNewEmployee> {
                                             vertical: 8
                                           ),
                                           child: Text(
-                                            'Employee',
+                                            '${getTranslated('employee', context)}',
                                             style: TextStyles().getSupTitleStyle(fontSize: 16),
                                           ),
                                         ),
@@ -200,7 +201,7 @@ class _AddNewEmployeeState extends State<AddNewEmployee> {
                           value.addNewEmployees(context, id: widget.id);
                         }
                       },
-                      title: 'Save',
+                      title: '${getTranslated('save', context)}',
                       color: ColorResources.primaryColor2700,
                     loading: value.isNewEmployee,
                     loadColor: Colors.white,
@@ -210,7 +211,7 @@ class _AddNewEmployeeState extends State<AddNewEmployee> {
                     onTap:(){
                       Navigator.pop(context);
                     },
-                    title: 'Cancel',
+                    title: '${getTranslated('cancel', context)}',
                     textColor: ColorResources.primaryColor2700,
                     color: ColorResources.white,
                   ) ,

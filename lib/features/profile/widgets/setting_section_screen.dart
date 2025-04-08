@@ -170,8 +170,6 @@ class _SettingSectionScreenState extends State<SettingSectionScreen> {
                 ontap: () =>showModalBottomSheet(
                   context: context,
                   isScrollControlled: true,
-                  isDismissible: false, // Always enabled
-                  enableDrag: false, // Prevent accidental closing
                   shape: const RoundedRectangleBorder(
                     borderRadius: BorderRadius.vertical(
                       top: Radius.circular(16.0),

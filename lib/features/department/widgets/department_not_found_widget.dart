@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../localization/language_constrants.dart';
 import '../../../utils/custom_themes.dart';
 
 class DepartmentNotFound  extends StatelessWidget {
@@ -26,7 +27,7 @@ class DepartmentNotFound  extends StatelessWidget {
         ),
         Center(
           child: Text(
-            'You have nothing on your list yet.\nItn\'s never too late to change it',
+            '${getTranslated('empty_list_message', context)}',
             style: TextStyles().getSupDescriptionStyle(),
           ),
         ),

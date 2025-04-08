@@ -50,7 +50,7 @@ class _IDPhoneValidationScreenState extends State<IDPhoneValidationScreen> {
                   validator: validatePhone,
                   controller: widget.controller,
                   textInputType: TextInputType.phone,
-                  borderColor: Colors.white,
+
                 ),
               ),
             ],

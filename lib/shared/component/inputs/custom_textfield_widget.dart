@@ -40,7 +40,7 @@ class CustomTextFieldWidget extends StatefulWidget {
   final bool showLabelText;
   final String? countryDialCode;
   final double prefixHeight;
-  final Color borderColor;
+  final Color? borderColor;
   final List<TextInputFormatter>? inputFormatters;
   final Function(CountryCode countryCode)? onCountryChanged;
   final bool required;
@@ -80,7 +80,7 @@ class CustomTextFieldWidget extends StatefulWidget {
     this.titleText,
     this.nextFocus,
     this.isEnabled = true,
-    this.borderColor = const Color(0xFFBFBFBF),
+    this.borderColor  ,
     this.inputType = TextInputType.text,
     this.inputAction = TextInputAction.next,
     this.maxLines = 1,
@@ -140,7 +140,7 @@ class _CustomTextFieldWidgetState extends State<CustomTextFieldWidget> {
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.2),
+                color: Colors.black.withOpacity(0.1),
                 offset: Offset(0, 4), // ظل من الأسفل
                 blurRadius: 4,
                 spreadRadius: 0,
@@ -180,10 +180,15 @@ class _CustomTextFieldWidgetState extends State<CustomTextFieldWidget> {
               alignLabelWithHint: true,
               border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: widget.borderColor,
+                  borderSide: BorderSide(color: widget.borderColor??const Color(0xFFBFBFBF),
                     width: widget.showBorder ? 0 : .75,)),
-              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide.none),
+              focusedBorder: OutlineInputBorder(
+                //<-- SEE HERE
+                borderSide: BorderSide(
+                    width: widget.borderWidth ?? 1,
+                    color: widget.borderColor ?? ColorResources.primaryColor2700),
+                borderRadius: BorderRadius.circular(widget.borderRadius ?? 10),
+              ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,

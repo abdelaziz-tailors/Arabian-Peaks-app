@@ -2,8 +2,10 @@
 import 'package:arabian_peaks_app/main.dart';
 import 'package:flutter/material.dart';
 
-ThemeData light({Color? primaryColor, Color? secondaryColor}) => ThemeData(
-  fontFamily: prefs?.getString('lang') == 'ar' ? 'Cairo' : 'Alexandria',
+import '../core/resources/ font_manager.dart';
+
+ThemeData light(String langCode, {Color? primaryColor, Color? secondaryColor}) => ThemeData(
+  fontFamily: FontConstants.getFontFamily(langCode),
   primaryColor: primaryColor ?? const Color(0xFF146AA1),
   scaffoldBackgroundColor: Color(0xffFCFCFC),
   brightness: Brightness.light,

@@ -85,7 +85,7 @@ class CustomButton extends StatelessWidget {
             padding: !_widerPadding
                 ? EdgeInsets.symmetric(vertical: 4, horizontal: 8)
                 : EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-            elevation: 0,
+            elevation: 1,
             shape: _isRounded
                 ? RoundedRectangleBorder(
                 borderRadius:
@@ -131,9 +131,9 @@ class CustomButton extends StatelessWidget {
                   ),
                   Text(
                     _title,
-                    style: TextStyles().getRegularStyle()
+                    style: TextStyles().getTitleStyle()
                         .copyWith(
-                        fontSize: _fontSize ?? 14,
+                        fontSize: _fontSize ?? 16,
                         color: _textColor ?? Colors.white),
                   ),
                 ],

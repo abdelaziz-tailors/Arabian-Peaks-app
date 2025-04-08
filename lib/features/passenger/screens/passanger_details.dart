@@ -1,13 +1,8 @@
 import 'package:arabian_peaks_app/utils/custom_themes.dart';
-import 'package:awesome_dialog/awesome_dialog.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dotted_border/dotted_border.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-
 import '../../../localization/language_constrants.dart';
 import '../../../shared/component/appbars/ custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
@@ -63,7 +58,9 @@ class _PassengersDetailsState extends State<PassengersDetails> {
                         // Action on button tap
                       },
                       child: GestureDetector(
-                        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const AddPassengerScreen())),
+                        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) =>  AddPassengerScreen(
+                          newPassenger: true,
+                        ))),
                         child: DottedBorder(
                           borderType: BorderType.RRect,
                           radius: Radius.circular(16),
@@ -108,7 +105,7 @@ class _PassengersDetailsState extends State<PassengersDetails> {
                           message:
                           '${getTranslated('lorem_text', context)}',
                           buttonText:'${getTranslated('go_to_home', context)}',
-                          iconButtonColor: 'assets/svg_icon/home-3.svg',
+                          iconButtonColor: 'assets/svg/home-3.svg',
                           buttonColor: Colors.white,
                           textButtonColor: ColorResources.primaryColor2700,
                           onTap: () {

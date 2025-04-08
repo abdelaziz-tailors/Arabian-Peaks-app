@@ -113,6 +113,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final langCode = Provider.of<LocalizationController>(context, listen: false).locale.languageCode;
+
     List<Locale> locals = [];
     for (var language in AppConstants.languages) {
       locals.add(Locale(language.languageCode!, language.countryCode));
@@ -123,10 +125,7 @@ class MyApp extends StatelessWidget {
           title: AppConstants.appName,
           navigatorKey: navigatorKey,
           debugShowCheckedModeBanner: false,
-          theme: themeController.darkTheme ? dark : light(
-            primaryColor: themeController.selectedPrimaryColor,
-            secondaryColor: themeController.selectedPrimaryColor,
-          ),
+          theme: light(langCode),
           locale: Provider.of<LocalizationController>(context).locale,
           localizationsDelegates: [
             AppLocalization.delegate,

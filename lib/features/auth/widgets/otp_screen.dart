@@ -131,37 +131,40 @@ class _OtpScreenState extends State<OtpScreen> with TickerProviderStateMixin {
                 ),
                 const SizedBox(height: 12),
                 Center(
-                  child:Pinput(
-                    length: 4,
-                    controller: authController.pinController,
-                    defaultPinTheme: pinTheme,
-                    focusedPinTheme: PinTheme(
-                      width: 56,
-                      height: 56,
-                      textStyle: TextStyles().getRegularStyle().copyWith(
+                  child:Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: Pinput(
+                      length: 4,
+                      controller: authController.pinController,
+                      defaultPinTheme: pinTheme,
+                      focusedPinTheme: PinTheme(
+                        width: 56,
+                        height: 56,
+                        textStyle: TextStyles().getRegularStyle().copyWith(
 
+                        ),
+                        decoration: BoxDecoration(
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.1),
+                              offset: Offset(0, 3), // ظل من الأسفل
+                              blurRadius: 24,
+                              spreadRadius: 0,
+                            ),
+                          ],
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: ColorResources.primaryColor2700),
+                        ),
                       ),
-                      decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            offset: Offset(0, 3), // ظل من الأسفل
-                            blurRadius: 24,
-                            spreadRadius: 0,
-                          ),
-                        ],
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: ColorResources.primaryColor2700),
-                      ),
+                      validator: (pin) {
+                        if (pin == null || pin.length < 4) {
+                          return '${getTranslated('enter_4_digits', context)}';
+                        }
+                        return null;
+                      },
+                      onCompleted: (pin) => debugPrint('Completed: $pin'),
                     ),
-                    validator: (pin) {
-                      if (pin == null || pin.length < 4) {
-                        return '${getTranslated('enter_4_digits', context)}';
-                      }
-                      return null;
-                    },
-                    onCompleted: (pin) => debugPrint('Completed: $pin'),
                   )
                   ,
                 ),

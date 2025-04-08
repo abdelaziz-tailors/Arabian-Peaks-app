@@ -7,6 +7,7 @@ class AppConstants {
   static const String theme = 'theme';
   static const String countryCode = "country_code";
   static const String lang = 'lang';
+  static const String dioLang = 'Accept-Language';
   static const String languageCode = 'language_code';
   static List<LanguageModel> languages = [
     LanguageModel(languageName: 'Arabic', countryCode: 'SA', languageCode: 'ar'),

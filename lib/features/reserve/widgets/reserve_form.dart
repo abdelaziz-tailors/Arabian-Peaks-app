@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:arabian_peaks_app/features/reserve/controller/reserve_controller.dart';
 import 'package:arabian_peaks_app/utils/flutter_toast.dart';
 import 'package:flutter/material.dart';
@@ -25,9 +23,21 @@ class ReserveForm extends StatefulWidget {
   final String location;
   final String port;
   final String boatName;
-  final bool isUpdate ;
+  final bool isUpdate;
 
-  const ReserveForm({super.key, this.isUpdate = false, required this.id, required this.boatName, required this.checkIn, required this.checkOut, required this.hours, required this.passengers, required this.location, required this.port, required this.boatId});
+  const ReserveForm({
+    super.key,
+    this.isUpdate = false,
+    required this.id,
+    required this.boatName,
+    required this.checkIn,
+    required this.checkOut,
+    required this.hours,
+    required this.passengers,
+    required this.location,
+    required this.port,
+    required this.boatId,
+  });
 
   @override
   State<ReserveForm> createState() => _ReserveFormState();
@@ -38,14 +48,15 @@ class _ReserveFormState extends State<ReserveForm> {
 
   @override
   void initState() {
+    super.initState();
     final viewModel = Provider.of<ReserveController>(context, listen: false);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final datePicker = Provider.of<DateTimeProvider>(context, listen: false);
 
-      if (widget.isUpdate == false) {
+      if (!widget.isUpdate) {
         datePicker.checkIn = null;
         datePicker.checkOut = null;
-        datePicker.hoursDifference= '0' ;
+        datePicker.hoursDifference = '0';
         viewModel.selectedCountry = null;
       } else {
         datePicker.checkIn = DateTime.parse(widget.checkIn);
@@ -54,7 +65,12 @@ class _ReserveFormState extends State<ReserveForm> {
         viewModel.selectedCountry = widget.location;
       }
     });
-    viewModel.fetchRegions(boatId: widget.boatId) ;
+
+    viewModel.fetchRegions(boatId: widget.boatId);
+    _setTextControllers(viewModel);
+  }
+
+  void _setTextControllers(ReserveController viewModel) {
     viewModel.boatNameController.text = widget.boatName;
     viewModel.startTimeController.text = widget.checkIn;
     viewModel.endTimeController.text = widget.checkOut;
@@ -62,13 +78,10 @@ class _ReserveFormState extends State<ReserveForm> {
     viewModel.portController.text = widget.port;
     viewModel.hoursController.text = widget.hours;
     viewModel.passengersCountController.text = widget.passengers;
-    super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    log('${widget.isUpdate}');
-    log('${widget.checkIn}');
     final viewModel = Provider.of<ReserveController>(context, listen: false);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -77,55 +90,70 @@ class _ReserveFormState extends State<ReserveForm> {
         child: ListView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           children: [
-            const SizedBox(height: 12,),
-            Text('${getTranslated('hi', context)}', style: TextStyles().getTitleStyle()),
-            const SizedBox(height: 12,),
+            const SizedBox(height: 12),
+            Text('${getTranslated('hi', context)}', style: TextStyles().getRegularStyle()),
+            const SizedBox(height: 12),
             Text(
               '${getTranslated('required_fields_fill', context)}',
-              style: TextStyles().getTitleStyle().copyWith(
-                  fontSize: 16, fontWeight: FontWeight.w300),
+              style: TextStyles().getTitleStyle().copyWith(fontSize: 16, fontWeight: FontWeight.w300),
             ),
-            const SizedBox(height: 12,),
+            const SizedBox(height: 12),
             _buildTitle('${getTranslated('boat_name', context)}'),
-            const SizedBox(height: 8,),
-            _buildTextField(widget.boatName,
-                readOnly: true, controller: viewModel.boatNameController, validator: _validateRequiredField),
-            const SizedBox(height: 12,),
+            const SizedBox(height: 8),
+            _buildTextField(
+              widget.boatName,
+              readOnly: true,
+              controller: viewModel.boatNameController,
+              validator: _validateRequiredField,
+            ),
+            const SizedBox(height: 12),
             DateTimePickerScreen(
               checkInController: viewModel.startTimeController,
               checkOutController: viewModel.endTimeController,
               hoursDifferenceController: viewModel.hoursController,
             ),
-            const SizedBox(height: 12,),
+            const SizedBox(height: 12),
             _buildTitle('${getTranslated('passengers', context)}'),
-            const SizedBox(height: 8,),
+            const SizedBox(height: 8),
             _buildTextField(
-            '${getTranslated('enter_passengers', context)}',
-                controller: viewModel.passengersCountController,
-                keyboardType: TextInputType.number,
-                validator: _validateNumberField),
-            const SizedBox(height: 12,),
+              '${getTranslated('enter_passengers', context)}',
+              controller: viewModel.passengersCountController,
+              keyboardType: TextInputType.number,
+              validator: _validateNumberField,
+            ),
+            const SizedBox(height: 12),
             _buildTitle('${getTranslated('location', context)}'),
-            const SizedBox(height: 8,),
+            const SizedBox(height: 8),
             CustomTextFieldWidget(
               hintText: '${getTranslated('location', context)}',
               controller: viewModel.locationController,
               borderColor: Colors.transparent,
               readOnly: true,
-              onTap: (){
-                Navigator.push(context,  MaterialPageRoute(builder: (context) => RegionsScreen(controller: viewModel.locationController,regionsId: viewModel.locationIdController,)));
+              validator: _validateRequiredField,
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => RegionsScreen(
+                      controller: viewModel.locationController,
+                      regionsId: viewModel.locationIdController,
+                    ),
+                  ),
+                );
               },
             ),
-            const SizedBox(height: 12,),
+            const SizedBox(height: 12),
             _buildTitle('${getTranslated('port', context)}'),
-            const SizedBox(height: 8,),
+            const SizedBox(height: 8),
             _buildTextField(
-                readOnly: true,
-                '${getTranslated('${getTranslated('port', context)}', context)}',
-                controller: viewModel.portController, validator: _validateRequiredField),
-            SizedBox(height: 24),
+              '${getTranslated('port', context)}',
+              readOnly: true,
+              controller: viewModel.portController,
+              validator: _validateRequiredField,
+            ),
+            const SizedBox(height: 24),
             _buildSubmitButton(viewModel),
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
           ],
         ),
       ),
@@ -141,11 +169,13 @@ class _ReserveFormState extends State<ReserveForm> {
     );
   }
 
-  Widget _buildTextField(String hint,
-      {TextEditingController? controller,
+  Widget _buildTextField(
+      String hint, {
+        TextEditingController? controller,
         bool readOnly = false,
         TextInputType keyboardType = TextInputType.text,
-        String? Function(String?)? validator}) {
+        String? Function(String?)? validator,
+      }) {
     return CustomTextFormFiled(
       borderColor: Colors.white,
       readOnly: readOnly,
@@ -165,9 +195,11 @@ class _ReserveFormState extends State<ReserveForm> {
       color: ColorResources.primaryColor2700,
       onTap: () {
         if (_formKey.currentState!.validate()) {
-        widget.isUpdate==true ? viewModel.updateReservation(context,reservationId: widget.id, boatId: widget.boatId) :  viewModel.createReservation(context,boatId: widget.boatId);
+          widget.isUpdate
+              ? viewModel.updateReservation(context, reservationId: widget.id, boatId: widget.boatId)
+              : viewModel.createReservation(context, boatId: widget.boatId);
         } else {
-          FlutterToast.showToast('Please fill all the required fields.',type: ToastType.warning);
+          FlutterToast.showToast('${getTranslated('required_fields_fill', context)}', type: ToastType.warning);
         }
       },
     );
@@ -175,17 +207,17 @@ class _ReserveFormState extends State<ReserveForm> {
 
   String? _validateRequiredField(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'This field is required';
+      return '${getTranslated('this_field_is_required', context)}';
     }
     return null;
   }
 
   String? _validateNumberField(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'This field is required';
+      return '${getTranslated('this_field_is_required', context)}';
     }
     if (int.tryParse(value) == null || int.parse(value) <= 0) {
-      return 'Please enter a valid number';
+      return '${getTranslated('valid_number', context)}';
     }
     return null;
   }

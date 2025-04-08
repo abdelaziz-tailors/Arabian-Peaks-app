@@ -62,6 +62,7 @@ flutter:
   fonts:
     - family: Alexandria
       fonts:
+        - asset: assets/fonts/Alexandria/static/Alexandria-Black.ttf
         - asset: assets/fonts/Alexandria/static/Alexandria-Bold.ttf
         - asset: assets/fonts/Alexandria/static/Alexandria-ExtraBold.ttf
         - asset: assets/fonts/Alexandria/static/Alexandria-SemiBold.ttf
@@ -76,6 +77,15 @@ flutter:
         - asset: assets/fonts/Cairo/static/Cairo-SemiBold.ttf
         - asset: assets/fonts/Cairo/static/Cairo-Regular.ttf
         - asset: assets/fonts/Cairo/static/Cairo-Light.ttf
+    - family: Tajawal
+      fonts:
+        - asset: assets/fonts/Tajawal/Tajawal-Black.ttf
+        - asset: assets/fonts/Tajawal/Tajawal-Bold.ttf
+        - asset: assets/fonts/Tajawal/Tajawal-ExtraBold.ttf
+        - asset: assets/fonts/Tajawal/Tajawal-Medium.ttf
+        - asset: assets/fonts/Tajawal/Tajawal-Regular.ttf
+        - asset: assets/fonts/Tajawal/Tajawal-Light.ttf
+        - asset: assets/fonts/Tajawal/Tajawal-ExtraLight.ttf
 flutter_icons:
   android: true
   ios: true

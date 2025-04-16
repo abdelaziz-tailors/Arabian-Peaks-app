@@ -93,10 +93,6 @@ class _BookingScreenState extends State<BookingScreen>
       child: AllPageScreen(status: status), // تأكد أن الشاشة تحتوي على ListView
     );
   }
-
-
-
-
   Color getStatusColor(String status) {
     switch (status) {
       case "pending":
@@ -107,6 +103,8 @@ class _BookingScreenState extends State<BookingScreen>
         return Colors.green.withOpacity(0.5);
       case 'completed':
         return ColorResources.completed;
+      case 'confirmed':
+        return ColorResources.ConfirmedColor;
       default:
         return const Color(0xffFBFCC5).withOpacity(0.5); // Default color
     }

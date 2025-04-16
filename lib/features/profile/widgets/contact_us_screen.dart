@@ -9,6 +9,7 @@ import '../../../shared/component/appbars/ custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/component/custom_text.dart';
 import '../../../shared/component/inputs/ new/ customTextFormField. dart.dart';
+import '../../../shared/widgets/id_phone_validation_screen.dart';
 import '../../../shared/widgets/social_media_button.dart';
 
 class ContactUsScreen extends StatelessWidget {
@@ -53,14 +54,9 @@ class ContactUsScreen extends StatelessWidget {
                         return null;
                       },
                     ),
-                    _buildLabel('${getTranslated('phone_number', context)}'),
-                    _buildInputField(
-                      icon: Images.smallphoneicon,
-                      controller: value.phoneController,
-                      hintText: '${getTranslated('enter_phone_number', context)}',
-                      keyboardType: TextInputType.phone,
-                      validator: (val) => val!.isEmpty ? '${getTranslated('phone_number_is_required', context)}' : null,
-                    ),
+
+                    IDPhoneValidationScreen(controller: value.phoneController,),
+
                     _buildLabel('${getTranslated('message', context)}'),
                     CustomTextFormFiled(
                       borderColor: Colors.transparent,

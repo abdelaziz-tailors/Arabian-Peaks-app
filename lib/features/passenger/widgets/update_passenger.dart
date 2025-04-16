@@ -1,7 +1,6 @@
 import 'package:arabian_peaks_app/main.dart';
 import 'package:arabian_peaks_app/shared/widgets/arrow_back_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../../../localization/language_constrants.dart';
@@ -26,7 +25,8 @@ class UpdatePassenger extends StatefulWidget {
   final String exDate ;
   final String idFront ;
   final String idBack ;
-  const UpdatePassenger({super.key, required this.passengerId, required this.name, required this.email, required this.phone, required this.idNumber, required this.exDate, required this.idFront, required this.idBack});
+  final String? reservationsId ;
+  const UpdatePassenger({super.key, required this.passengerId, required this.name, required this.email, required this.phone, required this.idNumber, required this.exDate, required this.idFront, required this.idBack,  this.reservationsId});
 
   @override
   State<UpdatePassenger> createState() => _UpdatePassengerState();
@@ -135,31 +135,29 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
   Widget _buildSubmitButton(PassengerController viewmodel) {
     return Column(
       children: [
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 24),
-          child: CustomButton(
-            loading: context.watch<PassengerController>().passengersLoading,
-            title: '${getTranslated('save', context)}',
-            textColor: Colors.white,
-            color: ColorResources.primaryColor2700,
-            onTap: () {
-              if (_formKey.currentState!.validate()) {
-                viewmodel.updatePassengers(context,passengerId: widget.passengerId);
-              }
-            },
-          ),
+        SizedBox(height: 12,),
+        CustomButton(
+          loading: context.watch<PassengerController>().passengersLoading,
+          title: '${getTranslated('save', context)}',
+          textColor: Colors.white,
+          color: ColorResources.primaryColor2700,
+          onTap: () {
+            if (_formKey.currentState!.validate()) {
+              viewmodel.updatePassengers(context,passengerId: widget.passengerId,reservationsId:widget.reservationsId );
+            }
+          },
         ),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 0,),
-          child: CustomButton(
-            title: '${getTranslated('cancel', context)}',
-            textColor: ColorResources.primaryColor2700,
-            color: ColorResources.white,
-            onTap: () {
-              Navigator.pop(context);
-            },
-          ),
+        SizedBox(height: 12,),
+
+        CustomButton(
+          title: '${getTranslated('cancel', context)}',
+          textColor: ColorResources.primaryColor2700,
+          color: ColorResources.white,
+          onTap: () {
+            Navigator.pop(context);
+          },
         ),
+        SizedBox(height: 24,),
       ],
     );
   }
@@ -184,72 +182,66 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
           ],
         ),
         SizedBox(height: 6),
-        Padding(
-          padding: EdgeInsetsDirectional.only(end: 16),
-          child: CustomTextFormFiled(
-            readOnly: true,
-            borderColor: Colors.white,
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return '${getTranslated('please_select', context)} $label';
-              }
-              return null;
-            },
-            height: 14,
-            hintText: 'MM/YYYY',
-            controller: controller,
-            icon: Images.calendar,
-            onTap: () => _selectDate(context, controller,initialDate:DateTime.parse(widget.exDate)),
-            iconOnTap: () => _selectDate(context, controller,initialDate: DateTime.parse(widget.exDate)),
-            iconHeight: 25,
-            iconWidth: 25,
-            textInputType: TextInputType.number,
-          ),
+        CustomTextFormFiled(
+          readOnly: true,
+          borderColor: Colors.white,
+          validator: (value) {
+            if (value == null || value.isEmpty) {
+              return '${getTranslated('please_select', context)} $label';
+            }
+            return null;
+          },
+          height: 14,
+          hintText: 'MM/YYYY',
+          controller: controller,
+          icon: Images.calendar,
+          onTap: () => _selectDate(context, controller,initialDate:DateTime.parse(widget.exDate)),
+          iconOnTap: () => _selectDate(context, controller,initialDate: DateTime.parse(widget.exDate)),
+          iconHeight: 25,
+          iconWidth: 25,
+          textInputType: TextInputType.number,
         ),
       ],
     );
   }
 
   Widget _buildIdCardSection() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: GestureDetector(
-        onTap: () => Get.navigator!.push(
-          MaterialPageRoute(
-            builder: (context) =>  IdCardWidget(
-              idFrontNet: widget.idFront,
-              idBackNet: widget.idBack,
-              appBarTitle: '${getTranslated('add_passenger', context)}',
-            ),
+    return GestureDetector(
+      onTap: () => Get.navigator!.push(
+        MaterialPageRoute(
+          builder: (context) =>  IdCardWidget(
+            idFrontNet: widget.idFront,
+            idBackNet: widget.idBack,
+            appBarTitle: '${getTranslated('add_passenger', context)}',
           ),
         ),
-        child: Container(
-          height: 50,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: const Color(0xffE3F0FB),
-          ),
-          child: Row(
-            children: [
-              Padding(
-                padding:  EdgeInsetsDirectional.only(start: 8.0),
-                child: Text(
-                  '${getTranslated('id_card', context)}',
-                  style: TextStyles().getSupTitleStyle(fontSize: 16),
-                ),
+      ),
+      child: Container(
+        height: 50,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: const Color(0xffE3F0FB),
+        ),
+        child: Row(
+          children: [
+            Padding(
+              padding:  EdgeInsetsDirectional.only(start: 8.0),
+              child: Text(
+                '${getTranslated('id_card', context)}',
+                style: TextStyles().getSupTitleStyle(fontSize: 16),
               ),
-              const Spacer(),
-              Container(
-                margin: EdgeInsetsDirectional.only(end: 8),
-                padding: EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5),
-                  color: Colors.white,
-                ),
-                child: ArrowBackWidget(icon: 'assets/svg/Icons_arrow.svg', height: 22, width: 22),
+            ),
+            const Spacer(),
+            Container(
+              margin: EdgeInsetsDirectional.only(end: 8),
+              padding: EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(5),
+                color: Colors.white,
               ),
-            ],
-          ),
+              child: ArrowBackWidget(icon: 'assets/svg/Icons_arrow.svg', height: 22, width: 22),
+            ),
+          ],
         ),
       ),
     );

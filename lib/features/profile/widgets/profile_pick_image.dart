@@ -129,8 +129,6 @@ class ProfilePickImage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<ProfileController>(
       builder: (context, viewModel, child) {
-        log('إعادة بناء الواجهة: ${viewModel.imagePath}');
-
         return Center(
           child: Stack(
             clipBehavior: Clip.none,
@@ -156,7 +154,7 @@ class ProfilePickImage extends StatelessWidget {
                       : image != null
                       ? CachedNetworkImageProvider(image!)
                       : null,
-                  child: viewModel.imagePath == null || image == null
+                  child: viewModel.imagePath == null && image == null
                       ? SvgPicture.asset(
                     'assets/svg/person.svg',
                     width: 50,

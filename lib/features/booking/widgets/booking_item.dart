@@ -289,13 +289,13 @@ class _BookingItemState extends State<BookingItem> {
   String? statusToString(String status) {
     switch (status) {
       case "pending":
-        return getTranslated('pending', context);
+        return getTranslated('pending', Get.context!);
       case 'confirmed':
-        return getTranslated('confirmed', context);
+        return getTranslated('confirmed', Get.context!);
       case 'cancelled':
-        return getTranslated('canceled', context);
+        return getTranslated('canceled', Get.context!);
       case 'completed':
-        return getTranslated('completed', context);
+        return getTranslated('completed', Get.context!);
       default:
         return status;
     }

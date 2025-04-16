@@ -1,45 +1,56 @@
 class GetTheContriesModel {
-  GetTheContriesModel({
-    required this.status,
-    required this.message,
-    required this.data,
-  });
-  late final int status;
-  late final String message;
-  late final List<Data> data;
-  
-  GetTheContriesModel.fromJson(Map<String, dynamic> json){
+  int? status;
+  String? message;
+  List<Data>? data;
+
+  GetTheContriesModel({this.status, this.message, this.data});
+
+  GetTheContriesModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    data = List.from(json['data']).map((e)=>Data.fromJson(e)).toList();
+    if (json['data'] != null) {
+      data = <Data>[];
+      json['data'].forEach((v) {
+        data!.add(new Data.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
-    final _data = <String, dynamic>{};
-    _data['status'] = status;
-    _data['message'] = message;
-    _data['data'] = data.map((e)=>e.toJson()).toList();
-    return _data;
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['status'] = this.status;
+    data['message'] = this.message;
+    if (this.data != null) {
+      data['data'] = this.data!.map((v) => v.toJson()).toList();
+    }
+    return data;
   }
 }
 
 class Data {
-  Data({
-    required this.id,
-    required this.title,
-  });
-  late final int id;
-  late final String title;
-  
-  Data.fromJson(Map<String, dynamic> json){
+  int? id;
+  String? title;
+  String? arabicTitle;
+  int? parentId;
+  int? isActive;
+
+  Data({this.id, this.title, this.arabicTitle, this.parentId, this.isActive});
+
+  Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     title = json['title'];
+    arabicTitle = json['arabicTitle'];
+    parentId = json['parentId'];
+    isActive = json['isActive'];
   }
 
   Map<String, dynamic> toJson() {
-    final _data = <String, dynamic>{};
-    _data['id'] = id;
-    _data['title'] = title;
-    return _data;
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['title'] = this.title;
+    data['arabicTitle'] = this.arabicTitle;
+    data['parentId'] = this.parentId;
+    data['isActive'] = this.isActive;
+    return data;
   }
 }

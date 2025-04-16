@@ -31,7 +31,6 @@ import "localization/app_localization.dart";
 import "localization/controllers/localization_controller.dart";
 import "notification/my_notification.dart";
 import "themes/controllers/theme_controller.dart";
-import "themes/dark_theme.dart";
 import "themes/light_theme.dart";
 import "utils/app_constants.dart";
 

@@ -1,4 +1,7 @@
+import 'dart:developer';
+
 import 'package:arabian_peaks_app/app.dart';
+import 'package:arabian_peaks_app/features/auth/screens/login_screen.dart';
 import 'package:arabian_peaks_app/features/home/widgets/bottom_nav_bar.dart';
 import 'package:arabian_peaks_app/features/onboarding/screens/get_started_screen.dart';
 import 'package:arabian_peaks_app/features/onboarding/screens/onboarding_screen.dart';
@@ -42,16 +45,15 @@ class _AppLoaderState extends State<AppLoader>
   @override
   void initState() {
     super.initState();
+    Provider.of<AuthController>(context,listen: false).getUserToken() == ''? token= false :  token = true ;
+   log("token $token");
     _controller.addStatusListener(
           (AnimationStatus status) {
         _isSplashScreenVisible.value = !status.isCompleted;
       },
     );
   }
-  void fcm() async{
-    await Provider.of<AuthController>(context, listen: false).updateToken(context);
 
-  }
 
   @override
   void didChangeDependencies() {
@@ -87,7 +89,7 @@ class _AppLoaderState extends State<AppLoader>
         '${prefs?.getString('lang')}');
     prefs?.getBool('firstTime') == null? firstTime= false :  firstTime = true ;
     prefs?.getBool('Onboarding') == null? Onboarding= false :  Onboarding = true ;
-    prefs?.getString('token') == null? token= false :  token = true ;
+    Provider.of<AuthController>(context,listen: false).getUserToken() == ''? token= false :  token = true ;
   }
 
   @override
@@ -112,11 +114,12 @@ class _AppLoaderState extends State<AppLoader>
                     if (data == null) {
                       return const SizedBox.shrink();
                     } else {
-                      return firstTime!
-                          ? (Onboarding!
-                          ? (token != null ? BottomNavBar() : GetStartedScreen())
-                          : OnboardingScreen())
-                          : App(data: data);
+                      return firstTime == true ?
+                       Onboarding == true ?
+                       token == true ? BottomNavBar()
+                       :LoginScreen()
+                       :OnboardingScreen()
+                      :App(data: data);
                     }
                   },
                 ),

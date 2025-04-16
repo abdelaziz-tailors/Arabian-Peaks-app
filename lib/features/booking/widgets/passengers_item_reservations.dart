@@ -10,8 +10,9 @@ import '../../../utils/images.dart';
 class PassengersItemReservations extends StatelessWidget {
   final Passengers passenger;
   final VoidCallback onDelete;
+  final String reservationsId ;
 
-  const PassengersItemReservations({super.key, required this.passenger, required this.onDelete});
+  const PassengersItemReservations({super.key, required this.passenger, required this.onDelete, required this.reservationsId});
 
   @override
   Widget build(BuildContext context) {
@@ -106,19 +107,22 @@ class PassengersItemReservations extends StatelessWidget {
                   children: [
                     GestureDetector(
                       child: SvgPicture.asset(Images.smallediticon, height: 22, width: 22),
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => UpdatePassenger(
-                          passengerId: '${passenger.id}',
-                          name: '${passenger.fullName}',
-                          email: '${passenger.email}',
-                          phone: '${passenger.phone}',
-                          idNumber: '${passenger.nationalId}',
-                          exDate: '${passenger.nationalIdExpireDate}',
-                          idFront: '${passenger.idCardFront}',
-                          idBack: '${passenger.idCardBack}',
-                        )),
-                      ),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => UpdatePassenger(
+                            passengerId: '${passenger.id}',
+                            name: '${passenger.fullName}',
+                            email: '${passenger.email}',
+                            phone: '${passenger.phone}',
+                            idNumber: '${passenger.nationalId}',
+                            exDate: '${passenger.nationalIdExpireDate}',
+                            idFront: '${passenger.idCardFront}',
+                            idBack: '${passenger.idCardBack}',
+                            reservationsId:reservationsId ,
+                          )),
+                        );
+                      },
                     ),
                     const SizedBox(height: 20),
                     GestureDetector(

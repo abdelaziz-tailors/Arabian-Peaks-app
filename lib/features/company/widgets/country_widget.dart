@@ -20,7 +20,7 @@ class CountryWidget extends StatelessWidget {
       builder: (context, viewModel, child) {
         return viewModel.getTheContriesModel?.data != null
             ? CountriesDropdown(
-          countries: viewModel.getTheContriesModel!.data,
+          countries: viewModel.getTheContriesModel!.data!,
           country: country,
         )
             : Container();
@@ -61,7 +61,7 @@ class _CountriesDropdownState extends State<CountriesDropdown> {
   void filterSearchResults(String query) {
     setState(() {
       filteredCountries = widget.countries
-          .where((country) => country.title.toLowerCase().contains(query.toLowerCase()))
+          .where((country) => country.title!.toLowerCase().contains(query.toLowerCase()))
           .toList();
     });
   }
@@ -126,7 +126,7 @@ class _CountriesDropdownState extends State<CountriesDropdown> {
                           onChanged: (query) {
                             setModalState(() {
                               filteredCountries = widget.countries
-                                  .where((country) => country.title.toLowerCase().contains(query.toLowerCase()))
+                                  .where((country) => country.title!.toLowerCase().contains(query.toLowerCase()))
                                   .toList();
                             });
                           },
@@ -139,7 +139,7 @@ class _CountriesDropdownState extends State<CountriesDropdown> {
                           itemBuilder: (context, index) {
                             final country = filteredCountries[index];
                             return ListTile(
-                              title: _buildHighlightedText(country.title, searchController.text),
+                              title: _buildHighlightedText(country.title??'', searchController.text),
                               onTap: () {
                                 Navigator.pop(context, country);
                               },

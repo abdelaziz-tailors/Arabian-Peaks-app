@@ -1,12 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:arabian_peaks_app/features/booking/controller/booking_controller.dart';
-import 'package:arabian_peaks_app/features/reserve/controller/reserve_controller.dart';
+import 'package:intl/intl.dart';
 import 'package:arabian_peaks_app/helpers/api_checker.dart';
 import 'package:http/http.dart' as http;
 import 'package:arabian_peaks_app/utils/app_constants.dart';
 import 'package:flutter/material.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import '../../../data/models/api_response.dart';
 import '../../../main.dart';
@@ -79,59 +78,6 @@ class PassengerController with ChangeNotifier {
     return responseModel;
   }
 
-  // Future<void> addPassengers(context) async {
-  //   final uri = Uri.parse('${AppConstants.baseUrl}reservations/${prefs?.getString('reservationId')}/passengers');
-  //   String token = prefs?.getString('token') ?? '';
-  //   _passengersLoading = true;
-  //   notifyListeners();
-  //
-  //   try {
-  //     var request = http.MultipartRequest('POST', uri);
-  //     request.headers['Authorization'] = 'Bearer $token';
-  //     request.headers['Accept-Language'] = '${prefs?.getString('lang')}';
-  //     request.fields['fullName'] = nameController.text;
-  //     request.fields['email'] = emailController.text;
-  //     request.fields['phone'] = phoneController.text;
-  //     request.fields['nationalId'] = nationalIdController.text;
-  //     request.fields['nationalIdExpireDate'] = nationalExpiryController.text;
-  //
-  //     if (idCardFront != null && File(idCardFront!).existsSync() &&
-  //         idCardBack != null && File(idCardBack!).existsSync()) {
-  //       request.files.add(await http.MultipartFile.fromPath('idCardFront', idCardFront!));
-  //       request.files.add(await http.MultipartFile.fromPath('idCardBack', idCardBack!));
-  //     } else {
-  //       ToastHelper.showError('صورة الهوية غير موجودة');
-  //       _passengersLoading = false;
-  //       return;
-  //     }
-  //
-  //     var response = await request.send();
-  //     String responseData = await response.stream.bytesToString();
-  //     dynamic jsonData;
-  //     try {
-  //       jsonData = jsonDecode(responseData);
-  //     } catch (e) {
-  //       _passengersLoading = false;
-  //       return;
-  //     }
-  //
-  //     if (response.statusCode == 200 && jsonData['status'] == 200) {
-  //       Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const PassengersDetails()), (route) => false , );
-  //       nationalExpiryController.clear() ;
-  //       nationalIdController.clear() ;
-  //       nameController.clear() ;
-  //       emailController.clear() ;
-  //       phoneController.clear() ;
-  //     } else {
-  //       ToastHelper.showError(jsonData['message'] ?? 'حدث خطأ غير معروف');
-  //     }
-  //   } catch (e, stackTrace) {
-  //     print("StackTrace: $stackTrace");
-  //   } finally {
-  //     _passengersLoading = false;
-  //     notifyListeners();
-  //   }
-  // }
 
   Future<void> addPassengers(context) async {
     final uri = Uri.parse('${AppConstants.baseUrl}v1/reservations/${prefs?.getString('reservationId')}/passengers');
@@ -187,90 +133,111 @@ class PassengerController with ChangeNotifier {
     }
   }
 
-  Future<void> updatePassengers(context, {passengerId}) async {
+  Future<void> addFileToRequest({
+    required http.MultipartRequest request,
+    required String fieldName,
+    required String? pathOrUrl,
+  }) async {
+    if (pathOrUrl == null) return;
+
+    if (pathOrUrl.startsWith('http')) {
+      // الصورة من الإنترنت → ما تضيفها في Multipart
+      // ممكن تخلي السيرفر يحتفظ بالرابط زي ما هو، أو تتجاهل الإضافة
+      print('$fieldName is a remote image, skipping upload');
+    } else {
+      final file = File(pathOrUrl);
+      if (file.existsSync()) {
+        request.files.add(await http.MultipartFile.fromPath(fieldName, pathOrUrl));
+      } else {
+        throw Exception('الملف المحلي $fieldName غير موجود');
+      }
+    }
+  }
+  String formatDateForServer(String input) {
+    try {
+      // يفترض أن التاريخ داخل النص يكون مثل 01-01-2030
+      final parsed = DateFormat('dd-MM-yyyy').parseStrict(input);
+      return DateFormat('yyyy-MM-dd').format(parsed);
+    } catch (e) {
+      print('خطأ في تنسيق التاريخ: $input');
+      return input;
+    }
+  }
+
+
+  Future<void> updatePassengers(BuildContext context, {passengerId,reservationsId}) async {
     final uri = Uri.parse('${AppConstants.baseUrl}v1/passengers/$passengerId');
-    String token =  prefs?.getString('token') ?? '';
+    final token = prefs?.getString('token') ?? '';
     _passengersLoading = true;
     notifyListeners();
 
     try {
-      var request = http.MultipartRequest('POST', uri);
+      final request = http.MultipartRequest('POST', uri);
+
       request.headers['Authorization'] = 'Bearer $token';
-      request.headers['Accept-Language'] = '${prefs?.getString('lang')}';
+      request.headers['Content-Type'] = 'application/json; charset=UTF-8';
+      request.headers['Accept'] = 'application/json';
+      request.headers[AppConstants.dioLang] = prefs?.getString('lang') ?? '';
       request.fields['fullName'] = nameController.text;
       request.fields['email'] = emailController.text;
       request.fields['phone'] = phoneController.text;
       request.fields['nationalId'] = nationalIdController.text;
-      request.fields['nationalIdExpireDate'] = nationalExpiryController.text;
+      request.fields['nationalIdExpireDate'] = formatDateForServer(nationalExpiryController.text);
+
+      // أضف هذا فقط إذا السيرفر يتطلب PUT
       request.fields['_method'] = 'PUT';
 
-      // التحقق مما إذا كانت الصورة محلية أو تحتاج إلى تحميل
-      File? frontFile = await _getLocalOrDownloadFile(idCardFront);
-      File? backFile = await _getLocalOrDownloadFile(idCardBack);
-
-      if (frontFile != null && backFile != null) {
-        request.files.add(await http.MultipartFile.fromPath('idCardFront', frontFile.path));
-        request.files.add(await http.MultipartFile.fromPath('idCardBack', backFile.path));
-      } else {
-        ToastHelper.showError('فشل تحميل صورة الهوية');
+      // رفع الصور إن وجدت وكانت من ملف محلي فقط
+      try {
+        await addFileToRequest(
+          request: request,
+          fieldName: 'idCardFront',
+          pathOrUrl: idCardFront,
+        );
+        await addFileToRequest(
+          request: request,
+          fieldName: 'idCardBack',
+          pathOrUrl: idCardBack,
+        );
+      } catch (e) {
+        ToastHelper.showError(e.toString());
         _passengersLoading = false;
         notifyListeners();
         return;
       }
 
-      var response = await request.send();
-      String responseData = await response.stream.bytesToString();
+      // إرسال الطلب
+      final response = await request.send();
+      final responseData = await response.stream.bytesToString();
 
       dynamic jsonData;
       try {
         jsonData = jsonDecode(responseData);
       } catch (e) {
+        print('فشل في تحليل JSON: $responseData');
         _passengersLoading = false;
         notifyListeners();
         return;
       }
 
+      print('RESPONSE JSON: $jsonData');
+
       if (response.statusCode == 200 && jsonData['status'] == 200) {
         Navigator.pop(context);
-        getPassenger(context);
+        getPassenger(context) ;
+        Provider.of<BookingController>(context, listen: false).fetchOneReservations(context, id: reservationsId);
+        ToastHelper.showSuccess('${jsonData['message']}');
       } else {
         ToastHelper.showError(jsonData['message'] ?? 'حدث خطأ غير معروف');
       }
     } catch (e, stackTrace) {
-      print("Error uploading: $e");
+      print("Exception: $e");
       print("StackTrace: $stackTrace");
+      ToastHelper.showError('حدث خطأ أثناء التحديث');
     } finally {
       _passengersLoading = false;
       notifyListeners();
     }
-  }
-
-// التحقق مما إذا كان الملف محليًا أو يحتاج إلى تحميله
-  Future<File?> _getLocalOrDownloadFile(String? path) async {
-    if (path == null) return null;
-
-    File file = File(path);
-    if (file.existsSync()) {
-      return file; // الملف محلي، استخدمه مباشرةً
-    } else {
-      return await _downloadImage(path); // الملف رابط، قم بتنزيله
-    }
-  }
-
-// دالة لتحميل الصورة من الرابط
-  Future<File?> _downloadImage(String url) async {
-    try {
-      final response = await http.get(Uri.parse(url));
-      if (response.statusCode == 200) {
-        final tempDir = await getTemporaryDirectory();
-        final file = File('${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg');
-        await file.writeAsBytes(response.bodyBytes);
-        return file;
-      }
-    } catch (e) {
-      print("Error downloading image: $e");
-    }
-    return null;
   }
 
   Future<ApiResponse> deletePassenger( context,

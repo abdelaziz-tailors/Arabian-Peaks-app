@@ -36,7 +36,7 @@ class EmployeesRepository implements EmployeesRepositoryInterface {
   @override
   Future<ApiResponse> deleteEmployee(employeeId, departmentId) async{
     try {
-      Response response = await dioClient!.get('${AppConstants.kEmployeesURL}/$employeeId');
+      Response response = await dioClient!.delete('${AppConstants.kEmployeesURL}/$employeeId');
       return ApiResponse.withSuccess(response);
     } catch (e) {
       return ApiResponse.withError(ApiErrorHandler.getMessage(e));

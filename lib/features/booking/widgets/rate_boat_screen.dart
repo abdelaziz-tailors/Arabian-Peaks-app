@@ -104,9 +104,12 @@ class _RatingBoatScreenState extends State<RatingBoatScreen> {
                   children: [
                     Expanded(
                       child: CustomButton(
-                          onTap: (){},
+                          onTap: (){
+                            Navigator.pop(context) ;
+                          },
                         textColor: ColorResources.primaryColor2700,
                         title: '${getTranslated('cancel', context)}',
+                        color: Colors.white,
                       ),
                     ),
                     const SizedBox(width: 8,),

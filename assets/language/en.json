@@ -254,7 +254,10 @@
   "write_comment": "Write your comment here...",
   "add_departments": "Add Departments",
   "skip_now": "Skip Now",
-  "go_home": "Go Home"
+  "go_home": "Go Home",
+  "exit_app_prompt": "Are you sure you want to exit the app?",
+  "yes": "Yes",
+  "no": "No"
 
 
 

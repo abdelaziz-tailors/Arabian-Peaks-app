@@ -102,7 +102,7 @@ class _BookingReservationsDetailsState extends State<BookingReservationsDetails>
                               ),
                               child:Center(
                                 child: Text(
-                                  capitalize(booking.status ?? ''),
+                                  '${statusToString('${booking.status}')}',
                                   style: TextStyles().getSupTitleStyle().copyWith(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w400,
@@ -186,6 +186,7 @@ class _BookingReservationsDetailsState extends State<BookingReservationsDetails>
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: 8.0),
                       child: PassengersItemReservations(
+                        reservationsId: '${widget.iD}',
                         passenger: passenger,
                         onDelete: () => _showDeleteSheet(context, passengerId: passenger.id),
                       ),
@@ -296,26 +297,29 @@ class _BookingReservationsDetailsState extends State<BookingReservationsDetails>
     switch (status) {
       case "pending":
         return ColorResources.pending;
-      case 'confirmed':
+      case 'upcoming':
         return ColorResources.upcoming;
-      case 'canceled':
-        return ColorResources.CanceledColor;
+      case 'ongoing':
+        return Colors.green.withOpacity(0.5);
       case 'completed':
         return ColorResources.completed;
+      case 'confirmed':
+        return ColorResources.ConfirmedColor;
       default:
         return const Color(0xffFBFCC5).withOpacity(0.5); // Default color
     }
   }
+
   String? statusToString(String status) {
     switch (status) {
       case "pending":
-        return getTranslated('pending', context);
+        return getTranslated('pending', Get.context!);
       case 'confirmed':
-        return getTranslated('confirmed', context);
-      case 'canceled':
-        return getTranslated('canceled', context);
+        return getTranslated('confirmed', Get.context!);
+      case 'cancelled':
+        return getTranslated('canceled', Get.context!);
       case 'completed':
-        return getTranslated('completed', context);
+        return getTranslated('completed', Get.context!);
       default:
         return status;
     }

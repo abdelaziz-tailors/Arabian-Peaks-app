@@ -212,11 +212,12 @@ class _EmployeeCardWidgetState extends State<EmployeeCardWidget> {
                         return CustomButton(
                           onTap: (){
                             value.deleteEmployee(context, employeeId: employeeId, departmentID: departmentID);
-                            Navigator.pop(context);
                           },
                           title: '${getTranslated('yes_remove', context)}',
                           textColor: const Color(0xffEF676B),
                           color: Colors.white,
+                          loadColor:  const Color(0xffEF676B),
+                          loading: value.isDeleteEmployee,
                         ) ;
                       },),
                     ),

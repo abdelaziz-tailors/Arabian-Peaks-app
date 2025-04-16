@@ -26,11 +26,13 @@ class SearchScreen extends StatefulWidget {
 class _SearchScreenState extends State<SearchScreen> {
   final TextEditingController searchController = TextEditingController();
   final TextEditingController locationController = TextEditingController();
+  final TextEditingController locationIdController = TextEditingController();
   final TextEditingController capacityController = TextEditingController();
   @override
   void initState() {
     searchController.clear();
     locationController.clear();
+    locationIdController.clear();
     capacityController.clear();
     super.initState();
   }
@@ -41,6 +43,7 @@ class _SearchScreenState extends State<SearchScreen> {
     searchController.dispose();
     capacityController.dispose();
     locationController.dispose();
+    locationIdController.dispose();
   }
   @override
   Widget build(BuildContext context) {
@@ -254,7 +257,7 @@ class _SearchScreenState extends State<SearchScreen> {
             borderColor: Colors.transparent,
             readOnly: true,
             onTap: (){
-              Navigator.push(context,  MaterialPageRoute(builder: (context) => RegionsScreen(controller: locationController,)));
+              Navigator.push(context,  MaterialPageRoute(builder: (context) => RegionsScreen(controller: locationController,regionsId: locationIdController,)));
             },
           ),
           SizedBox(height: 24),

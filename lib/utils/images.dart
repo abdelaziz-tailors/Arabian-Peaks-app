@@ -6,8 +6,8 @@ class Images {
   static const String englandIcon = "assets/svg/ukFlag.svg";
   static const String unitedStatesIcon = "assets/svg/UsFlag.svg";
   static const String saudiArabiaIcon = "assets/svg/arabicFlag.svg";
-  static const String cross = "assets/svg/arabicFlag.svg";
-  static const String logOutIcon = "assets/svg/arabicFlag.svg";
+  static const String cross = "assets/svg/CloseIcon.svg";
+  static const String logOutIcon = "assets/svg/Logout.svg";
   static const String country = "assets/svg/arabicFlag.svg";
   static const String callIcon = "assets/svg/arabicFlag.svg";
   static const String accountDeleteIcon =

@@ -44,7 +44,6 @@ class _PageViewWidgetState extends State<PageViewWidget> {
     });
       Provider.of<WishlistController>(context, listen: false)
           .wishlistToggle(context, widget.data) ;
-      Navigator.pop(context);
 
   }
 

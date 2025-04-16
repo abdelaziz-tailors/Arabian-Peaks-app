@@ -18,10 +18,7 @@ class LocalizationController extends ChangeNotifier {
 
   void updateHeader(String lang) {
     var token = prefs?.getString('token');
-
-    // التحديث في الـ dio
     dioClient.updateHeader(token, lang);
-    notifyListeners();
   }
 
 

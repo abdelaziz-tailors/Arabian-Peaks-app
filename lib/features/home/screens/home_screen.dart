@@ -25,6 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    fcm();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Provider.of<AuthController>(context, listen: false).getCountry(context);
       Provider.of<NotificationController>(context, listen: false).fetchNotification(context);
@@ -33,6 +34,10 @@ class _HomeScreenState extends State<HomeScreen> {
       boatsController.fetchBestBoats();
       boatsController.fetchRecommendedBoats();
     });
+  }
+  void fcm() async{
+    await Provider.of<AuthController>(context, listen: false).updateToken(context);
+
   }
   @override
   Widget build(BuildContext context) {

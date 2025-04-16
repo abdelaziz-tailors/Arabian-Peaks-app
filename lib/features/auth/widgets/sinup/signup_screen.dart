@@ -14,6 +14,7 @@ import '../../../../shared/component/inputs/customTextFormFieldPassword.dart';
 import '../../../../shared/widgets/id_phone_validation_screen.dart';
 import '../../../../utils/custom_themes.dart';
 import '../../../../utils/toast_helper.dart';
+import '../../screens/login_screen.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -170,7 +171,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 // Perform signup logic here
                                 Provider.of<AuthController>(listen: false, context)
                                     .signUp(context);
-                                Provider.of<AuthController>(listen: false, context).updateToken(context);
 
                               }
                             }
@@ -196,7 +196,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       SizedBox(width: 4,),
                       GestureDetector(
                         onTap: (){
-                          Navigator.pop(context) ;
+                         Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => LoginScreen()), (route) => false , ) ;
                         },
                         child: Text(
                           '${getTranslated('sign_in', context)}',

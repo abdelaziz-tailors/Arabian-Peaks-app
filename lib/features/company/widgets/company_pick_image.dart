@@ -160,58 +160,36 @@ class _CompanyPickImageState extends State<CompanyPickImage> {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          widget.image != null ?    Container(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 10,
-                  spreadRadius: 0,
-                  offset: Offset(0, 4),
-                ),
-              ],
-            ),
-            child: CircleAvatar(
-              maxRadius: 45,
-              backgroundColor: Colors.white,
-              backgroundImage: _isValidImageCompany
-                  ? CachedNetworkImageProvider(widget.image ?? '')
-                  : null, // لا تحمل الصورة إذا لم تكن صالحة
-              child: !_isValidImageCompany
-                  ? Padding(
-                padding: const EdgeInsets.all(18.0),
-                child: SvgPicture.asset('assets/svg/logo.svg'),
-              )
-                  : null, // استخدم الصورة الافتراضية إذا لم تكن الصورة صالحة
-            ),
-          ) : Container(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 10,
-                  spreadRadius: 0,
-                  offset: Offset(0, 4),
-                ),
-              ],
-            ),
-            child: CircleAvatar(
-              maxRadius: 50,
-              backgroundColor: Colors.white,
-              backgroundImage: viewModel.imagePath != null
-                  ? FileImage(File(viewModel.imagePath!)) as ImageProvider
-                  : null,
-              child: viewModel.imagePath == null
-                  ? SvgPicture.asset(
-                'assets/svg/person.svg',
-                width: 50,
-                height: 50,
-              )
-                  : null,
-            ),
+      Container(
+      decoration: BoxDecoration(
+      shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 10,
+            spreadRadius: 0,
+            offset: Offset(0, 4),
           ),
+        ],
+      ),
+
+      child: CircleAvatar(
+        maxRadius: 50,
+        backgroundColor: Colors.white,
+        backgroundImage: viewModel.imagePath != null
+            ? FileImage(File(viewModel.imagePath!)) as ImageProvider
+            : widget.image != null
+            ? CachedNetworkImageProvider(widget.image!)
+            : null,
+        child: viewModel.imagePath == null && widget.image == null
+            ? SvgPicture.asset(
+          'assets/svg/person.svg',
+          width: 50,
+          height: 50,
+        )
+            : null,
+      ),
+    ),
           Positioned.directional(
             textDirection: Directionality.of(context),
             bottom: -8,

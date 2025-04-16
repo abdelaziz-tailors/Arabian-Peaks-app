@@ -43,6 +43,7 @@ class DioClient {
     this.token = token;
     this.countryCode = countryCode;
     dio!.options.headers = {
+      'Accept': 'application/json',
       'Content-Type': 'application/json; charset=UTF-8',
       'Authorization': 'Bearer $token',
       AppConstants.dioLang: countryCode,
@@ -104,4 +105,5 @@ class DioClient {
       rethrow;
     }
   }
+
 }

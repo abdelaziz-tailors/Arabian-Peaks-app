@@ -246,10 +246,8 @@ class _ProfileScreenState extends State<ProfileScreen>{
               child: CircleAvatar(
               maxRadius: 45,
               backgroundColor: Colors.white,
-              backgroundImage: _isValidImage
-                  ? CachedNetworkImageProvider(products?.image ?? '')
-                  : null, // لا تحمل الصورة إذا لم تكن صالحة
-              child: !_isValidImage
+              backgroundImage: CachedNetworkImageProvider(products?.image ?? ''), // لا تحمل الصورة إذا لم تكن صالحة
+              child: products?.image == null
                   ? SvgPicture.asset('assets/svg/person.svg')
                   : null, // استخدم الصورة الافتراضية إذا لم تكن الصورة صالحة
                         ),
@@ -447,10 +445,8 @@ class _ProfileScreenState extends State<ProfileScreen>{
                 child: CircleAvatar(
                   maxRadius: 45,
                   backgroundColor: Colors.white,
-                  backgroundImage: _isValidImageCompany
-                      ? CachedNetworkImageProvider(company?.logo ?? '')
-                      : null, // لا تحمل الصورة إذا لم تكن صالحة
-                  child: !_isValidImageCompany
+                  backgroundImage: CachedNetworkImageProvider(company?.logo ?? ''), // لا تحمل الصورة إذا لم تكن صالحة
+                  child: company?.logo == null
                       ? Padding(
                         padding: const EdgeInsets.all(18.0),
                         child: SvgPicture.asset('assets/svg/logo.svg'),
@@ -659,6 +655,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
                     fontSize: 14,
                     color: ColorResources.primaryColor600),
               ),
+              SizedBox(width: 8,),
               Expanded(
                 child: CustomButton(
                     onTap: () {

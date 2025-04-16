@@ -3,7 +3,9 @@ import 'package:arabian_peaks_app/utils/custom_themes.dart';
 import 'package:arabian_peaks_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../localization/language_constrants.dart';
 import '../../../utils/dimensions.dart';
 import '../button/custom_button.dart';
 
@@ -23,7 +25,7 @@ class LogOutConfirmationDialogWidget extends StatelessWidget {
 
                 const SizedBox(height: 30),
                 SizedBox(width: 52,height: 52,
-                  child: Image.asset(Images.logOutIcon),
+                  child: SvgPicture.asset(Images.logOutIcon),
                 ),
 
                 Padding(
@@ -31,7 +33,7 @@ class LogOutConfirmationDialogWidget extends StatelessWidget {
                       isDelete ? Dimensions.paddingSizeDefault : Dimensions.paddingSizeLarge, 13,
                       isDelete ? Dimensions.paddingSizeDefault : Dimensions.paddingSizeLarge, 0
                   ),
-                  child: Text('Do you want to exit the application?',
+                  child: Text('${getTranslated('exit_app_prompt', context)}',
                       style: TextStyles().getSupDescriptionStyle().copyWith(fontSize: Dimensions.fontSizeDefault ),
                       textAlign: TextAlign.center),
                 ),
@@ -44,7 +46,7 @@ class LogOutConfirmationDialogWidget extends StatelessWidget {
                         Expanded(
                           child: CustomButton(
                             buttonRadius: 8,
-                            title: 'Yes',
+                            title: '${getTranslated('yes', context)}',
                             color: Theme.of(context).colorScheme.error,
                             textColor: Colors.white,
                             onTap: ()  {
@@ -56,7 +58,7 @@ class LogOutConfirmationDialogWidget extends StatelessWidget {
                         Expanded(
                           child: CustomButton(
                             buttonRadius: 8,
-                            title:'No',
+                            title:'${getTranslated('no', context)}',
                             textColor: Colors.white,
                             color: Theme.of(context).hintColor.withOpacity(.25),
                             onTap: () => Navigator.pop(context),
@@ -74,7 +76,7 @@ class LogOutConfirmationDialogWidget extends StatelessWidget {
                   onTap: () => Navigator.pop(context),
                   child: Padding(
                     padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                    child: SizedBox(width: 18,child: Image.asset(Images.cross, color:const Color(0xFF4B566B))),
+                    child: SizedBox(width: 18,child: SvgPicture.asset(Images.cross, color:const Color(0xFF4B566B))),
                   ),
                 ),
               ),

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:arabian_peaks_app/features/department/controller/department_controller.dart';
+import 'package:arabian_peaks_app/helpers/api_checker.dart';
 import 'package:arabian_peaks_app/utils/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -65,11 +66,13 @@ class EmployeesController with ChangeNotifier {
 
   Future<ApiResponse> deleteEmployee(BuildContext context,{required employeeId,required departmentID}) async {
     _isDeleteEmployee = true;
+    notifyListeners();
     ApiResponse responseModel = await repositoryInterface.deleteEmployee(employeeId,departmentID);
     if (responseModel.response != null &&
         responseModel.response?.statusCode == 200) {
       _isDeleteEmployee = false;
       if(responseModel.response?.data['status'] == 200){
+        Navigator.pop(context) ;
         ToastHelper.showSuccess('${responseModel.response?.data['message']}');
         getEmployeeInDepartment(context, departmentID: departmentID);
         Provider.of<DepartmentController>(context,listen: false).getDepartment(context, departmentID: departmentID);
@@ -78,6 +81,7 @@ class EmployeesController with ChangeNotifier {
       _isDeleteEmployee = false;
     } else {
       _isDeleteEmployee = false;
+      ApiChecker.checkApi(responseModel) ;
     }
     _isDeleteEmployee = false;
     notifyListeners();
@@ -199,15 +203,6 @@ class EmployeesController with ChangeNotifier {
         Provider.of<DepartmentController>(context,listen: false).getDepartment(context, departmentID: departmentId);
         Provider.of<DepartmentController>(context,listen: false).allDepartment(context);
         Navigator.pop(context);
-        // ✅ إعادة تعيين الحقول
-        fullNameController.clear();
-        userNameController.clear();
-        emailController.clear();
-        phoneController.clear();
-        passwordController.clear();
-        countryIdController.clear();
-        roleAtDepartmentController.clear();
-        imagePath = null;
       } else {
         if (jsonData is Map && jsonData.containsKey('message')) {
           var errorMessage = jsonData['message'];

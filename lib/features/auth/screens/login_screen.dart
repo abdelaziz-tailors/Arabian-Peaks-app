@@ -120,7 +120,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     SizedBox(height: 48),
                     CustomButton(
-                      loading: context.watch<AuthController>().isLoading,
+                      loading: context.watch<AuthController>().isLoginLoading,
                       loadColor: Colors.white,
                       buttonRadius: 16,
                       title: '${getTranslated('sign_in', context)}',

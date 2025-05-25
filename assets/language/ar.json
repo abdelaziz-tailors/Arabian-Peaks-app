@@ -259,8 +259,24 @@
   "go_home": "اذهب إلى الصفحة الرئيسية",
   "exit_app_prompt": "هل تريد الخروج من التطبيق؟",
   "yes": "نعم",
-  "no": "لا"
-
-
+  "no": "لا",
+  "password_manger": "ادارة كلمة المرور",
+  "old_password": "كلمة المرور القديمة",
+  "enter_old_password": "ادخل كلمة المرور القديمة",
+  "at_least_8_chars": "يجب أن يكون 8 أحرف على الأقل",
+  "contains_uppercase": "يحتوي على أحرف كبيرة",
+  "contains_lowercase": "يحتوي على أحرف صغيرة",
+  "contains_numbers": "يحتوي على أرقام",
+  "contains_punctuation": "يحتوي على علامات ترقيم",
+  "no_sensitive_info": "لا يحتوي على معلومات حساسة",
+  "password_is_required": "كلمة المرور مطلوبة",
+  "change_password_description": "يجب أن تحتوي كلمة المرور الجديدة على الأقل 8 أحرف.",
+  "password_too_short": "كلمة المرور قصيرة جداً",
+  "password_must_not_match_old_password": "كلمة المرور يجب ألا تتطابق مع كلمة المرور القديمة",
+  "password_contains_sensitive_info" :  "كلمة المرور يحتوي على معلومات حساسة",
+  "logout_all_devices": "يجب تسجيل الخروج من الاجهزة الاخرى. يمكنك تحديد هذا الخيار اذا استخدام شخص اخر حسابك",
+  "please_make_sure_your_internet_service_is_available_and_try_again": "يرجى التاكد من ان خدمة الانترنت يعمل و حاول مرة اخرى",
+  "try_again": "حاول مرة اخرى",
+  "mark_as_read": "تمييز كمقروءة"
 
 }

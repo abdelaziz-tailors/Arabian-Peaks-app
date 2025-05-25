@@ -1,4 +1,5 @@
 
+import 'package:arabian_peaks_app/features/auth/controller/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -35,7 +36,7 @@ class _CustomIdCardNumberFieldState extends State<CustomIdCardNumberField> {
 
   // التحقق من صحة رقم الهوية
   String? validateID(String? value) {
-    final countryController = Provider.of<CountryController>(context, listen:  false) ;
+    final countryController = Provider.of<AuthController>(context, listen:  false) ;
 
     if (value == null || value.isEmpty) {
       return '${getTranslated('enter_id_number', context)}';

@@ -1,7 +1,9 @@
 import 'package:arabian_peaks_app/features/profile/controller/profile_controller.dart';
 import 'package:arabian_peaks_app/features/profile/widgets/profile_pick_image.dart';
 import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import '../../../localization/language_constrants.dart';
 import '../../../shared/component/appbars/ custom_app_bar.dart';
@@ -123,4 +125,5 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
 
   String? _validateRequired(String? value) => (value == null || value.isEmpty) ? 'This field is required' : null;
   String? _validateEmail(String? value) => (value != null && RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value)) ? null : 'Enter a valid email';
+
 }

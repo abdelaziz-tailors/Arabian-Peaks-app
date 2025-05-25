@@ -19,6 +19,7 @@ class ColorResources {
   static const Color primaryColor600 = Color(0xff225FA7);
   static const Color black950 = Color(0xff2E2E34);
 
+  static const Color primaryLightColor = Color(0xffC0E2F7);
   static const Color primaryColor700 = Color(0xff1D4C87);
   static const Color primaryColor900 = Color(0xff1C395E);
   static const Color primaryColor2700 = Color(0xff146AA1);

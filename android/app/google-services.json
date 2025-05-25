@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "559392514748",
-    "project_id": "arabian-peaks",
-    "storage_bucket": "arabian-peaks.firebasestorage.app"
+    "project_number": "926973945157",
+    "project_id": "arabian-peaks-3f2a6",
+    "storage_bucket": "arabian-peaks-3f2a6.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:559392514748:android:bcf3e35b25b26aa23266b9",
+        "mobilesdk_app_id": "1:926973945157:android:502494ebcb5b84b4388a2c",
         "android_client_info": {
           "package_name": "com.arabian_peaks.arabian_peaks_app"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAFvpUtqMR5rvtNgz8BN8SFt5_1YawRjtw"
+          "current_key": "AIzaSyDIOBL9M6pUDQTwmhWpMCbS-NeOm7asHWU"
         }
       ],
       "services": {

@@ -11,4 +11,8 @@ class NotificationService implements NotificationServiceInterface {
   Future<ApiResponse> fetchData() async {
     return repository.fetchData();
   }
+  @override
+  Future<ApiResponse> markAsRead() async {
+    return repository.markAsRead();
+  }
 }

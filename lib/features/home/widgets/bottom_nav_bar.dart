@@ -1,4 +1,5 @@
 import 'package:arabian_peaks_app/features/home/controller/home_controller.dart';
+import 'package:arabian_peaks_app/features/profile/controller/profile_controller.dart';
 import 'package:arabian_peaks_app/main.dart';
 import 'package:arabian_peaks_app/utils/colors.dart';
 import 'package:flutter/cupertino.dart';
@@ -49,8 +50,13 @@ class BottomNavBar extends StatelessWidget {
               itemCount: navigationProvider.iconList.length,
               tabBuilder: (int index, bool isActive) {
                 final color = isActive ? ColorResources.primaryColor2700 : Colors.black;
+
                 return GestureDetector(
-                  onTap: () => navigationProvider.setCurrentIndex(index),
+                  onTap: () {
+                    navigationProvider.setCurrentIndex(index) ;
+                    index == 3 ?
+                    Provider.of<ProfileController>(context, listen: false).changeSwitched():'' ;
+                  },
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
 

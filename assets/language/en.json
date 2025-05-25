@@ -257,8 +257,24 @@
   "go_home": "Go Home",
   "exit_app_prompt": "Are you sure you want to exit the app?",
   "yes": "Yes",
-  "no": "No"
-
-
+  "no": "No",
+  "password_manger": "Password Manager",
+  "old_password": "Old Password",
+  "enter_old_password": "Enter your old password",
+  "at_least_8_chars": "Password must be at least 8 characters",
+  "contains_uppercase": "Contains Uppercase",
+  "contains_lowercase": "Contains Lowercase",
+  "contains_numbers": "Contains Numbers",
+  "contains_punctuation": "Contains Punctuation",
+  "no_sensitive_info": "No Sensitive Information",
+  "password_is_required": "Password is required",
+  "change_password_description":"The new password must contain at least 8 characters.",
+  "password_too_short": "Password too shortً",
+  "password_must_not_match_old_password": "Password must not match the old password",
+  "password_contains_sensitive_info": "Password must not match the old password",
+  "logout_all_devices" : "You must sign out of other devices. You can select this option if someone else is using your account.",
+  "please_make_sure_your_internet_service_is_available_and_try_again": "Please make sure your internet service is available and try again",
+  "try_again": "Try Again",
+  "mark_as_read": "Mark as Read"
 
 }

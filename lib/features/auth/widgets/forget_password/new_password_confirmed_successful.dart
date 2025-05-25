@@ -8,7 +8,8 @@ import '../../../../utils/dimensions.dart';
 import '../../screens/login_screen.dart';
 
 class NewPasswordConfirmedSuccessful extends StatelessWidget {
-  const NewPasswordConfirmedSuccessful({super.key});
+  final void Function()? onTap;
+  const NewPasswordConfirmedSuccessful({super.key, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +57,7 @@ class NewPasswordConfirmedSuccessful extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.all(24.0),
                   child: CustomButton(
-                    onTap: () {
+                    onTap: onTap?? ()  {
                       Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const LoginScreen()) , (route) => false);
                     },
                     title: '${getTranslated('get_started', context)}',

@@ -13,6 +13,7 @@ import '../../../shared/widgets/arrow_back_widget.dart';
 import '../../../utils/app_constants.dart';
 import '../../home/widgets/bottom_nav_bar.dart';
 import 'Custom_profile_option.dart';
+import 'change_password.dart';
 import 'delete_account_screen.dart';
 
 class SettingSectionScreen extends StatefulWidget {
@@ -57,9 +58,9 @@ class _SettingSectionScreenState extends State<SettingSectionScreen> {
               ),
               child: CustomProfileOption(
                 ontap: () {
-                  // Navigator.push(context,
-                  //
-                  // MaterialPageRoute(builder: (context) => const ForgetPassWordScreen()));
+                  Navigator.push(context,
+
+                  MaterialPageRoute(builder: (context) => const ChangePassword()));
                 },
                 image: Images.mangepasswordicon,
                 title: '${getTranslated('mange_password', context)}',

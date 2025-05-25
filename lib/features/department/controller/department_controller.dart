@@ -144,8 +144,6 @@ class DepartmentController with ChangeNotifier {
           responseModel.response?.statusCode == 200) {
         _isDepartmentLoading = false;
         if (responseModel.response!.data['status'] == 200) {
-          departmentDescriptionController.clear();
-          departmentNameController.clear() ;
           userAddDepartments = '${responseModel.response?.data['status']}';
           ToastHelper.showSuccess(responseModel.response?.data['message']);
           allDepartment(context);

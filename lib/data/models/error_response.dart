@@ -1,37 +1,45 @@
 class ErrorResponse {
   bool? status;
-  Errors? errors;
+  Map<String, List<String>>? errors;
+  String? message;
 
-  ErrorResponse({this.status, this.errors});
+  ErrorResponse({this.status, this.errors, this.message});
 
-  ErrorResponse.fromJson(Map<String, dynamic> json) {
-    status = json['status'];
-    errors =
-    json['errors'] != null ? new Errors.fromJson(json['errors']) : null;
-  }
+  factory ErrorResponse.fromJson(Map<String, dynamic> json) {
+    final Map<String, List<String>> parsedErrors = {};
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
-    if (this.errors != null) {
-      data['errors'] = this.errors!.toJson();
+    if (json['errors'] != null && json['errors'] is Map<String, dynamic>) {
+      json['errors'].forEach((key, value) {
+        if (value is List) {
+          parsedErrors[key] = List<String>.from(value.map((e) => e.toString()));
+        }
+      });
     }
-    return data;
-  }
-}
 
-class Errors {
-  List<String>? username;
-
-  Errors({this.username});
-
-  Errors.fromJson(Map<String, dynamic> json) {
-    username = json['username'].cast<String>();
+    return ErrorResponse(
+      status: json['status'],
+      errors: parsedErrors.isNotEmpty ? parsedErrors : null,
+      message: json['message'], // دعم رسائل بسيطة أيضاً
+    );
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['username'] = this.username;
-    return data;
+    return {
+      'status': status,
+      'errors': errors,
+      'message': message,
+    };
+  }
+
+  /// احصل على أول رسالة خطأ
+  String get firstErrorMessage {
+    if (errors != null && errors!.isNotEmpty) {
+      final firstKey = errors!.keys.first;
+      final firstMessages = errors![firstKey];
+      if (firstMessages != null && firstMessages.isNotEmpty) {
+        return firstMessages.first;
+      }
+    }
+    return message ?? 'Something went wrong';
   }
 }

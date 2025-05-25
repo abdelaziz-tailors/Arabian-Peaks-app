@@ -1,18 +1,21 @@
 class GetMyProfileCompany {
   int? status;
   String? message;
-  Data? data;
+  Data? data; // Keep as Data?
 
   GetMyProfileCompany({this.status, this.message, this.data});
 
   GetMyProfileCompany.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    if (json['data'] != null && json['data'] is Map) {
+      data = Data.fromJson(json['data'] as Map<String, dynamic>);
+    }
+    // If json['data'] is a List (e.g., []), data remains null
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['status'] = this.status;
     data['message'] = this.message;
     if (this.data != null) {
@@ -21,7 +24,6 @@ class GetMyProfileCompany {
     return data;
   }
 }
-
 class Data {
   int? id;
   String? name;

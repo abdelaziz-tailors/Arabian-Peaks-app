@@ -26,7 +26,12 @@ class AppConstants {
   static const String kAboutUsURL = "v1/about-us";
   static const String kContactUsURL = "v1/contact-us";
   static const String kTerms = "v1/terms-conditions";
+  static const String kChangePasswordURL = "v1/change-password";
+
+
+  // ------------------- Notifications ----------------------- //
   static const String kNotificationURL = "v1/notifications";
+  static const String kMarkAsRead = "v1/notifications/mark-all-read";
 
   // ------------------- Boat ----------------------- //
   static const String kRate = "reviews";

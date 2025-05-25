@@ -13,6 +13,7 @@ import 'package:arabian_peaks_app/features/home/domain/domain/home_repo_interfac
 import 'package:arabian_peaks_app/features/home/domain/services/home_service.dart';
 import 'package:arabian_peaks_app/features/home/domain/services/home_service_interface.dart';
 import 'package:arabian_peaks_app/features/reserve/domain/repo/reserve_repo.dart';
+import 'package:arabian_peaks_app/helpers/connectivity_controller.dart';
 import 'package:arabian_peaks_app/shared/widgets/country/controller/country_controller.dart';
 import 'package:arabian_peaks_app/shared/widgets/time_picker/date_time_provider.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -77,7 +78,7 @@ import 'features/wishlist/domain/domain/wishlist_repo_interface.dart';
 import 'features/wishlist/domain/domain/wishlist_repo.dart';
 import 'features/wishlist/domain/services/wishlist_service.dart';
 import 'features/wishlist/domain/services/wishlist_service_interface.dart';
-import 'helpers/network_info.dart';
+import 'helpers/connectivity_service.dart';
 import 'localization/controllers/localization_controller.dart';
 import 'utils/app_constants.dart';
 
@@ -90,7 +91,7 @@ Future<void> init() async {
   sl.registerLazySingleton(() => Dio());
   sl.registerLazySingleton(() => LoggingInterceptor());
   sl.registerLazySingleton(() => Connectivity());
-  sl.registerLazySingleton(() => NetworkInfo(sl()));
+  sl.registerLazySingleton(() => ConnectivityController());
 
   // ✅ Dio Client
   sl.registerLazySingleton(
@@ -127,7 +128,6 @@ Future<void> init() async {
   sl.registerLazySingleton<SearchServiceInterface>(() => SearchService(repository: sl()));
   sl.registerFactory(() => SearchResultsController(searchRepositoryInterface: sl()));
   // ✅ Company
-  sl.registerFactory(() => CountryController());
   sl.registerLazySingleton<CompanyRepositoryInterface>(() => CompanyRepository(dioClient: sl()));
   sl.registerLazySingleton<CompanyServiceInterface>(() => CompanyService(repository: sl()));
   sl.registerFactory(() => CompanyController(companyRepositoryInterface: sl()));

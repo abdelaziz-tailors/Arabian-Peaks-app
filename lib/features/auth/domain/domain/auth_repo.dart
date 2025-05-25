@@ -51,7 +51,7 @@ import 'auth_repo_interface.dart';
   @override
   Future<ApiResponse> deleteAccount() async {
     try {
-      Response response = await dioClient!.get(AppConstants.kDeleteAccountURL,
+      Response response = await dioClient!.delete(AppConstants.kDeleteAccountURL,
       queryParameters: {
         "token": "${prefs!.getString('token')}"
       }

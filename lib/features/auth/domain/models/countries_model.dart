@@ -1,11 +1,11 @@
-class GetTheContriesModel {
+class CountriesModel {
   int? status;
   String? message;
   List<Data>? data;
 
-  GetTheContriesModel({this.status, this.message, this.data});
+  CountriesModel({this.status, this.message, this.data});
 
-  GetTheContriesModel.fromJson(Map<String, dynamic> json) {
+  CountriesModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
     if (json['data'] != null) {
@@ -33,8 +33,21 @@ class Data {
   String? arabicTitle;
   int? parentId;
   int? isActive;
+  String? code;
+  String? flag;
+  int? phoneLength;
+  int? phoneLengthWithZero;
 
-  Data({this.id, this.title, this.arabicTitle, this.parentId, this.isActive});
+  Data(
+      {this.id,
+        this.title,
+        this.arabicTitle,
+        this.parentId,
+        this.isActive,
+        this.code,
+        this.flag,
+        this.phoneLength,
+        this.phoneLengthWithZero});
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -42,6 +55,10 @@ class Data {
     arabicTitle = json['arabicTitle'];
     parentId = json['parentId'];
     isActive = json['isActive'];
+    code = json['code'];
+    flag = json['flag'];
+    phoneLength = json['phoneLength'];
+    phoneLengthWithZero = json['phoneLengthWithZero'];
   }
 
   Map<String, dynamic> toJson() {
@@ -51,6 +68,10 @@ class Data {
     data['arabicTitle'] = this.arabicTitle;
     data['parentId'] = this.parentId;
     data['isActive'] = this.isActive;
+    data['code'] = this.code;
+    data['flag'] = this.flag;
+    data['phoneLength'] = this.phoneLength;
+    data['phoneLengthWithZero'] = this.phoneLengthWithZero;
     return data;
   }
 }

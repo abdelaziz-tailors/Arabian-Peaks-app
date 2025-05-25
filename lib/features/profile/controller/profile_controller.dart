@@ -1,10 +1,13 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 
+import 'package:arabian_peaks_app/features/auth/widgets/forget_password/new_password_confirmed_successful.dart';
 import 'package:arabian_peaks_app/features/profile/domain/domain/profile_repo_interface.dart';
 import 'package:arabian_peaks_app/helpers/api_checker.dart';
 import 'package:arabian_peaks_app/main.dart';
 import 'package:arabian_peaks_app/utils/app_constants.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../data/models/api_response.dart';
@@ -26,6 +29,28 @@ class ProfileController with ChangeNotifier {
    TextEditingController expireDateController = TextEditingController();
    TextEditingController expirationDate = TextEditingController();
    // ------------------ TextEditingController --------------- //
+
+   // ------------------ Change Password --------------- //
+
+   TextEditingController currentPassword = TextEditingController();
+   TextEditingController newPassword = TextEditingController();
+   TextEditingController confirmPassword = TextEditingController();
+
+   bool isSwitched = true;
+
+   void changeSwitched() {
+     isSwitched = true;
+     notifyListeners();
+   }
+   bool logoutAllDevices = false;
+
+   void changeLogoutAllDevices() {
+     logoutAllDevices = !logoutAllDevices;
+     log('logoutAllDevices: $logoutAllDevices');
+     notifyListeners();
+   }
+   // ------------------ Change Password --------------- //
+
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
@@ -83,6 +108,7 @@ class ProfileController with ChangeNotifier {
 
      return responseModel;
    }
+
    Future<ApiResponse> termsAndConditions(context) async {
      _isLoading = true;
      ApiResponse responseModel = await repositoryInterface.termsAndConditions();
@@ -107,7 +133,7 @@ class ProfileController with ChangeNotifier {
      notifyListeners() ;
      ApiResponse responseModel = await repositoryInterface.contactUsSendMessage(
         {
-          'name': fullNameController.text,
+          'fullName': fullNameController.text,
           'email': emailController.text,
           'phone': phoneController.text,
           'message': messageController.text
@@ -188,5 +214,42 @@ class ProfileController with ChangeNotifier {
        notifyListeners();
      }
    }
+
+   Future<ApiResponse> changePassword(context,{
+     required  currentPassword,
+     required  newPassword,
+     required  confirmPassword
+   }) async {
+     _isLoading = true;
+     notifyListeners() ;
+     ApiResponse responseModel = await repositoryInterface.changePassword(
+         {
+           'currentPassword': currentPassword,
+           'newPassword': newPassword,
+           'confirmPassword': confirmPassword,
+           'logoutAllDevices': logoutAllDevices
+         }
+     );
+     if (responseModel.response != null && responseModel.response?.statusCode == 200) {
+       _isLoading = false;
+       if(responseModel.response?.data['status'] == 200){
+         repositoryInterface.saveUserToken(responseModel.response!.data['data']['token']) ;
+         showCupertinoModalPopup(context: context, builder: (_) =>  NewPasswordConfirmedSuccessful(
+           onTap: (){
+             Navigator.pop(context);
+             Navigator.pop(context);
+           },
+         ));
+       }else{
+         ToastHelper.showWarning('${responseModel.response?.data['message']??''}');
+       }
+     } else {
+       ApiChecker.checkApi(responseModel);
+     }
+     _isLoading = false;
+     notifyListeners();
+     return responseModel;
+   }
+
 
 }

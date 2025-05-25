@@ -1,3 +1,4 @@
+import "dart:developer";
 import "package:arabian_peaks_app/app_loader.dart";
 import "package:arabian_peaks_app/features/auth/controller/auth_controller.dart";
 import "package:arabian_peaks_app/features/boat_details/controller/boat_details_controller.dart";
@@ -11,7 +12,7 @@ import "package:arabian_peaks_app/features/notification/controller/notification_
 import "package:arabian_peaks_app/features/passenger/controller/passenger_controller.dart";
 import "package:arabian_peaks_app/features/profile/controller/profile_controller.dart";
 import "package:arabian_peaks_app/features/reserve/controller/reserve_controller.dart";
-import "package:arabian_peaks_app/shared/widgets/country/controller/country_controller.dart";
+import "package:arabian_peaks_app/helpers/connectivity_service.dart";
 import "package:arabian_peaks_app/shared/widgets/time_picker/date_time_provider.dart";
 import "package:firebase_core/firebase_core.dart";
 import "package:flutter/material.dart";
@@ -57,26 +58,53 @@ Future<void> requestNotificationPermission() async {
   }
 }
 
+Future<void> initializeFirebase() async {
+  if (Firebase.apps.isEmpty) {
+    try {
+      if (Platform.isAndroid) {
+        await Firebase.initializeApp(
+          options: const FirebaseOptions(
+              apiKey: "AIzaSyDIOBL9M6pUDQTwmhWpMCbS-NeOm7asHWU",
+              projectId: "1:926973945157:android:502494ebcb5b84b4388a2c",
+              messagingSenderId: "926973945157",
+              appId: "arabian-peaks-3f2a6"
+          ),
+        );
+      }
+      else if (Platform.isIOS) {
+        await Firebase.initializeApp(
+          options: const FirebaseOptions(
+              apiKey: "AIzaSyDIOBL9M6pUDQTwmhWpMCbS-NeOm7asHWU",
+              projectId: "1:926973945157:android:502494ebcb5b84b4388a2c",
+              messagingSenderId: "926973945157",
+              appId: "arabian-peaks-3f2a6"
+          ),
+        );
+      }
+      else {
+        await Firebase.initializeApp();
+        log('Using default Firebase initialization for non-mobile platform');
+      }
+    }
+    catch (e) {
+      rethrow;
+    }
+  }
+  else {
+    log('Firebase already initialized');
+  }
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   prefs = await SharedPreferences.getInstance();
   await Hive.initFlutter();
   Hive.registerAdapter(RegionModelAdapter());
   await Hive.openBox<RegionModel>('regionsBox');
-  if(Firebase.apps.isEmpty){
-    if(Platform.isAndroid){
-      await Firebase.initializeApp(options: const FirebaseOptions(
-          apiKey: "AIzaSyAFvpUtqMR5rvtNgz8BN8SFt5_1YawRjtw",
-          projectId: "1:559392514748:android:bcf3e35b25b26aa23266b9",
-          messagingSenderId: "559392514748",
-          appId: "arabian-peaks"
-      ));
-    }else{
-      await Firebase.initializeApp();
-    }
-  }
   await di.init();
-  await requestNotificationPermission();
+  ConnectivityService().initialize();
+  // await requestNotificationPermission();
   if (await Permission.notification.isDenied) {
     await Permission.notification.request();
   }
@@ -91,7 +119,6 @@ Future<void> main() async {
       ChangeNotifierProvider(create: (context) => di.sl<HomeController>()),
       ChangeNotifierProvider(create: (context) => di.sl<BoatsController>()),
       ChangeNotifierProvider(create: (context) => di.sl<SearchResultsController>()),
-      ChangeNotifierProvider(create: (context) => di.sl<CountryController>()),
       ChangeNotifierProvider(create: (context) => di.sl<CompanyController>()),
       ChangeNotifierProvider(create: (context) => di.sl<WishlistController>()),
       ChangeNotifierProvider(create: (context) => di.sl<BoatDetailsController>()),
@@ -112,6 +139,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    checkInternetConnection(context);
     final langCode = Provider.of<LocalizationController>(context, listen: false).locale.languageCode;
 
     List<Locale> locals = [];

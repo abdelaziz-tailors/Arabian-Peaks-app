@@ -27,4 +27,13 @@ class ProfileService implements ProfileServiceInterface {
   Future<ApiResponse> contactUsSendMessage(data) async {
     return repository.contactUsSendMessage(data);
   }
+
+  @override
+  Future<ApiResponse> changePassword(Map<String, dynamic>? queryParameters) {
+    return repository.contactUsSendMessage(queryParameters);
+  }
+  @override
+  Future<void> saveUserToken(String token) {
+    return repository.saveUserToken(token);
+  }
 }

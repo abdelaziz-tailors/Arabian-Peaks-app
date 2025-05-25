@@ -24,38 +24,43 @@ class CustomProfileOption extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: ontap,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 14),
-            child: Row(
-              spacing: 20,
-              children: [
-                showimgae ?? true ? SvgPicture.asset(image) : Container(),
-                Text(
-                  title,
-                  style: TextStyles().getSupTitleStyle().copyWith(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.black),
-                ),
-              ],
+      child: Container(
+        width: double.infinity,
+        height: 48,
+        color: Colors.transparent,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 14),
+              child: Row(
+                spacing: 20,
+                children: [
+                  showimgae ?? true ? SvgPicture.asset(image) : Container(),
+                  Text(
+                    title,
+                    style: TextStyles().getSupTitleStyle().copyWith(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.black),
+                  ),
+                ],
+              ),
             ),
-          ),
-          showicon ?? true
-              ?  Padding(
-                padding: EdgeInsetsDirectional.only(
-                  end: 10
-                ),
-                child: ArrowBackWidget(
-                            width: 24,
-                height: 24,
-                icon: 'assets/svg/arrow_right.svg'
-                          ),
-              )
-              : Container(),
-        ],
+            showicon ?? true
+                ?  Padding(
+                  padding: EdgeInsetsDirectional.only(
+                    end: 10
+                  ),
+                  child: ArrowBackWidget(
+                              width: 24,
+                  height: 24,
+                  icon: 'assets/svg/arrow_right.svg'
+                            ),
+                )
+                : Container(),
+          ],
+        ),
       ),
     );
   }

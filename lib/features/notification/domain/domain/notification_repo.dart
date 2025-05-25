@@ -18,4 +18,13 @@ class NotificationRepository implements NotificationRepositoryInterface {
         return ApiResponse.withError(ApiErrorHandler.getMessage(e));
       }
     }
+    @override
+  Future<ApiResponse> markAsRead() async {
+      try {
+        Response response = await dioClient!.post(AppConstants.kMarkAsRead);
+        return ApiResponse.withSuccess(response);
+      } catch (e) {
+        return ApiResponse.withError(ApiErrorHandler.getMessage(e));
+      }
+    }
 }

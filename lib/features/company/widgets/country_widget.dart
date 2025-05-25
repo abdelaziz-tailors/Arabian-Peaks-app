@@ -8,7 +8,7 @@ import 'package:provider/provider.dart';
 import '../../../localization/language_constrants.dart';
 import '../../../utils/colors.dart';
 import '../../../utils/custom_themes.dart';
-import '../../auth/domain/models/get_the_contry_model.dart';
+import '../../auth/domain/models/countries_model.dart';
 
 class CountryWidget extends StatelessWidget {
   final String? country;
@@ -18,9 +18,9 @@ class CountryWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<AuthController>(
       builder: (context, viewModel, child) {
-        return viewModel.getTheContriesModel?.data != null
+        return viewModel.countriesModel?.data != null
             ? CountriesDropdown(
-          countries: viewModel.getTheContriesModel!.data!,
+          countries: viewModel.countriesModel!.data!,
           country: country,
         )
             : Container();

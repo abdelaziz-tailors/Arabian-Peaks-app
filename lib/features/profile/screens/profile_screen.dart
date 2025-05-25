@@ -31,7 +31,6 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen>{
-  bool isSwitched = true;
   @override
   void initState() {
     super.initState();
@@ -49,8 +48,6 @@ class _ProfileScreenState extends State<ProfileScreen>{
     await Provider.of<CompanyController>(context, listen: false)
         .getMyCompanyProfile(context);
   }
-  bool _isValidImage = false;
-  bool _isValidImageCompany = false;
 
   Future<void> _checkImageValidity(String? url) async {
     if (url == null || url.isEmpty) return;
@@ -58,7 +55,6 @@ class _ProfileScreenState extends State<ProfileScreen>{
       final response = await http.head(Uri.parse(url));
       if (response.statusCode == 200) {
         setState(() {
-          _isValidImage = true;
         });
       }
     } catch (e) {
@@ -71,7 +67,6 @@ class _ProfileScreenState extends State<ProfileScreen>{
       final response = await http.head(Uri.parse(url));
       if (response.statusCode == 200) {
         setState(() {
-          _isValidImageCompany = true;
         });
       }
     } catch (e) {
@@ -96,7 +91,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
                 SizedBox(
                   height: 12,
                 ),
-                !isSwitched ?
+                !Provider.of<ProfileController>(context, listen: false).isSwitched ?
                 company.getMyProfileCompany?.data == null ?  NoDataFoundScreen(
                   text:
                   '${getTranslated('no_company_found', context)}',
@@ -109,10 +104,10 @@ class _ProfileScreenState extends State<ProfileScreen>{
                 SizedBox(
                   height: 16,
                 ),
-                !isSwitched
+                !Provider.of<ProfileController>(context, listen: false).isSwitched
                     ?company.getMyProfileCompany?.data == null ? CustomButton(
                   onTap: (){
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => CompanyScreen()));
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => CompanyScreen(isProfile: true,)));
                   },
                   title:
                   '${getTranslated('add_company', context)}',
@@ -150,7 +145,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
           Expanded(
             child: GestureDetector(
               onTap: () {
-                isSwitched = !isSwitched;
+                Provider.of<ProfileController>(context, listen: false).isSwitched = !Provider.of<ProfileController>(context, listen: false).isSwitched;
                 setState(() {});
               },
               child: Padding(
@@ -162,13 +157,13 @@ class _ProfileScreenState extends State<ProfileScreen>{
                       '${getTranslated('personal', context)}',
 
                       style: TextStyles().getSupTitleStyle().copyWith(
-                          color: !isSwitched
+                          color: !Provider.of<ProfileController>(context, listen: false).isSwitched
                               ? Colors.black
                               : ColorResources.primaryColor600),
                     ),
                     const Spacer(),
                     Container(
-                      width: !isSwitched ? 0 : 152,
+                      width: !Provider.of<ProfileController>(context, listen: false).isSwitched ? 0 : 152,
                       height: 4,
                       decoration: BoxDecoration(
                           color: ColorResources.primaryColor600,
@@ -185,7 +180,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
           Expanded(
             child: GestureDetector(
               onTap: () {
-                isSwitched = !isSwitched;
+                Provider.of<ProfileController>(context, listen: false).isSwitched = !Provider.of<ProfileController>(context, listen: false).isSwitched;
                 setState(() {});
               },
               child: Padding(
@@ -197,13 +192,13 @@ class _ProfileScreenState extends State<ProfileScreen>{
                       '${getTranslated('company', context)}',
 
                       style: TextStyles().getSupTitleStyle().copyWith(
-                          color: isSwitched
+                          color: Provider.of<ProfileController>(context, listen: false).isSwitched
                               ? Colors.black
                               : ColorResources.primaryColor600),
                     ),
                     const Spacer(),
                     Container(
-                      width: isSwitched ? 0 : 152,
+                      width: Provider.of<ProfileController>(context, listen: false).isSwitched ? 0 : 152,
                       height: 4,
                       decoration: BoxDecoration(
                           color: ColorResources.primaryColor600,
@@ -230,28 +225,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
           final products = viewModel.myProfileModel?.data;
           return Column(
             children: [
-            Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
-                    blurRadius: 10,
-                    spreadRadius: 0,
-                    offset: Offset(0, 4),
-                  ),
-                ],
-              ),
-
-              child: CircleAvatar(
-              maxRadius: 45,
-              backgroundColor: Colors.white,
-              backgroundImage: CachedNetworkImageProvider(products?.image ?? ''), // لا تحمل الصورة إذا لم تكن صالحة
-              child: products?.image == null
-                  ? SvgPicture.asset('assets/svg/person.svg')
-                  : null, // استخدم الصورة الافتراضية إذا لم تكن الصورة صالحة
-                        ),
-            ),
+              buildCircleAvatar(image: products?.image??''),
               SizedBox(
                 height: 12,
               ),
@@ -429,31 +403,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
 
           return   Column(
             children: [
-              Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
-                      blurRadius: 10,
-                      spreadRadius: 0,
-                      offset: Offset(0, 4),
-                    ),
-                  ],
-                ),
-
-                child: CircleAvatar(
-                  maxRadius: 45,
-                  backgroundColor: Colors.white,
-                  backgroundImage: CachedNetworkImageProvider(company?.logo ?? ''), // لا تحمل الصورة إذا لم تكن صالحة
-                  child: company?.logo == null
-                      ? Padding(
-                        padding: const EdgeInsets.all(18.0),
-                        child: SvgPicture.asset('assets/svg/logo.svg'),
-                      )
-                      : null, // استخدم الصورة الافتراضية إذا لم تكن الصورة صالحة
-                ),
-              ),
+              buildCircleAvatar(image: company!.logo),
               SizedBox(
                 height: 12,
               ),
@@ -674,6 +624,49 @@ class _ProfileScreenState extends State<ProfileScreen>{
             ],
           )
         ],
+      ),
+    );
+  }
+
+
+  Widget buildCircleAvatar({required dynamic image}) {
+    return Container(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 10,
+            spreadRadius: 0,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
+      child: CircleAvatar(
+        maxRadius: 45,
+        backgroundColor: Colors.white,
+        child: CachedNetworkImage(
+          imageUrl: image ?? '',
+          imageBuilder: (context, imageProvider) => Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              image: DecorationImage(
+                image: imageProvider,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+          placeholder: (context, url) => Center(
+            child: CircularProgressIndicator(
+              color: Colors.grey,
+            ),
+          ),
+          errorWidget: (context, url, error) => SvgPicture.asset(
+            'assets/svg/person.svg',
+            fit: BoxFit.contain,
+          ),
+          fit: BoxFit.cover,
+        ),
       ),
     );
   }

@@ -7,38 +7,58 @@ import '../../main.dart';
 
 class MyNotification {
   static Future<void> initialize(FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin) async {
-    var androidInitialize = const AndroidInitializationSettings('@mipmap/ic_launcher');
-    var iOSInitialize = const DarwinInitializationSettings();
-    var initializationSettings = InitializationSettings(android: androidInitialize, iOS: iOSInitialize);
+    // Android & iOS Initialization
+    const AndroidInitializationSettings androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const DarwinInitializationSettings iosInit = DarwinInitializationSettings();
+    final InitializationSettings initSettings = InitializationSettings(android: androidInit, iOS: iosInit);
 
+    // Start initialization
     flutterLocalNotificationsPlugin.initialize(
-      initializationSettings,
-      onDidReceiveNotificationResponse: (NotificationResponse data) async {
-        if (data.payload != null && data.payload!.isNotEmpty) {
+      initSettings,
+      onDidReceiveNotificationResponse: (NotificationResponse response) async {
+        if (response.payload != null && response.payload!.isNotEmpty) {
           try {
-            // Handle payload if needed
+            final data = jsonDecode(response.payload!);
+            if (kDebugMode) print("🔄 Notification clicked with payload: $data");
+            // Navigate to specific screen or handle data here
           } catch (e) {
-            if (kDebugMode) print(e);
+            if (kDebugMode) print("❌ Payload decode error: $e");
           }
         }
       },
     );
 
+    // iOS permission request
+    await FirebaseMessaging.instance.requestPermission(
+      alert: true,
+      badge: true,
+      sound: true,
+    );
+
+    // Get FCM Token
+    final String? token = await FirebaseMessaging.instance.getToken();
+    if (kDebugMode) print('🔑 FCM Token: $token');
+    // TODO: Send the token to your backend/server here if needed
+
+    // Handle foreground messages
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      if (kDebugMode) print('📩 Foreground Message: ${message.data}');
       MyNotification.showNotification(message, flutterLocalNotificationsPlugin, false);
     });
 
+    // Handle notification tap (app in background)
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      // Handle app opened from notification
+      if (kDebugMode) print('📲 App opened via notification');
+      // TODO: Navigate based on message.data if needed
     });
 
+    // Background message handler
     FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
   }
 
-  static Future<void> showNotification(RemoteMessage message, FlutterLocalNotificationsPlugin fln, bool data) async {
-    String? title = message.data['title'] ?? message.notification?.title;
-    String? body = message.data['body'] ?? message.notification?.body;
-    String? image = message.data['image']?.isNotEmpty == true ? message.data['image'] : null;
+  static Future<void> showNotification(RemoteMessage message, FlutterLocalNotificationsPlugin fln, bool isDataOnly) async {
+    final String? title = message.data['title'] ?? message.notification?.title;
+    final String? body = message.data['body'] ?? message.notification?.body;
 
     await showBigTextNotification(title ?? 'Notification', body ?? '', message.data, fln);
   }
@@ -49,47 +69,55 @@ class MyNotification {
       Map<String, dynamic> data,
       FlutterLocalNotificationsPlugin fln,
       ) async {
-    BigTextStyleInformation bigTextStyleInformation = BigTextStyleInformation(
+    final BigTextStyleInformation bigTextStyleInformation = BigTextStyleInformation(
       body,
       htmlFormatBigText: true,
       contentTitle: title,
       htmlFormatContentTitle: true,
     );
 
-    AndroidNotificationDetails androidPlatformChannelSpecifics = AndroidNotificationDetails(
+    final AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
       'high_importance_channel',
-      'Notifications',
+      'High Importance Notifications',
       importance: Importance.max,
       priority: Priority.high,
-      playSound: true, // يستخدم الصوت الافتراضي
+      playSound: true,
       styleInformation: bigTextStyleInformation,
     );
 
-    NotificationDetails platformChannelSpecifics = NotificationDetails(android: androidPlatformChannelSpecifics);
+    final NotificationDetails platformDetails = NotificationDetails(android: androidDetails);
 
-    await fln.show(0, title, body, platformChannelSpecifics, payload: jsonEncode(data));
+    await fln.show(
+      0,
+      title,
+      body,
+      platformDetails,
+      payload: jsonEncode(data),
+    );
   }
 }
 
+// Call this method globally to show a custom local notification
 Future<void> showCustomNotification() async {
-  AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
-    'channel_id',
-    'القناة الرئيسية',
+  const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
+    'custom_channel',
+    'Custom Channel',
     importance: Importance.max,
     priority: Priority.high,
-    playSound: true, // الصوت الافتراضي
+    playSound: true,
   );
 
-  NotificationDetails notificationDetails = NotificationDetails(android: androidDetails);
+  const NotificationDetails notificationDetails = NotificationDetails(android: androidDetails);
 
   await flutterLocalNotificationsPlugin.show(
     0,
-    'عنوان الإشعار',
-    'هذا إشعار باستخدام الصوت الافتراضي',
+    '🔔 Custom Notification',
+    'This is a custom notification message.',
     notificationDetails,
   );
 }
 
+// Background handler must be a top-level function
 Future<void> myBackgroundMessageHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
   await MyNotification.showNotification(message, flutterLocalNotificationsPlugin, false);

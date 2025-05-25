@@ -50,6 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
           await Provider.of<BoatsController>(context, listen: false).fetchBestBoats();
           await Provider.of<BoatsController>(context, listen: false).fetchRecommendedBoats();
           await Provider.of<NotificationController>(context, listen: false).fetchNotification(context);
+          await Provider.of<AuthController>(context, listen: false).getCountry(context);
         },
         child: SafeArea(
           child: ListView(
@@ -148,7 +149,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Badge(
               backgroundColor: ColorResources.primaryColor600,
               label:  Text(
-                '${Provider.of<NotificationController>(context).notificationModel?.data?.length ?? 0}',
+                '${Provider.of<NotificationController>(context).notificationModel?.data?.count ?? 0}',
               ),
               child:
               SvgPicture.asset(Images.notificationiconsvg),

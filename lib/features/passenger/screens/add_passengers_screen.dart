@@ -148,47 +148,6 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
     );
   }
 
-  Widget _buildDateField(String label, TextEditingController controller) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Text(
-              label,
-              style: TextStyles().getSupDescriptionStyle().copyWith(color: ColorResources.black950),
-            ),
-            Text(
-              '*',
-              style: TextStyles().getSupDescriptionStyle().copyWith(
-                  fontSize: 20, fontWeight: FontWeight.w300, color: Colors.red),
-            ),
-          ],
-        ),
-        SizedBox(height: 6),
-        CustomTextFormFiled(
-          readOnly: true,
-          borderColor: Colors.white,
-          validator: (value) {
-            if (value == null || value.isEmpty) {
-              return '${getTranslated('please_select', context)} $label';
-            }
-            return null;
-          },
-          height: 14,
-          hintText: 'MM/YYYY',
-          controller: controller,
-          icon: Images.calendar,
-          onTap: () => _selectDate(context, controller),
-          iconOnTap: () => _selectDate(context, controller),
-          iconHeight: 25,
-          iconWidth: 25,
-          textInputType: TextInputType.number,
-        ),
-      ],
-    );
-  }
-
   Widget _buildIdCardSection() {
     return GestureDetector(
       onTap: () => Get.navigator!.push(
@@ -229,15 +188,76 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
     );
   }
 
-  Future<void> _selectDate(
-      BuildContext context, TextEditingController controller) async {
+  Widget _buildDateField(String label, TextEditingController controller) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              label,
+              style: TextStyles().getSupDescriptionStyle().copyWith(color: ColorResources.black950),
+            ),
+            Text(
+              '*',
+              style: TextStyles().getSupDescriptionStyle().copyWith(
+                  fontSize: 20, fontWeight: FontWeight.w300, color: Colors.red),
+            ),
+          ],
+        ),
+        SizedBox(height: 6),
+        CustomTextFormFiled(
+          readOnly: true,
+          borderColor: Colors.white,
+          validator: (value) {
+            if (value == null || value.isEmpty) {
+              return '${getTranslated('please_select', context)} $label';
+            }
+            return null;
+          },
+          height: 14,
+          hintText: 'YYYY-MM-DD', // تحديث التلميح ليعكس التنسيق الصحيح
+          controller: controller,
+          icon: Images.calendar, // تأكد من أن Images.calendar محدد بشكل صحيح
+          onTap: () => _selectDate(context, controller),
+          iconOnTap: () => _selectDate(context, controller),
+          iconHeight: 25,
+          iconWidth: 25,
+          textInputType: TextInputType.datetime, // تغيير إلى datetime للتوافق
+        ),
+      ],
+    );
+  }
+
+  Future<void> _selectDate(BuildContext context, TextEditingController controller) async {
     DateTime currentDate = DateTime.now();
     DateTime firstDate = DateTime.now();
     DateTime lastDate = DateTime(currentDate.year + 50); // الحد الأقصى: بعد 50 سنة
 
+    // محاولة تحويل التاريخ الموجود في controller إلى DateTime
+    DateTime initialDate = currentDate;
+    if (controller.text.isNotEmpty) {
+      try {
+        final parts = controller.text.split('-');
+        if (parts.length == 3) {
+          int year = int.parse(parts[0]);
+          int month = int.parse(parts[1]);
+          int day = int.parse(parts[2]);
+          initialDate = DateTime(year, month, day);
+          // التأكد من أن التاريخ ضمن النطاق المسموح
+          if (initialDate.isBefore(firstDate) || initialDate.isAfter(lastDate)) {
+            initialDate = currentDate;
+          }
+        }
+      } catch (e) {
+        // إذا فشل التحويل، استخدم التاريخ الحالي
+        initialDate = currentDate;
+      }
+    }
+
     final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: currentDate,
+      initialDate: initialDate,
       firstDate: firstDate,
       lastDate: lastDate,
       builder: (context, child) {
@@ -255,10 +275,9 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
 
     if (picked != null) {
       // تحويل التاريخ إلى التنسيق المطلوب (YYYY-MM-DD)
-      String formattedDate = '${picked.year}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
+      String formattedDate =
+          '${picked.year}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
       controller.text = formattedDate;
     }
-
   }
-
 }

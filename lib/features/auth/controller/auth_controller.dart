@@ -1,3 +1,4 @@
+import 'package:arabian_peaks_app/features/auth/domain/models/countries_model.dart';
 import 'package:arabian_peaks_app/features/auth/screens/login_screen.dart';
 import 'package:arabian_peaks_app/features/home/controller/home_controller.dart';
 import 'package:arabian_peaks_app/features/home/widgets/bottom_nav_bar.dart';
@@ -12,7 +13,6 @@ import '../../../shared/widgets/show_custom_snakbar_widget.dart';
 import '../../../utils/toast_helper.dart';
 import '../../company/screens/company_screen.dart';
 import '../domain/domain/auth_repo_interface.dart';
-import '../domain/models/get_the_contry_model.dart';
 import '../widgets/forget_password/new_password_confirmed_successful.dart';
 import '../widgets/forget_password/update_password_screen.dart';
 import '../widgets/otp_screen.dart';
@@ -42,15 +42,22 @@ class AuthController with ChangeNotifier{
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
+
+  bool _isLoginLoading = false;
+  bool get isLoginLoading => _isLoginLoading;
+
   bool _isDeletingAccount = false;
   bool get isDeletingAccount => _isDeletingAccount;
   bool _logoutLoading = false;
   bool get logoutLoading => _logoutLoading;
   String? passwordResetToken ;
-  GetTheContriesModel? _getTheContriesModel;
-  GetTheContriesModel? get getTheContriesModel => _getTheContriesModel;
-
-
+  CountriesModel? _countriesModel;
+  CountriesModel? get countriesModel => _countriesModel;
+  List<Map<String, String>> countries = [];
+  Map<String, int> countryIDLengths = {};
+  Map<String, int> countryPhoneLengths = {};
+  String selectedCode = "+20"; // Default: Egypt
+  String selectedCountry = "Egypt"; // Default country name
 
   String getUserToken() {
     return authRepoInterface.getUserToken();
@@ -59,7 +66,7 @@ class AuthController with ChangeNotifier{
     email,
     password
   }) async {
-    _isLoading = true;
+    _isLoginLoading = true;
     notifyListeners();
 
     ApiResponse responseModel = await authRepoInterface.login(
@@ -71,7 +78,7 @@ class AuthController with ChangeNotifier{
     try {
       if (responseModel.response != null &&
           responseModel.response?.statusCode == 200) {
-        _isLoading = false;
+        _isLoginLoading = false;
         if (responseModel.response?.data['status'] == 200) {
           authRepoInterface.saveUserToken(responseModel.response!.data['data']['token']) ;
           showCustomSnackBar('${responseModel.response!.data['message']}', context);
@@ -80,12 +87,12 @@ class AuthController with ChangeNotifier{
           showCustomSnackBar('${responseModel.response!.data['message']}',isError: true, context);
         }
       } else {
-        _isLoading = false;
+        _isLoginLoading = false;
       }
     }catch (e) {
       ApiChecker.checkApi(responseModel);
     }
-    _isLoading = false;
+    _isLoginLoading = false;
     notifyListeners(); // Notify UI about loading completion
     return responseModel;
   }
@@ -323,27 +330,123 @@ class AuthController with ChangeNotifier{
   }
 
 
-  Future<ApiResponse> getCountry(
-      context,
-      ) async {
+  Future<ApiResponse> getCountry(context) async {
     _isLoading = true;
-    ApiResponse responseModel = await authRepoInterface.getCountry();
-    if (responseModel.response != null &&
-        responseModel.response?.statusCode == 200) {
 
+    ApiResponse responseModel = await authRepoInterface.getCountry();
+    if (responseModel.response != null && responseModel.response?.statusCode == 200) {
+      _countriesModel = CountriesModel.fromJson(responseModel.response!.data);
+      if (_countriesModel!.status == 200 && _countriesModel!.data != null) {
+        // Map backend data to countries list, filtering out invalid entries
+        countries = _countriesModel!.data!.map((country) {
+          return {
+            'code': country.code ?? '',
+            'name': country.arabicTitle ?? country.title ?? '',
+            'flag': country.flag ?? '',
+          };
+        }).where((country) => country['code']!.isNotEmpty).toList();
+
+        // Populate countryIDLengths and countryPhoneLengths
+        countryIDLengths = {
+          for (var country in _countriesModel!.data!)
+            if (country.code != null && country.phoneLengthWithZero != null && country.phoneLengthWithZero! > 0)
+              country.code!: country.phoneLengthWithZero!
+        };
+
+        countryPhoneLengths = {
+          for (var country in _countriesModel!.data!)
+            if (country.code != null && country.phoneLength != null && country.phoneLength! > 0)
+              country.code!: country.phoneLength!
+        };
+
+        // If no valid countries are found, set a default
+        if (countries.isEmpty) {
+          countries = [
+            {'code': '+20', 'name': 'Egypt', 'flag': '🇪🇬'}
+          ];
+          countryIDLengths = {'+20': 14};
+          countryPhoneLengths = {'+20': 10};
+          selectedCode = '+20';
+          selectedCountry = 'Egypt';
+        } else {
+          // Set default country to the first valid country
+          selectedCode = countries.first['code']!;
+          selectedCountry = countries.first['name']!;
+        }
+      }
       _isLoading = false;
-      _getTheContriesModel =
-          GetTheContriesModel.fromJson(responseModel.response!.data);
-      if (_getTheContriesModel!.status == 200) {
-      } else if (_getTheContriesModel!.status == 401) {}
     } else {
       _isLoading = false;
+      // Fallback to default if API fails
+      countries = [
+        {'code': '+20', 'name': 'Egypt', 'flag': '🇪🇬'}
+      ];
+      countryIDLengths = {'+20': 14};
+      countryPhoneLengths = {'+20': 10};
+      selectedCode = '+20';
+      selectedCountry = 'Egypt';
     }
-    _isLoading = false;
-    notifyListeners();
 
+    notifyListeners();
     return responseModel;
   }
+
+  void setCountryByPhoneNumber(String phoneNumber) {
+    String cleanedPhone = phoneNumber.replaceAll(RegExp(r'[^\d]'), '');
+
+    for (var country in countries) {
+      String codeDigits = country['code']!.replaceAll('+', '');
+      if (cleanedPhone.startsWith(codeDigits)) {
+        selectedCode = country['code']!;
+        selectedCountry = country['name']!;
+        return;
+      }
+    }
+
+    // إذا الرقم لا يحتوي على كود معروف، نستخدم الدولة الافتراضية
+    selectedCode = "+966";
+    selectedCountry = countries.firstWhere(
+          (c) => c["code"] == "+966",
+      orElse: () => countries.first,
+    )["name"]!;
+  }
+
+// Method to select a country
+  void selectCountry(String code, String name) {
+    selectedCode = code;
+    selectedCountry = name;
+    notifyListeners();
+  }
+
+
+  void handlePhoneFromBackend(String fullPhoneNumber, {TextEditingController? controller}) {
+    final cleanedPhone = fullPhoneNumber.replaceAll(RegExp(r'[^\d+]'), '');
+
+    // ترتيب الدول من الأطول للأقصر لتجنب تطابق خاطئ
+    final sortedCountries = [...countries]..sort((a, b) => b['code']!.length.compareTo(a['code']!.length));
+
+    for (var country in sortedCountries) {
+      final code = country['code']!;
+      if (cleanedPhone.startsWith(code)) {
+        selectedCode = code;
+        selectedCountry = country['name']!;
+        notifyListeners();
+
+        // إزالة الكود من الرقم وإضافته داخل الكنترولر
+        final codeWithoutPlus = code.replaceAll('+', '');
+        String localPhone = cleanedPhone.substring(codeWithoutPlus.length);
+
+        if (controller != null) {
+          controller.text = localPhone;
+        } else {
+          signupPhoneController.text = localPhone;
+        }
+        break;
+      }
+    }
+  }
+
+
   Future<void> updateToken(BuildContext context) async {
     await authRepoInterface.updateToken();
   }

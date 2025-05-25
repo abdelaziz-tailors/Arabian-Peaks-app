@@ -168,7 +168,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
                           },
                         ),
                         SizedBox(height: 12),
-                        Visibility(
+                       widget.isProfile == true ? Container() : Visibility(
                           visible: view.userAddCompany!=null ? false  : true ,
                           child: CustomButton(
                             title: '${getTranslated('skip_now', context)}',

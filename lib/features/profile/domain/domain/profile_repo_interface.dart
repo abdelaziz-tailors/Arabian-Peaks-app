@@ -8,4 +8,7 @@ abstract class ProfileRepositoryInterface implements RepositoryInterface {
   Future<ApiResponse> aboutUs();
   Future<ApiResponse> termsAndConditions();
   Future<ApiResponse> contactUsSendMessage(data);
+  Future<ApiResponse> changePassword(Map<String, dynamic>? queryParameters);
+  Future<void> saveUserToken(String token);
+
 }

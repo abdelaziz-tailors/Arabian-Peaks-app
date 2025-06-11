@@ -1,8 +1,10 @@
 import 'dart:convert';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+
 import '../../main.dart';
 
 class MyNotification {
@@ -29,15 +31,18 @@ class MyNotification {
     );
 
     // iOS permission request
-    await FirebaseMessaging.instance.requestPermission(
-      alert: true,
-      badge: true,
-      sound: true,
-    );
+    await FirebaseMessaging.instance.requestPermission(alert: true, badge: true, sound: true);
 
     // Get FCM Token
-    final String? token = await FirebaseMessaging.instance.getToken();
-    if (kDebugMode) print('🔑 FCM Token: $token');
+    final String? token;
+
+    try {
+      token = await FirebaseMessaging.instance.getToken();
+      if (kDebugMode) print('✅ FCM Token: $token');
+    } catch (e) {
+      if (kDebugMode) print('❌ Failed to get token: $e');
+    }
+
     // TODO: Send the token to your backend/server here if needed
 
     // Handle foreground messages
@@ -63,58 +68,24 @@ class MyNotification {
     await showBigTextNotification(title ?? 'Notification', body ?? '', message.data, fln);
   }
 
-  static Future<void> showBigTextNotification(
-      String? title,
-      String body,
-      Map<String, dynamic> data,
-      FlutterLocalNotificationsPlugin fln,
-      ) async {
-    final BigTextStyleInformation bigTextStyleInformation = BigTextStyleInformation(
-      body,
-      htmlFormatBigText: true,
-      contentTitle: title,
-      htmlFormatContentTitle: true,
-    );
+  static Future<void> showBigTextNotification(String? title, String body, Map<String, dynamic> data, FlutterLocalNotificationsPlugin fln) async {
+    final BigTextStyleInformation bigTextStyleInformation = BigTextStyleInformation(body, htmlFormatBigText: true, contentTitle: title, htmlFormatContentTitle: true);
 
-    final AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
-      'high_importance_channel',
-      'High Importance Notifications',
-      importance: Importance.max,
-      priority: Priority.high,
-      playSound: true,
-      styleInformation: bigTextStyleInformation,
-    );
+    final AndroidNotificationDetails androidDetails = AndroidNotificationDetails('high_importance_channel', 'High Importance Notifications', importance: Importance.max, priority: Priority.high, playSound: true, styleInformation: bigTextStyleInformation);
 
     final NotificationDetails platformDetails = NotificationDetails(android: androidDetails);
 
-    await fln.show(
-      0,
-      title,
-      body,
-      platformDetails,
-      payload: jsonEncode(data),
-    );
+    await fln.show(0, title, body, platformDetails, payload: jsonEncode(data));
   }
 }
 
 // Call this method globally to show a custom local notification
 Future<void> showCustomNotification() async {
-  const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
-    'custom_channel',
-    'Custom Channel',
-    importance: Importance.max,
-    priority: Priority.high,
-    playSound: true,
-  );
+  const AndroidNotificationDetails androidDetails = AndroidNotificationDetails('custom_channel', 'Custom Channel', importance: Importance.max, priority: Priority.high, playSound: true);
 
   const NotificationDetails notificationDetails = NotificationDetails(android: androidDetails);
 
-  await flutterLocalNotificationsPlugin.show(
-    0,
-    '🔔 Custom Notification',
-    'This is a custom notification message.',
-    notificationDetails,
-  );
+  await flutterLocalNotificationsPlugin.show(0, '🔔 Custom Notification', 'This is a custom notification message.', notificationDetails);
 }
 
 // Background handler must be a top-level function

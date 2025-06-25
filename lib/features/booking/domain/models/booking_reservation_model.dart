@@ -1,4 +1,3 @@
-
 import '../../../boats/domain/models/location_model.dart';
 
 class BookingReservationModel {
@@ -47,30 +46,31 @@ class BookingReservation {
   int? acceptedPassengersCount;
   int? pendingPassengersCount;
   int? rejectedPassengersCount;
-  int? totalHours;
+  double? totalHours;
   Locations? locations;
   Boat? boat;
 
-  BookingReservation(
-      {this.id,
-        this.code,
-        this.creatorId,
-        this.boatId,
-        this.startTime,
-        this.endTime,
-        this.passengersCount,
-        this.locationId,
-        this.status,
-        this.cancelReason,
-        this.createdAt,
-        this.updatedAt,
-        this.deletedAt,
-        this.acceptedPassengersCount,
-        this.pendingPassengersCount,
-        this.rejectedPassengersCount,
-        this.totalHours,
-        this.locations,
-        this.boat});
+  BookingReservation({
+    this.id,
+    this.code,
+    this.creatorId,
+    this.boatId,
+    this.startTime,
+    this.endTime,
+    this.passengersCount,
+    this.locationId,
+    this.status,
+    this.cancelReason,
+    this.createdAt,
+    this.updatedAt,
+    this.deletedAt,
+    this.acceptedPassengersCount,
+    this.pendingPassengersCount,
+    this.rejectedPassengersCount,
+    this.totalHours,
+    this.locations,
+    this.boat,
+  });
 
   BookingReservation.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -89,10 +89,11 @@ class BookingReservation {
     acceptedPassengersCount = json['acceptedPassengersCount'];
     pendingPassengersCount = json['pendingPassengersCount'];
     rejectedPassengersCount = json['rejectedPassengersCount'];
-    totalHours = json['totalHours'];
-    locations = json['location'] != null
-        ? new Locations.fromJson(json['location'])
-        : null;
+    totalHours = double.parse(json['totalHours'].toString());
+    locations =
+        json['location'] != null
+            ? new Locations.fromJson(json['location'])
+            : null;
     boat = json['boat'] != null ? new Boat.fromJson(json['boat']) : null;
   }
 
@@ -144,24 +145,25 @@ class Boat {
   Port? port;
   List<Locations>? locations;
 
-  Boat(
-      {this.id,
-        this.name,
-        this.arabicName,
-        this.description,
-        this.arabicDescription,
-        this.model,
-        this.passengersCapacity,
-        this.isActive,
-        this.recommended,
-        this.bestBoat,
-        this.portId,
-        this.boatShape,
-        this.photos,
-        this.rating,
-        this.isFavourite,
-        this.port,
-        this.locations});
+  Boat({
+    this.id,
+    this.name,
+    this.arabicName,
+    this.description,
+    this.arabicDescription,
+    this.model,
+    this.passengersCapacity,
+    this.isActive,
+    this.recommended,
+    this.bestBoat,
+    this.portId,
+    this.boatShape,
+    this.photos,
+    this.rating,
+    this.isFavourite,
+    this.port,
+    this.locations,
+  });
 
   Boat.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -224,14 +226,15 @@ class Port {
   String? createdAt;
   String? updatedAt;
 
-  Port(
-      {this.id,
-        this.name,
-        this.arabicName,
-        this.cityId,
-        this.isActive,
-        this.createdAt,
-        this.updatedAt});
+  Port({
+    this.id,
+    this.name,
+    this.arabicName,
+    this.cityId,
+    this.isActive,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Port.fromJson(Map<String, dynamic> json) {
     id = json['id'];

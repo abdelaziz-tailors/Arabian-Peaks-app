@@ -7,22 +7,25 @@ import 'booking_repo_interface.dart';
 
 class BookingRepository implements BookingRepositoryInterface {
   final DioClient? dioClient;
+
   BookingRepository({required this.dioClient});
 
   @override
-    Future<ApiResponse> fetchData() async {
-      try {
-        Response response = await dioClient!.get('');
-        return ApiResponse.withSuccess(response);
-      } catch (e) {
-        return ApiResponse.withError(ApiErrorHandler.getMessage(e));
-      }
+  Future<ApiResponse> fetchData() async {
+    try {
+      Response response = await dioClient!.get('');
+      return ApiResponse.withSuccess(response);
+    } catch (e) {
+      return ApiResponse.withError(ApiErrorHandler.getMessage(e));
     }
+  }
 
   @override
   Future<ApiResponse> getOneReservationBoat(id) async {
     try {
-      final response = await dioClient!.get("${AppConstants.kReservations}/$id");
+      final response = await dioClient!.get(
+        "${AppConstants.kReservations}/$id",
+      );
       return ApiResponse.withSuccess(response);
     } catch (e) {
       return ApiResponse.withError(ApiErrorHandler.getMessage(e));
@@ -40,12 +43,46 @@ class BookingRepository implements BookingRepositoryInterface {
       return ApiResponse.withError(ApiErrorHandler.getMessage(e));
     }
   }
+
   @override
-  Future<ApiResponse> rateBoat(id,data) async {
+  Future<ApiResponse> getCompanyReservationRepo() async {
+    try {
+      Response response = await dioClient!.get(
+        AppConstants.kCompanyReservations, // Pass status as query parameter
+      );
+      return ApiResponse.withSuccess(response);
+    } catch (e) {
+      return ApiResponse.withError(ApiErrorHandler.getMessage(e));
+    }
+  }
+
+  @override
+  Future<ApiResponse> rateBoat(id, data) async {
     try {
       Response response = await dioClient!.post(
         "${AppConstants.kBoatsURL}/$id/${AppConstants.kRate}",
-        data: data
+        data: data,
+      );
+      return ApiResponse.withSuccess(response);
+    } catch (e) {
+      return ApiResponse.withError(ApiErrorHandler.getMessage(e));
+    }
+  }
+
+
+
+  @override
+  Future<ApiResponse> changeReservationStatus({
+    required int id,
+    required String status,
+  }) async {
+    try {
+      Response response = await dioClient!.put(
+        AppConstants.kCompanyReservations,
+        data: {
+          "id": id,
+          "status": status,
+        },
       );
       return ApiResponse.withSuccess(response);
     } catch (e) {

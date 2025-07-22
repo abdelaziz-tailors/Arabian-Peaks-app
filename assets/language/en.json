@@ -57,6 +57,9 @@
   "edit_company_info": "Edit Company Info",
   "bio": "Bio",
   "departments": "Departments",
+  "accept" : "Accept",
+
+  "company_reservations": "Company Reservations",
   "logout_confirmation": "Are you sure you want to log out?",
   "cancel": "Cancel",
   "canceled": "Canceled",

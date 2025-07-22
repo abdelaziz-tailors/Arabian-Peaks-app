@@ -47,6 +47,9 @@ class AppConstants {
   // ------------------- reservations ----------------------- //
 
   static const String kReservations = "v1/reservations";
+
+  static const String kCompanyReservations = "v1/company/reservations";
+
   // ------------------- passengers ----------------------- //
 
   static const String kCreatePassengers = "passengers";

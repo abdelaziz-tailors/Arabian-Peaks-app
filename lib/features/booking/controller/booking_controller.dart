@@ -16,28 +16,36 @@ class BookingController with ChangeNotifier {
   // ---------------------- Setters ---------------------- //
 
   bool _isLoading = false;
+  bool _reservationStatusIsLoading = false;
 
   BookingReservationModel? _bookingReservationModel;
   BookingReservationDetailsModel? _bookingReservationDetailsModel;
-  PassengerDetailsModel? _passengerDetailsModel ;
-
+  PassengerDetailsModel? _passengerDetailsModel;
 
   // ---------------------- Getters ---------------------- //
 
   bool get isLoading => _isLoading;
+  bool get reservationStatusIsLoading => _reservationStatusIsLoading;
 
-  BookingReservationModel? get bookingReservationModel => _bookingReservationModel;
-  BookingReservationDetailsModel? get bookingReservationDetailsModel => _bookingReservationDetailsModel;
+  BookingReservationModel? get bookingReservationModel =>
+      _bookingReservationModel;
+
+  BookingReservationDetailsModel? get bookingReservationDetailsModel =>
+      _bookingReservationDetailsModel;
+
   PassengerDetailsModel? get passengerDetailsModel => _passengerDetailsModel;
 
-
-  Future<void> fetchReservations(BuildContext context,
-      {required status}) async {
+  Future<void> fetchReservations(
+    BuildContext context, {
+    required status,
+  }) async {
     _isLoading = true;
     final response = await repositoryInterface.getReservationRepo(status);
     if (response.response != null && response.response?.statusCode == 200) {
       _isLoading = false;
-      _bookingReservationModel = BookingReservationModel.fromJson(response.response!.data);
+      _bookingReservationModel = BookingReservationModel.fromJson(
+        response.response!.data,
+      );
     } else {
       _isLoading = false;
     }
@@ -45,6 +53,20 @@ class BookingController with ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> fetchCompanyReservations(BuildContext context) async {
+    _isLoading = true;
+    final response = await repositoryInterface.getCompanyReservationRepo();
+    if (response.response != null && response.response?.statusCode == 200) {
+      _isLoading = false;
+      _bookingReservationModel = BookingReservationModel.fromJson(
+        response.response!.data,
+      );
+    } else {
+      _isLoading = false;
+    }
+    _isLoading = false;
+    notifyListeners();
+  }
 
   Future<void> fetchOneReservations(BuildContext context, {required id}) async {
     _isLoading = true;
@@ -54,7 +76,9 @@ class BookingController with ChangeNotifier {
       if (response.response!.data['status'] == 200) {
         _bookingReservationDetailsModel =
             BookingReservationDetailsModel.fromJson(response.response!.data);
-        _passengerDetailsModel?.data?.add(response.response!.data['data']['passengers']);
+        _passengerDetailsModel?.data?.add(
+          response.response!.data['data']['passengers'],
+        );
       }
     } else {
       _isLoading = false;
@@ -64,28 +88,21 @@ class BookingController with ChangeNotifier {
     notifyListeners();
   }
 
-
   int selectedRating = 0;
 
   void setRating(int rating) {
-      selectedRating = rating;
-      notifyListeners();
+    selectedRating = rating;
+    notifyListeners();
   }
 
-  Future<void> rateBoat(
-      BuildContext context, {
-        required int id,
-      }) async {
+  Future<void> rateBoat(BuildContext context, {required int id}) async {
     _isLoading = true;
-    notifyListeners() ;
-    ApiResponse response = await repositoryInterface.rateBoat(
-      id,
-      {
-        "review": reviewController.text,
-        "rating": selectedRating,
-      }
-    );
-    try{
+    notifyListeners();
+    ApiResponse response = await repositoryInterface.rateBoat(id, {
+      "review": reviewController.text,
+      "rating": selectedRating,
+    });
+    try {
       if (response.response != null && response.response?.statusCode == 200) {
         _isLoading = false;
         if (response.response!.data['status'] == 200) {
@@ -96,13 +113,39 @@ class BookingController with ChangeNotifier {
           ToastHelper.showWarning(response.response!.data['message']);
         }
       }
-    }catch(e){
+    } catch (e) {
       _isLoading = false;
-
     }
     _isLoading = false;
     notifyListeners();
   }
 
+  Future<void> changeReservationStatus(
+    BuildContext context, {
+    required int id,
+    required String status,
+  }) async {
+    _reservationStatusIsLoading = true;
+    notifyListeners();
+    ApiResponse response = await repositoryInterface.changeReservationStatus(
+      id: id,
+      status: status,
+    );
+    try {
+      if (response.response != null && response.response?.statusCode == 200) {
+        _reservationStatusIsLoading = false;
+        if (response.response!.data['status'] == 200) {
+          ToastHelper.showSuccess(response.response!.data['message']);
 
+          fetchCompanyReservations(context);
+        } else {
+          ToastHelper.showWarning(response.response!.data['message']);
+        }
+      }
+    } catch (e) {
+      _reservationStatusIsLoading = false;
+    }
+    _reservationStatusIsLoading = false;
+    notifyListeners();
+  }
 }

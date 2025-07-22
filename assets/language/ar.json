@@ -47,6 +47,8 @@
   "contact_us": "اتصل بنا",
   "error": "حدث خطأ ما",
   "select_language": "اختر اللغة",
+  "company_reservations": "حجوزات الشركة",
+
   "confirm": "تأكيد",
   "no_company_found": "لم يتم العثور على شركة",
   "please_add_company_first": "يرجى إضافة شركة أولاً",
@@ -104,6 +106,7 @@
   "completed" : "مكتمل",
   "canceled" : "ملغي",
   "accepted" : "مقبول",
+  "accept" : "قبول",
   "rejected" : "مرفوض",
   "passenger" : "راكب",
   "edit_reservation" : "تعديل الحجز",

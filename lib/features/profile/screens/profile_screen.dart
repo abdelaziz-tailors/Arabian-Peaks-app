@@ -1,4 +1,5 @@
 import 'package:arabian_peaks_app/features/auth/controller/auth_controller.dart';
+import 'package:arabian_peaks_app/features/booking/screens/company_booking_screen.dart';
 import 'package:arabian_peaks_app/features/company/controller/company_controller.dart';
 import 'package:arabian_peaks_app/features/company/screens/company_screen.dart';
 import 'package:arabian_peaks_app/features/company/widgets/edit_company_info.dart';
@@ -30,24 +31,42 @@ class ProfileScreen extends StatefulWidget {
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<ProfileScreen>{
+class _ProfileScreenState extends State<ProfileScreen> {
   @override
   void initState() {
     super.initState();
-    _checkImageValidity(Provider.of<ProfileController>(context, listen: false).myProfileModel?.data?.image);
-    _checkImageValidityCompany(Provider.of<CompanyController>(context, listen: false).getMyProfileCompany?.data?.logo);
+    _checkImageValidity(
+      Provider.of<ProfileController>(
+        context,
+        listen: false,
+      ).myProfileModel?.data?.image,
+    );
+    _checkImageValidityCompany(
+      Provider.of<CompanyController>(
+        context,
+        listen: false,
+      ).getMyProfileCompany?.data?.logo,
+    );
 
-    Provider.of<CompanyController>(context, listen: false)
-        .getMyCompanyProfile(context);
-    Provider.of<ProfileController>(context, listen: false)
-        .getMyProfile(context);
-
+    Provider.of<CompanyController>(
+      context,
+      listen: false,
+    ).getMyCompanyProfile(context);
+    Provider.of<ProfileController>(
+      context,
+      listen: false,
+    ).getMyProfile(context);
   }
+
   Future<void> _handleRefresh() async {
-    await Provider.of<ProfileController>(context, listen: false)
-        .getMyProfile(context);
-    await Provider.of<CompanyController>(context, listen: false)
-        .getMyCompanyProfile(context);
+    await Provider.of<ProfileController>(
+      context,
+      listen: false,
+    ).getMyProfile(context);
+    await Provider.of<CompanyController>(
+      context,
+      listen: false,
+    ).getMyCompanyProfile(context);
   }
 
   Future<void> _checkImageValidity(String? url) async {
@@ -55,25 +74,25 @@ class _ProfileScreenState extends State<ProfileScreen>{
     try {
       final response = await http.head(Uri.parse(url));
       if (response.statusCode == 200) {
-        setState(() {
-        });
+        setState(() {});
       }
     } catch (e) {
       print("خطأ في تحميل الصورة: $e");
     }
   }
+
   Future<void> _checkImageValidityCompany(String? url) async {
     if (url == null || url.isEmpty) return;
     try {
       final response = await http.head(Uri.parse(url));
       if (response.statusCode == 200) {
-        setState(() {
-        });
+        setState(() {});
       }
     } catch (e) {
       print("خطأ في تحميل الصورة: $e");
     }
   }
+
   @override
   Widget build(BuildContext context) {
     final company = Provider.of<CompanyController>(context);
@@ -84,42 +103,77 @@ class _ProfileScreenState extends State<ProfileScreen>{
           child: RefreshIndicator(
             backgroundColor: ColorResources.primaryColor2700,
             color: Colors.white,
-            onRefresh:_handleRefresh,
-            child: ListView(
-              children: [
-                SizedBox(height: 8,),
-                _buildSwitch(),
-                SizedBox(
-                  height: 12,
-                ),
-                !Provider.of<ProfileController>(context, listen: false).isSwitched ?
-                company.getMyProfileCompany?.data == null ?  NoDataFoundScreen(
-                  text:
-                  '${getTranslated('no_company_found', context)}',
-        
-                  desc:
-                  '${getTranslated('please_add_company_first', context)}',
-        
-                )  : _buildCompanyProfile() :
-                _buildProfile(),
-                SizedBox(
-                  height: 16,
-                ),
-                !Provider.of<ProfileController>(context, listen: false).isSwitched
-                    ?company.getMyProfileCompany?.data == null ? CustomButton(
-                  onTap: (){
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => CompanyScreen(isProfile: true,)));
-                  },
-                  title:
-                  '${getTranslated('add_company', context)}',
-        
-                  color: ColorResources.primaryColor600,
-                  textColor: Colors.white,
-                ) :  _buildCompany(
-                    company.getMyProfileCompany?.data?.description ?? '')
-                    : _buildTabs()
-              ],
-            ),
+            onRefresh: _handleRefresh,
+            child:
+                (!Provider.of<ProfileController>(
+                          context,
+                          listen: false,
+                        ).isSwitched &&
+                        Provider.of<ProfileController>(
+                              context,
+                              listen: false,
+                            ).myProfileModel!.data!.roleAtDepartment ==
+                            "head")
+                    ? Column(
+                      children: [
+                        _buildSwitch(),
+                        SizedBox(height: 12),
+
+                        Expanded(child: CompanyBookingScreen(showIcon: false)),
+                      ],
+                    )
+                    : ListView(
+                      children: [
+                        SizedBox(height: 8),
+                        _buildSwitch(),
+                        SizedBox(height: 12),
+                        !Provider.of<ProfileController>(
+                              context,
+                              listen: false,
+                            ).isSwitched
+                            ? company.getMyProfileCompany?.data == null
+                                ? NoDataFoundScreen(
+                                  text:
+                                      '${getTranslated('no_company_found', context)}',
+
+                                  desc:
+                                      '${getTranslated('please_add_company_first', context)}',
+                                )
+                                : _buildCompanyProfile()
+                            : _buildProfile(),
+                        SizedBox(height: 16),
+                        !Provider.of<ProfileController>(
+                              context,
+                              listen: false,
+                            ).isSwitched
+                            ? company.getMyProfileCompany?.data == null
+                                ? CustomButton(
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder:
+                                            (context) =>
+                                                CompanyScreen(isProfile: true),
+                                      ),
+                                    );
+                                  },
+                                  title:
+                                      '${getTranslated('add_company', context)}',
+
+                                  color: ColorResources.primaryColor600,
+                                  textColor: Colors.white,
+                                )
+                                : _buildCompany(
+                                  company
+                                          .getMyProfileCompany
+                                          ?.data
+                                          ?.description ??
+                                      '',
+                                )
+                            : _buildTabs(),
+                      ],
+                    ),
           ),
         ),
       ),
@@ -139,14 +193,20 @@ class _ProfileScreenState extends State<ProfileScreen>{
             offset: Offset(0, 4),
           ),
         ],
-          color: Colors.white, borderRadius: BorderRadius.circular(12)),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
       padding: EdgeInsets.symmetric(horizontal: 22),
       child: Row(
         children: [
           Expanded(
             child: GestureDetector(
               onTap: () {
-                Provider.of<ProfileController>(context, listen: false).isSwitched = !Provider.of<ProfileController>(context, listen: false).isSwitched;
+                Provider.of<ProfileController>(context, listen: false)
+                    .isSwitched = !Provider.of<ProfileController>(
+                      context,
+                      listen: false,
+                    ).isSwitched;
                 setState(() {});
               },
               child: Padding(
@@ -158,30 +218,44 @@ class _ProfileScreenState extends State<ProfileScreen>{
                       '${getTranslated('personal', context)}',
 
                       style: TextStyles().getSupTitleStyle().copyWith(
-                          color: !Provider.of<ProfileController>(context, listen: false).isSwitched
-                              ? Colors.black
-                              : ColorResources.primaryColor600),
+                        color:
+                            !Provider.of<ProfileController>(
+                                  context,
+                                  listen: false,
+                                ).isSwitched
+                                ? Colors.black
+                                : ColorResources.primaryColor600,
+                      ),
                     ),
                     const Spacer(),
                     Container(
-                      width: !Provider.of<ProfileController>(context, listen: false).isSwitched ? 0 : 152,
+                      width:
+                          !Provider.of<ProfileController>(
+                                context,
+                                listen: false,
+                              ).isSwitched
+                              ? 0
+                              : 152,
                       height: 4,
                       decoration: BoxDecoration(
-                          color: ColorResources.primaryColor600,
-                          borderRadius: BorderRadius.circular(4)),
-                    )
+                        color: ColorResources.primaryColor600,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
                   ],
                 ),
               ),
             ),
           ),
-          SizedBox(
-            width: 16,
-          ),
+          SizedBox(width: 16),
           Expanded(
             child: GestureDetector(
               onTap: () {
-                Provider.of<ProfileController>(context, listen: false).isSwitched = !Provider.of<ProfileController>(context, listen: false).isSwitched;
+                Provider.of<ProfileController>(context, listen: false)
+                    .isSwitched = !Provider.of<ProfileController>(
+                      context,
+                      listen: false,
+                    ).isSwitched;
                 setState(() {});
               },
               child: Padding(
@@ -193,18 +267,30 @@ class _ProfileScreenState extends State<ProfileScreen>{
                       '${getTranslated('company', context)}',
 
                       style: TextStyles().getSupTitleStyle().copyWith(
-                          color: Provider.of<ProfileController>(context, listen: false).isSwitched
-                              ? Colors.black
-                              : ColorResources.primaryColor600),
+                        color:
+                            Provider.of<ProfileController>(
+                                  context,
+                                  listen: false,
+                                ).isSwitched
+                                ? Colors.black
+                                : ColorResources.primaryColor600,
+                      ),
                     ),
                     const Spacer(),
                     Container(
-                      width: Provider.of<ProfileController>(context, listen: false).isSwitched ? 0 : 152,
+                      width:
+                          Provider.of<ProfileController>(
+                                context,
+                                listen: false,
+                              ).isSwitched
+                              ? 0
+                              : 152,
                       height: 4,
                       decoration: BoxDecoration(
-                          color: ColorResources.primaryColor600,
-                          borderRadius: BorderRadius.circular(4)),
-                    )
+                        color: ColorResources.primaryColor600,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -216,20 +302,17 @@ class _ProfileScreenState extends State<ProfileScreen>{
   }
 
   Widget _buildProfile() {
-
     final load = Provider.of<ProfileController>(context).isLoading;
 
-
     return Skeletonizer(
-        enabled: load,
-        child: Consumer<ProfileController>(builder: (context, viewModel, child) {
+      enabled: load,
+      child: Consumer<ProfileController>(
+        builder: (context, viewModel, child) {
           final products = viewModel.myProfileModel?.data;
           return Column(
             children: [
-              buildCircleAvatar(image: products?.image??''),
-              SizedBox(
-                height: 12,
-              ),
+              buildCircleAvatar(image: products?.image ?? ''),
+              SizedBox(height: 12),
               Text(
                 products?.fullName ?? '',
                 style: TextStyles().getRegularStyle(),
@@ -238,47 +321,52 @@ class _ProfileScreenState extends State<ProfileScreen>{
                 products?.phone ?? '',
                 style: TextStyles().getSupDescriptionStyle(fontSize: 13),
               ),
-              SizedBox(
-                height: 12,
-              ),
+              SizedBox(height: 12),
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.1),
-                        blurRadius: 15,
-                        spreadRadius: 0,
-                        offset: Offset(0, 4),
-                      ),
-                    ],
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.1),
+                      blurRadius: 15,
+                      spreadRadius: 0,
+                      offset: Offset(0, 4),
+                    ),
+                  ],
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                ),
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: GestureDetector(
                   onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => UpdateProfileScreen()));
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => UpdateProfileScreen(),
+                      ),
+                    );
                   },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       SvgPicture.asset('assets/svg/profile_edit.svg'),
-                      SizedBox(
-                        width: 8,
-                      ),
+                      SizedBox(width: 8),
                       Text(
                         '${getTranslated('edit_personal_info', context)}',
 
-                        style: TextStyles().getRegularStyle()
-                            .copyWith(color: ColorResources.primaryColor600),
-                      )
+                        style: TextStyles().getRegularStyle().copyWith(
+                          color: ColorResources.primaryColor600,
+                        ),
+                      ),
                     ],
                   ),
                 ),
-              )
+              ),
             ],
           );
-        }));
+        },
+      ),
+    );
   }
 
   Widget _buildTabs() {
@@ -296,47 +384,56 @@ class _ProfileScreenState extends State<ProfileScreen>{
       'assets/svg/About_Us.svg',
       'assets/svg/Contact_Us.svg',
       'assets/svg/security-user.svg',
-      'assets/svg/Logout.svg'
+      'assets/svg/Logout.svg',
     ];
     List onTap = [
       //     () {
       // }, // Finance
-          () {
-      Navigator.push(context, MaterialPageRoute(builder: (context) => SettingSectionScreen()));
-              }, // Setting
+      () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => SettingSectionScreen()),
+        );
+      }, // Setting
 
-          () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => AboutUsScreen()));
+      () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => AboutUsScreen()),
+        );
+      }, // About Us
 
-          }, // About Us
+      () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => ContactUsScreen()),
+        );
+      }, // Contact Us
 
-          () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => ContactUsScreen()));
-
-
-          }, // Contact Us
-
-          () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => TermsAndConditionsScreen()));
-
+      () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => TermsAndConditionsScreen()),
+        );
       }, // Terms & Conditions
 
-          () {
+      () {
         showModalBottomSheet(
           context: context,
           isScrollControlled: true,
           backgroundColor: const Color(0xffFCFCFC),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(50),
-            ),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(50)),
           ),
           builder: (context) {
             return DraggableScrollableSheet(
               expand: false,
-              initialChildSize: 0.3, // نصف الشاشة
-              maxChildSize: 0.5, // أقصى ارتفاع للشاشة
-              minChildSize: 0.3, // أقل ارتفاع
+              initialChildSize: 0.3,
+              // نصف الشاشة
+              maxChildSize: 0.5,
+              // أقصى ارتفاع للشاشة
+              minChildSize: 0.3,
+              // أقل ارتفاع
               builder: (_, controller) => _buildFilterUI(controller, context),
             );
           },
@@ -346,24 +443,27 @@ class _ProfileScreenState extends State<ProfileScreen>{
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.1),
-              blurRadius: 24,
-              spreadRadius: 0,
-              offset: Offset(0, 4),
-            ),
-          ],
-          color: Colors.white, borderRadius: BorderRadius.circular(12)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 24,
+            spreadRadius: 0,
+            offset: Offset(0, 4),
+          ),
+        ],
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
       padding: EdgeInsets.all(8),
       child: ListView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
-        itemBuilder: (context, index) => _buildTabItem(
-          onTap: onTap[index],
-          title: titles[index],
-          icon: icons[index],
-        ),
+        itemBuilder:
+            (context, index) => _buildTabItem(
+              onTap: onTap[index],
+              title: titles[index],
+              icon: icons[index],
+            ),
         itemCount: titles.length,
       ),
     );
@@ -380,13 +480,8 @@ class _ProfileScreenState extends State<ProfileScreen>{
         child: Row(
           children: [
             SvgPicture.asset('$icon'),
-            SizedBox(
-              width: 8,
-            ),
-            Text(
-              '$title',
-              style: TextStyles().getSupTitleStyle(fontSize: 16),
-            ),
+            SizedBox(width: 8),
+            Text('$title', style: TextStyles().getSupTitleStyle(fontSize: 16)),
             const Spacer(),
             const ArrowBackWidget(icon: 'assets/svg/arrow_right.svg'),
           ],
@@ -398,69 +493,71 @@ class _ProfileScreenState extends State<ProfileScreen>{
   Widget _buildCompanyProfile() {
     final load = Provider.of<CompanyController>(context).isLoading;
     return Skeletonizer(
-        enabled: load,
-        child: Consumer<CompanyController>(builder: (context, viewModel, child) {
+      enabled: load,
+      child: Consumer<CompanyController>(
+        builder: (context, viewModel, child) {
           final company = viewModel.getMyProfileCompany?.data;
 
-          return   Column(
+          return Column(
             children: [
               buildCircleAvatar(image: company!.logo),
-              SizedBox(
-                height: 12,
-              ),
+              SizedBox(height: 12),
+              Text(company?.name ?? '', style: TextStyles().getRegularStyle()),
               Text(
-                company?.name??'',
-                style: TextStyles().getRegularStyle(),
-              ),
-              Text(
-                company?.country?.title??'',
+                company?.country?.title ?? '',
                 style: TextStyles().getSupDescriptionStyle(fontSize: 13),
               ),
-              SizedBox(
-                height: 12,
-              ),
+              SizedBox(height: 12),
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.1),
-                        blurRadius: 15,
-                        spreadRadius: 0,
-                        offset: Offset(0, 4),
-                      ),
-                    ],
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.1),
+                      blurRadius: 15,
+                      spreadRadius: 0,
+                      offset: Offset(0, 4),
+                    ),
+                  ],
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                ),
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: GestureDetector(
                   onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => EditCompanyProfileScreen(
-                        image: company?.logo??'',
-                        name: company?.name??'',
-                        description: company?.description??'',
-                        country: company?.country?.title??'',
-                    )));
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder:
+                            (context) => EditCompanyProfileScreen(
+                              image: company?.logo ?? '',
+                              name: company?.name ?? '',
+                              description: company?.description ?? '',
+                              country: company?.country?.title ?? '',
+                            ),
+                      ),
+                    );
                   },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       SvgPicture.asset('assets/svg/edit.svg'),
-                      SizedBox(
-                        width: 8,
-                      ),
+                      SizedBox(width: 8),
                       Text(
                         '${getTranslated('edit_company_info', context)}',
-                        style: TextStyles().getRegularStyle()
-                            .copyWith(color: ColorResources.primaryColor600),
-                      )
+                        style: TextStyles().getRegularStyle().copyWith(
+                          color: ColorResources.primaryColor600,
+                        ),
+                      ),
                     ],
                   ),
                 ),
-              )
+              ),
             ],
           );
-        }));
+        },
+      ),
+    );
   }
 
   Widget _buildCompany(String bio) {
@@ -469,6 +566,46 @@ class _ProfileScreenState extends State<ProfileScreen>{
         Container(
           width: double.infinity,
           decoration: BoxDecoration(
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 15,
+                spreadRadius: 0,
+                offset: Offset(0, 4),
+              ),
+            ],
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${getTranslated('bio', context)}',
+                style: TextStyles().getSupTitleStyle(fontSize: 16),
+              ),
+              SizedBox(height: 8),
+              Text(bio, style: TextStyles().getSupDescriptionStyle()),
+            ],
+          ),
+        ),
+        SizedBox(height: 16),
+        // Departments
+        GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (context, animation, secondaryAnimation) {
+                  return DepartmentsScreen();
+                },
+              ),
+            );
+          },
+          child: Container(
+            width: double.infinity,
+            decoration: BoxDecoration(
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withOpacity(0.1),
@@ -478,64 +615,70 @@ class _ProfileScreenState extends State<ProfileScreen>{
                 ),
               ],
               color: Colors.white,
-              borderRadius: BorderRadius.circular(12)),
-          padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '${getTranslated('bio', context)}',
-                style: TextStyles().getSupTitleStyle(fontSize: 16),
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              Text(
-                bio,
-                style: TextStyles().getSupDescriptionStyle(),
-              ),
-            ],
+              borderRadius: BorderRadius.circular(12),
+            ),
+            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+            child: Row(
+              children: [
+                Text(
+                  '${getTranslated('departments', context)}',
+                  style: TextStyles().getSupTitleStyle(fontSize: 16),
+                ),
+                const Spacer(),
+                ArrowBackWidget(
+                  height: 24,
+                  width: 24,
+                  icon: 'assets/svg/arrow_right.svg',
+                ),
+              ],
+            ),
           ),
         ),
-        SizedBox(
-          height: 16,
-        ),
-        // Departments
+        SizedBox(height: 16),
+
+        // company reservations
         GestureDetector(
           onTap: () {
-            Navigator.push(context,
-            PageRouteBuilder(pageBuilder: (context, animation, secondaryAnimation) {
-              return DepartmentsScreen();
-            })
+            Navigator.push(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (context, animation, secondaryAnimation) {
+                  return CompanyBookingScreen();
+                },
+              ),
             );
           },
           child: Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
-                      blurRadius: 15,
-                      spreadRadius: 0,
-                      offset: Offset(0, 4),
-                    ),
-                  ],
-                  color: Colors.white, borderRadius: BorderRadius.circular(12)),
-              padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-              child: Row(
-                children: [
-                  Text(
-                    '${getTranslated('departments', context)}',
-                    style:TextStyles().getSupTitleStyle(fontSize: 16),
-                  ),
-                  const Spacer(),
-                  ArrowBackWidget(
-                      height: 24,
-                      width: 24,
-                      icon: 'assets/svg/arrow_right.svg'),
-                ],
-              )),
-        )
+            width: double.infinity,
+            decoration: BoxDecoration(
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.1),
+                  blurRadius: 15,
+                  spreadRadius: 0,
+                  offset: Offset(0, 4),
+                ),
+              ],
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+            child: Row(
+              children: [
+                Text(
+                  '${getTranslated('company_reservations', context)}',
+                  style: TextStyles().getSupTitleStyle(fontSize: 16),
+                ),
+                const Spacer(),
+                ArrowBackWidget(
+                  height: 24,
+                  width: 24,
+                  icon: 'assets/svg/arrow_right.svg',
+                ),
+              ],
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -548,52 +691,51 @@ class _ProfileScreenState extends State<ProfileScreen>{
           const SizedBox(height: 12),
           Center(
             child: Container(
-                height: 4,
-                width: 72,
-                decoration: BoxDecoration(
-                    color: ColorResources.primaryColor2700,
-                    borderRadius: BorderRadius.circular(8)
-                )
+              height: 4,
+              width: 72,
+              decoration: BoxDecoration(
+                color: ColorResources.primaryColor2700,
+                borderRadius: BorderRadius.circular(8),
+              ),
             ),
           ),
           const SizedBox(height: 12),
           Padding(
-            padding: EdgeInsets.symmetric(
-                horizontal: 16
-            ),
+            padding: EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               children: [
                 Container(),
                 const Spacer(),
                 GestureDetector(
-                  onTap: (){
+                  onTap: () {
                     Navigator.of(context).pop();
                   },
                   child: Container(
                     decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                            width: 1.5
-
-                        )
+                      shape: BoxShape.circle,
+                      border: Border.all(width: 1.5),
                     ),
-                    child: const Icon(Icons.close, color: Colors.black,),
+                    child: const Icon(Icons.close, color: Colors.black),
                   ),
-                )
+                ),
               ],
             ),
           ),
           const SizedBox(height: 12),
-          Text("${getTranslated('logout', context)}", style: TextStyles().getSupTitleStyle(fontSize: 16)),
+          Text(
+            "${getTranslated('logout', context)}",
+            style: TextStyles().getSupTitleStyle(fontSize: 16),
+          ),
           const SizedBox(height: 12),
           Padding(
-            padding: EdgeInsets.symmetric(
-                horizontal: 20
-            ),
-            child: Text("${getTranslated('logout_confirmation', context)}", style: TextStyles().getSupTitleStyle().copyWith(
+            padding: EdgeInsets.symmetric(horizontal: 20),
+            child: Text(
+              "${getTranslated('logout_confirmation', context)}",
+              style: TextStyles().getSupTitleStyle().copyWith(
                 fontSize: 16,
-                fontWeight: FontWeight.w300
-            )),
+                fontWeight: FontWeight.w300,
+              ),
+            ),
           ),
           const SizedBox(height: 12),
           Row(
@@ -601,34 +743,36 @@ class _ProfileScreenState extends State<ProfileScreen>{
             children: [
               Expanded(
                 child: CustomButton(
-                    onTap: () => Navigator.pop(context),
-                    title: "${getTranslated('cancel', context)}",
-                    fontSize: 14,
-                    color: ColorResources.primaryColor600),
+                  onTap: () => Navigator.pop(context),
+                  title: "${getTranslated('cancel', context)}",
+                  fontSize: 14,
+                  color: ColorResources.primaryColor600,
+                ),
               ),
-              SizedBox(width: 8,),
+              SizedBox(width: 8),
               Expanded(
                 child: CustomButton(
-                    onTap: () {
-                      Provider.of<AuthController>(context, listen: false)
-                          .logout(context);
-                    },
-                    loadColor: Colors.red,
-                    loading: context.watch<AuthController>().logoutLoading,
-                    textColor: const Color(0xffEF676B),
+                  onTap: () {
+                    Provider.of<AuthController>(
+                      context,
+                      listen: false,
+                    ).logout(context);
+                  },
+                  loadColor: Colors.red,
+                  loading: context.watch<AuthController>().logoutLoading,
+                  textColor: const Color(0xffEF676B),
 
-                    title: "${getTranslated('yes_logout', context)}",
-                    fontSize: 14,
-                    color: Colors.white
+                  title: "${getTranslated('yes_logout', context)}",
+                  fontSize: 14,
+                  color: Colors.white,
                 ),
               ),
             ],
-          )
+          ),
         ],
       ),
     );
   }
-
 
   Widget buildCircleAvatar({required dynamic image}) {
     return Container(
@@ -648,29 +792,27 @@ class _ProfileScreenState extends State<ProfileScreen>{
         backgroundColor: Colors.white,
         child: CachedNetworkImage(
           imageUrl: image ?? '',
-          imageBuilder: (context, imageProvider) => Container(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              image: DecorationImage(
-                image: imageProvider,
-                fit: BoxFit.cover,
+          imageBuilder:
+              (context, imageProvider) => Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  image: DecorationImage(
+                    image: imageProvider,
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ),
-            ),
-          ),
-          placeholder: (context, url) => Center(
-            child: CircularProgressIndicator(
-              color: Colors.grey,
-            ),
-          ),
-          errorWidget: (context, url, error) => SvgPicture.asset(
-            'assets/svg/person.svg',
-            fit: BoxFit.contain,
-          ),
+          placeholder:
+              (context, url) =>
+                  Center(child: CircularProgressIndicator(color: Colors.grey)),
+          errorWidget:
+              (context, url, error) => SvgPicture.asset(
+                'assets/svg/person.svg',
+                fit: BoxFit.contain,
+              ),
           fit: BoxFit.cover,
         ),
       ),
     );
   }
 }
-
-

@@ -129,7 +129,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       onTap: ()   {
                         FocusManager.instance.primaryFocus?.unfocus();
                         if (_formKeyLogin!.currentState!.validate()) {
-                          provider.login(context,email: _emailController!.text,password: _passwordController!.text);
+                          provider.login(context,email: _emailController!.text.toLowerCase(),password: _passwordController!.text);
                         }
 
                       },

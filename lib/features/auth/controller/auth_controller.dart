@@ -103,7 +103,7 @@ class AuthController with ChangeNotifier{
     ApiResponse responseModel = await authRepoInterface.signUp(
       {
         'fullName': signupFullNameController.text,
-        'email': signupEmailController.text,
+        'email': signupEmailController.text.toLowerCase(),
         'phone': signupPhoneController.text,
         'password': signupPasswordController.text,
       }

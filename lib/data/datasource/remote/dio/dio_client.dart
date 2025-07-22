@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart' show PrettyDioLogger;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../utils/app_constants.dart';
 import 'logging_interceptor.dart';
@@ -15,12 +16,16 @@ class DioClient {
   String? token;
   String? countryCode;
 
-  DioClient(this.baseUrl, Dio? dioCache, {
+  DioClient(
+    this.baseUrl,
+    Dio? dioCache, {
     required this.loggingInterceptor,
     required this.sharedPreferences,
   }) {
     token = sharedPreferences.getString(AppConstants.userLoginToken);
-    countryCode = sharedPreferences.getString(AppConstants.countryCode) ?? AppConstants.languages[0].countryCode;
+    countryCode =
+        sharedPreferences.getString(AppConstants.countryCode) ??
+        AppConstants.languages[0].countryCode;
 
     dio = dioCache ?? Dio();
     dio
@@ -31,15 +36,25 @@ class DioClient {
         'Content-Type': 'application/json; charset=UTF-8',
         'Authorization': 'Bearer $token',
         'Accept': 'application/json',
-        AppConstants.dioLang : countryCode == 'US' ? 'en' : countryCode!.toLowerCase(),
+        AppConstants.dioLang:
+            countryCode == 'US' ? 'en' : countryCode!.toLowerCase(),
       };
 
-    dio!.interceptors.add(loggingInterceptor);
+    dio!.interceptors.add(
+      PrettyDioLogger(requestHeader: true, requestBody: true),
+    );
   }
 
   void updateHeader(String? token, String? countryCode) {
     token = token ?? this.token;
-    countryCode = countryCode == null ? this.countryCode == 'US' ? 'en' : this.countryCode!.toLowerCase() : countryCode == 'US' ? 'en' : countryCode.toLowerCase();
+    countryCode =
+        countryCode == null
+            ? this.countryCode == 'US'
+                ? 'en'
+                : this.countryCode!.toLowerCase()
+            : countryCode == 'US'
+            ? 'en'
+            : countryCode.toLowerCase();
     this.token = token;
     this.countryCode = countryCode;
     dio!.options.headers = {
@@ -50,7 +65,10 @@ class DioClient {
     };
   }
 
-  Future<Response> get(String uri, {Map<String, dynamic>? queryParameters}) async {
+  Future<Response> get(
+    String uri, {
+    Map<String, dynamic>? queryParameters,
+  }) async {
     try {
       return await dio!.get(uri, queryParameters: queryParameters);
     } on SocketException catch (e) {
@@ -62,7 +80,11 @@ class DioClient {
     }
   }
 
-  Future<Response> post(String uri, {data, Map<String, dynamic>? queryParameters}) async {
+  Future<Response> post(
+    String uri, {
+    data,
+    Map<String, dynamic>? queryParameters,
+  }) async {
     try {
       return await dio!.post(uri, data: data, queryParameters: queryParameters);
     } on FormatException {
@@ -72,7 +94,11 @@ class DioClient {
     }
   }
 
-  Future<Response> put(String uri, {data, Map<String, dynamic>? queryParameters}) async {
+  Future<Response> put(
+    String uri, {
+    data,
+    Map<String, dynamic>? queryParameters,
+  }) async {
     try {
       return await dio!.put(uri, data: data, queryParameters: queryParameters);
     } on FormatException {
@@ -82,9 +108,17 @@ class DioClient {
     }
   }
 
-  Future<Response> delete(String uri, {data, Map<String, dynamic>? queryParameters}) async {
+  Future<Response> delete(
+    String uri, {
+    data,
+    Map<String, dynamic>? queryParameters,
+  }) async {
     try {
-      return await dio!.delete(uri, data: data, queryParameters: queryParameters);
+      return await dio!.delete(
+        uri,
+        data: data,
+        queryParameters: queryParameters,
+      );
     } on FormatException {
       throw const FormatException("Unable to process the data");
     } catch (e) {
@@ -105,5 +139,4 @@ class DioClient {
       rethrow;
     }
   }
-
 }

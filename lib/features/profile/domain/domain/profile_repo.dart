@@ -76,6 +76,18 @@ class ProfileRepository implements ProfileRepositoryInterface {
     }
   }
 
+ @override
+  Future<ApiResponse> checkAccountVerification() async {
+    try {
+      Response response = await dioClient!.get(
+        AppConstants.kSettings,
+      );
+      return ApiResponse.withSuccess(response);
+    } catch (e) {
+      return ApiResponse.withError(ApiErrorHandler.getMessage(e));
+    }
+  }
+
   @override
   Future add(value) {
     // TODO: implement add

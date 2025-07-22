@@ -5,6 +5,7 @@ import '../../../../data/models/api_response.dart';
 abstract class ProfileRepositoryInterface implements RepositoryInterface {
   Future<ApiResponse> fetchData();
   Future<ApiResponse> myProfileUserRepo();
+  Future<ApiResponse> checkAccountVerification();
   Future<ApiResponse> aboutUs();
   Future<ApiResponse> termsAndConditions();
   Future<ApiResponse> contactUsSendMessage(data);

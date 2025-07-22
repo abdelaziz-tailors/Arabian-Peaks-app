@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:arabian_peaks_app/features/auth/widgets/forget_password/new_password_confirmed_successful.dart';
+import 'package:arabian_peaks_app/features/auth/widgets/otp_screen.dart';
 import 'package:arabian_peaks_app/features/profile/domain/domain/profile_repo_interface.dart';
 import 'package:arabian_peaks_app/helpers/api_checker.dart';
 import 'package:arabian_peaks_app/main.dart';
@@ -81,10 +82,28 @@ class ProfileController with ChangeNotifier {
       _isLoading = false;
       _myProfileModel = ProfileModel.fromJson(responseModel.response!.data);
 
+      checkAccountVerification(context);
     } else {
       ApiChecker.checkApi(responseModel);
     }
     _isLoading = false;
+    notifyListeners();
+    return responseModel;
+  }
+
+
+  Future<ApiResponse> checkAccountVerification(context) async {
+    ApiResponse responseModel = await repositoryInterface.checkAccountVerification();
+    if (responseModel.response != null && responseModel.response?.statusCode == 200) {
+      Map<String, dynamic>title = responseModel.response?.data['data']!['title'] ;
+      bool? enableOtp=title['enableOtp'] ;
+      if(enableOtp==true){
+        Navigator.push(context, MaterialPageRoute(builder: (context) => OtpScreen(email: _myProfileModel!.data!.email!,isSignUp: true,)));
+
+      }
+    } else {
+      ApiChecker.checkApi(responseModel);
+    }
     notifyListeners();
     return responseModel;
   }

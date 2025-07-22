@@ -41,6 +41,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
         .getMyCompanyProfile(context);
     Provider.of<ProfileController>(context, listen: false)
         .getMyProfile(context);
+
   }
   Future<void> _handleRefresh() async {
     await Provider.of<ProfileController>(context, listen: false)

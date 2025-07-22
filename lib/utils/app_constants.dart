@@ -52,6 +52,7 @@ class AppConstants {
   static const String kCreatePassengers = "passengers";
   static const String kCreatePassengerPartTwoURL = "v1/passengers";
   static const String kMyProfileURL = "v1/me/profile";
+  static const String kSettings = "v1/settings";
 
   // ------------------- Company ----------------------- //
 

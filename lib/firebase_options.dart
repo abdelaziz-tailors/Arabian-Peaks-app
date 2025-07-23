@@ -26,19 +26,20 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDIOBL9M6pUDQTwmhWpMCbS-NeOm7asHWU',
-    appId: '1:926973945157:android:502494ebcb5b84b4388a2c',
-    messagingSenderId: '926973945157',
-    projectId: 'arabian-peaks-3f2a6',
-    storageBucket: 'arabian-peaks-3f2a6.firebasestorage.app',
+    apiKey: 'AIzaSyB45-tpzrE_dvhFy0S_WqsGat0zQnRn8a4',
+    appId: '1:746997422489:android:804c62e9885aaa88c0db08',
+    messagingSenderId: '746997422489',
+    projectId: 'arabian-peaks-d8bed',
+    storageBucket: 'arabian-peaks-d8bed.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCjJDu1UyWitltvKZZ5j5KJJbLNMEsNPCo',
-    appId: '1:926973945157:ios:7b024c66f78b3b95388a2c',
-    messagingSenderId: '926973945157',
-    projectId: 'arabian-peaks-3f2a6',
-    storageBucket: 'arabian-peaks-3f2a6.firebasestorage.app',
+    apiKey: 'AIzaSyCO97mmPfNYmzH5T6fnuv-swjQzQi9fNg8',
+    appId: '1:746997422489:ios:60cb81bdd23d93b0c0db08',
+    messagingSenderId: '746997422489',
+    projectId: 'arabian-peaks-d8bed',
+    storageBucket: 'arabian-peaks-d8bed.firebasestorage.app',
     iosBundleId: 'com.arabian.peaks',
   );
+
 }

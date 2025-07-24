@@ -112,6 +112,16 @@ class _OtpScreenState extends State<OtpScreen> with TickerProviderStateMixin {
                     color: ColorResources.primaryColor2700
                   ),
                 ),
+                const SizedBox(height: 12),
+
+                Center(
+                  child: Text(
+                    "Default OTP is :1234",
+                    style:TextStyles().getSupTitleStyle(fontSize: 16).copyWith(
+                      color: ColorResources.primaryColor2700
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 32),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,

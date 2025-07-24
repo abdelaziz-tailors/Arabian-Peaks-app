@@ -1,6 +1,7 @@
 import 'package:arabian_peaks_app/features/reserve/controller/reserve_controller.dart';
 import 'package:arabian_peaks_app/utils/flutter_toast.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import '../../../localization/language_constrants.dart';
 import '../../../shared/component/button/custom_button.dart';
@@ -91,11 +92,17 @@ class _ReserveFormState extends State<ReserveForm> {
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           children: [
             const SizedBox(height: 12),
-            Text('${getTranslated('hi', context)}', style: TextStyles().getRegularStyle()),
+            Text(
+              '${getTranslated('hi', context)}',
+              style: TextStyles().getRegularStyle(),
+            ),
             const SizedBox(height: 12),
             Text(
               '${getTranslated('required_fields_fill', context)}',
-              style: TextStyles().getTitleStyle().copyWith(fontSize: 16, fontWeight: FontWeight.w300),
+              style: TextStyles().getTitleStyle().copyWith(
+                fontSize: 16,
+                fontWeight: FontWeight.w300,
+              ),
             ),
             const SizedBox(height: 12),
             _buildTitle('${getTranslated('boat_name', context)}'),
@@ -131,15 +138,16 @@ class _ReserveFormState extends State<ReserveForm> {
               readOnly: true,
               validator: _validateRequiredField,
               onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => RegionsScreen(
-                      controller: viewModel.locationController,
-                      regionsId: viewModel.locationIdController,
-                    ),
-                  ),
-                );
+                _showCountryPicker(context, viewModel);
+                // Navigator.push(
+                //   context,
+                //   MaterialPageRoute(
+                //     builder: (context) => RegionsScreen(
+                //       controller: viewModel.locationController,
+                //       regionsId: viewModel.locationIdController,
+                //     ),
+                //   ),
+                // );
               },
             ),
             const SizedBox(height: 12),
@@ -170,12 +178,12 @@ class _ReserveFormState extends State<ReserveForm> {
   }
 
   Widget _buildTextField(
-      String hint, {
-        TextEditingController? controller,
-        bool readOnly = false,
-        TextInputType keyboardType = TextInputType.text,
-        String? Function(String?)? validator,
-      }) {
+    String hint, {
+    TextEditingController? controller,
+    bool readOnly = false,
+    TextInputType keyboardType = TextInputType.text,
+    String? Function(String?)? validator,
+  }) {
     return CustomTextFormFiled(
       borderColor: Colors.white,
       readOnly: readOnly,
@@ -196,10 +204,17 @@ class _ReserveFormState extends State<ReserveForm> {
       onTap: () {
         if (_formKey.currentState!.validate()) {
           widget.isUpdate
-              ? viewModel.updateReservation(context, reservationId: widget.id, boatId: widget.boatId)
+              ? viewModel.updateReservation(
+                context,
+                reservationId: widget.id,
+                boatId: widget.boatId,
+              )
               : viewModel.createReservation(context, boatId: widget.boatId);
         } else {
-          FlutterToast.showToast('${getTranslated('required_fields_fill', context)}', type: ToastType.warning);
+          FlutterToast.showToast(
+            '${getTranslated('required_fields_fill', context)}',
+            type: ToastType.warning,
+          );
         }
       },
     );
@@ -221,4 +236,119 @@ class _ReserveFormState extends State<ReserveForm> {
     }
     return null;
   }
+}
+
+void _showCountryPicker(
+  BuildContext context,
+  ReserveController controller,
+) async {
+  final model = controller.regionsModel?.data;
+
+  await showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: ColorResources.grayLight,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
+    builder: (context) {
+      return DraggableScrollableSheet(
+        minChildSize: 0.3,
+        maxChildSize: 0.9,
+        expand: false,
+        builder: (context, scrollController) {
+          return Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: ColorResources.primaryColor2700,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  "${getTranslated('select_location', context)}",
+                  style: TextStyles().getRegularStyle(),
+                ),
+                const SizedBox(height: 16),
+                Expanded(
+                  child:
+                      model != null
+                          ? ListView.builder(
+                            controller: scrollController,
+                            itemCount: model.length,
+                            itemBuilder: (context, index) {
+                              var country = model[index];
+                              return GestureDetector(
+                                onTap: () {
+                                  controller.selectedCountry = country.title;
+                                  controller.locationController.text =
+                                      '${country.title}';
+                                  controller.locationIdController.text =
+                                      '${country.id}';
+                                  Navigator.pop(context);
+                                },
+                                child: Container(
+                                  margin: const EdgeInsets.symmetric(
+                                    vertical: 6,
+                                  ),
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 12,
+                                    horizontal: 16,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                    color:
+                                        controller.selectedCountry ==
+                                                country.title
+                                            ? ColorResources.primaryColor2700
+                                            : Colors.white,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      SvgPicture.asset(
+                                        'assets/svg/LocationIcon.svg',
+                                        color:
+                                            controller.selectedCountry ==
+                                                    country.title
+                                                ? Colors.white
+                                                : ColorResources
+                                                    .primaryColor2700,
+                                      ),
+                                      SizedBox(width: 8),
+                                      Flexible(
+                                        child: Text(
+                                          country.title ?? '',
+                                          style: TextStyles()
+                                              .getTitleStyle()
+                                              .copyWith(
+                                                color:
+                                                    controller.selectedCountry ==
+                                                            country.title
+                                                        ? Colors.white
+                                                        : ColorResources
+                                                            .primaryColor2700,
+                                              ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          )
+                          : const SizedBox(),
+                ),
+              ],
+            ),
+          );
+        },
+      );
+    },
+  );
 }

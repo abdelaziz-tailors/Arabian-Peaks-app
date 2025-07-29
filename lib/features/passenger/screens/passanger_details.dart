@@ -103,7 +103,7 @@ class _PassengersDetailsState extends State<PassengersDetails> {
                         builder: (context) => CongratulationsDialog(
                           title:'${getTranslated('thank_you', context)}',
                           message:
-                          '${getTranslated('lorem_text', context)}',
+                          '${getTranslated('thanks_for_reserving_message', context)}',
                           buttonText:'${getTranslated('go_to_home', context)}',
                           iconButtonColor: 'assets/svg/home-3.svg',
                           buttonColor: Colors.white,

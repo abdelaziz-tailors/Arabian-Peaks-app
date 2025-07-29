@@ -67,13 +67,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 caption: '${getTranslated('onboarding_1_caption', context)}',
               ),
               OnboardingPage(
-                title: '${getTranslated('onboarding_1_title', context)}',
-                subtitle:'${getTranslated('onboarding_1_subtitle', context)}',
+                title: '${getTranslated('onboarding_2_title', context)}',
+                subtitle:'${getTranslated('onboarding_2_subtitle', context)}',
                 caption: '${getTranslated('onboarding_1_caption', context)}',
               ),
               OnboardingPage(
-                title: '${getTranslated('onboarding_1_title', context)}',
-                subtitle:'${getTranslated('onboarding_1_subtitle', context)}',
+                title: '${getTranslated('onboarding_3_title', context)}',
+                subtitle:'${getTranslated('onboarding_3_subtitle', context)}',
                 caption: '${getTranslated('onboarding_1_caption', context)}',
               ),
 

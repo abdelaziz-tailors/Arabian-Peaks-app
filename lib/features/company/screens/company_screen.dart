@@ -68,17 +68,17 @@ class _CompanyScreenState extends State<CompanyScreen> {
                           height: 12,
                         ),
                         Text("${getTranslated('add_your_company', context)}", style: TextStyles().getRegularStyle()),
-                        SizedBox(
-                          height: 8,
-                        ),
-                        Text(
-                            '${getTranslated('lorem_text', context)}',
-                            style: TextStyles().getSupDescriptionStyle().copyWith(
-                                fontWeight: FontWeight.w100,
-                                fontSize: 16,
-                                color: const Color(0xff2E2E34)
-                            )
-                        ),
+                        // SizedBox(
+                        //   height: 8,
+                        // ),
+                        // Text(
+                        //     '${getTranslated('lorem_text', context)}',
+                        //     style: TextStyles().getSupDescriptionStyle().copyWith(
+                        //         fontWeight: FontWeight.w100,
+                        //         fontSize: 16,
+                        //         color: const Color(0xff2E2E34)
+                        //     )
+                        // ),
                         SizedBox(
                           height: 12,
                         ),

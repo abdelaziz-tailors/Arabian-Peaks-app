@@ -42,7 +42,7 @@ class BookingReservationDetails {
   int? acceptedPassengersCount;
   int? pendingPassengersCount;
   int? rejectedPassengersCount;
-  int? totalHours;
+  double? totalHours;
   Locations? location;
   Boat? boat;
   List<Passengers>? passengers;

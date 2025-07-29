@@ -59,11 +59,11 @@ class _AddNewDepartmentState extends State<AddNewDepartment> {
                               '${getTranslated('add_department', context)}',
                               style: TextStyles().getRegularStyle(),
                             ),
-                            SizedBox(height: 8),
-                            Text(
-                              '${getTranslated('lorem_text', context)}',
-                              style: TextStyles().getSupDescriptionStyle(),
-                            ),
+                            // SizedBox(height: 8),
+                            // Text(
+                            //   '${getTranslated('lorem_text', context)}',
+                            //   style: TextStyles().getSupDescriptionStyle(),
+                            // ),
                             SizedBox(height: 24.0),
                              CustomText('${getTranslated('department_name', context)}'),
                             SizedBox(height: 8),

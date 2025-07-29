@@ -60,7 +60,7 @@ class _AllPageScreenState extends State<AllPageScreen> {
             return viewModel.bookingReservationModel!.data!.isEmpty
                 ? NoDataFoundScreen(
                   text: '${getTranslated('no_Booking_found', context)}',
-                  desc: '${getTranslated('lorem_text', context)}',
+                  desc: '',
                 )
                 : Padding(
                   padding: const EdgeInsets.only(bottom: 12.0),

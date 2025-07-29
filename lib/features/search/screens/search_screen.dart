@@ -162,7 +162,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   searchViewModel.allBoatModel == null ? SizedBox() : searchViewModel.allBoatModel!.data!.isEmpty ?  SingleChildScrollView(
                    child: NoDataFoundScreen(
                      text: '${getTranslated('no_data_found', context)}',
-                     desc: '${getTranslated('lorem_text', context)}',),
+                     desc: '',),
                  ) : const AllBoat(),
                 ),
               ],

@@ -22,7 +22,7 @@ class PassengerCard extends StatelessWidget {
           return  Center(
             child: NoDataFoundScreen(
               text: '${getTranslated('no_passengers', context)}',
-              desc: '${getTranslated('lorem_text', context)}',
+              desc: '',
             ),
           );
         }

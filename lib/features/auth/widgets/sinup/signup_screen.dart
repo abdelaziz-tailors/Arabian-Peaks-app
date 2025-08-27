@@ -162,27 +162,32 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                   SizedBox(height: 18),
 
-                  CustomButton(
-                    loading: Provider.of<AuthController>(context).isLoading,
-                    onTap: () {
-                      _isTermsAccepted
-                          ? () {
-                              if (_formKey.currentState!.validate()) {
-                                // Perform signup logic here
-                                Provider.of<AuthController>(listen: false, context)
-                                    .signUp(context);
+                  Consumer<AuthController>(
+                    builder: (_, viewModel, __) {
+                      return CustomButton(
+                        loading: Provider.of<AuthController>(context).isLoading &&
+                            viewModel.countries.isNotEmpty,
+                        onTap: () {
+                          _isTermsAccepted
+                              ? () {
+                                  if (_formKey.currentState!.validate()) {
+                                    // Perform signup logic here
+                                    Provider.of<AuthController>(listen: false, context)
+                                        .signUp(context);
 
-                              }
-                            }
-                          : ToastHelper.showError(
-                              'Please Agree with Terms & Condition');
-                      if (_formKey.currentState!.validate() && _isTermsAccepted) {
-                        Provider.of<AuthController>(listen: false, context)
-                            .signUp(context);
-                      }
-                    },
-                    title: '${getTranslated('sign_up', context)}',
-                    color: ColorResources.primaryColor700,
+                                  }
+                                }
+                              : ToastHelper.showError(
+                                  'Please Agree with Terms & Condition');
+                          if (_formKey.currentState!.validate() && _isTermsAccepted) {
+                            Provider.of<AuthController>(listen: false, context)
+                                .signUp(context);
+                          }
+                        },
+                        title: '${getTranslated('sign_up', context)}',
+                        color: ColorResources.primaryColor700,
+                      );
+                    }
                   ),
 
                    SizedBox(height: 52),

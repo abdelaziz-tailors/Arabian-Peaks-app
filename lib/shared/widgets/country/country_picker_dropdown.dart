@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../../utils/custom_themes.dart';
 import '../../component/button/custom_button.dart';
 
@@ -75,7 +76,9 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
                       ),
                       const SizedBox(height: 16),
                       Expanded(
-                        child: ListView.builder(
+                        child: countryController.countries.isEmpty
+                            ? const Center(child: Text("No countries available"))
+                            : ListView.builder(
                           controller: scrollController,
                           itemCount: countryController.countries.length,
                           itemBuilder: (context, index) {
@@ -104,16 +107,20 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
                                 ),
                                 child: Row(
                                   children: [
-                                    CachedNetworkImage(imageUrl: country["flag"]!, width: 24, height: 24),
+                                    CachedNetworkImage(
+                                      imageUrl: country["flag"]!,
+                                      width: 24,
+                                      height: 24,
+                                    ),
                                     const SizedBox(width: 12),
                                     Text(
-                                      country["code"]!,
+                                      country["code"] ?? "",
                                       style: TextStyles().getSupDescriptionStyle(),
                                     ),
                                     const SizedBox(width: 8),
                                     Expanded(
                                       child: Text(
-                                        country["name"]!,
+                                        country["name"] ?? "",
                                         style: TextStyles().getSupDescriptionStyle(fontSize: 13),
                                       ),
                                     ),
@@ -152,15 +159,17 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
     if (code != null) {
       setState(() {
         countryController.selectedCode = code;
-        countryController.selectedCountry = countryController.countries
-            .firstWhere((country) => country["code"] == code)["name"]!;
+        if (countryController.countries.isNotEmpty) {
+          countryController.selectedCountry = countryController.countries
+              .firstWhere(
+                (country) => country["code"] == code,
+            orElse: () => countryController.countries.first,
+          )["name"]!;
+        }
       });
     }
   }
-  @override
-// بدون تغيير كبير، فقط تنسيقات وتعليق بسيط
 
-// في initState
   @override
   void initState() {
     super.initState();
@@ -173,7 +182,7 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
       if (controller.selectedCode.isEmpty && controller.countries.isNotEmpty) {
         controller.setCountryByPhoneNumber(fullPhoneNumberFromBackend);
 
-        // fallback لو ما تم تحديد الدولة من الرقم
+        // fallback
         if (controller.selectedCode.isEmpty) {
           controller.selectedCode = "+20";
           controller.selectedCountry = controller.countries.firstWhere(
@@ -188,6 +197,25 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
   @override
   Widget build(BuildContext context) {
     final countryController = Provider.of<AuthController>(context, listen: false);
+
+    if (countryController.countries.isEmpty) {
+      return Skeletonizer(
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: const Text("No country data"),
+        ),
+      );
+    }
+
+    // fallback
+    final selectedCountry = countryController.countries.firstWhere(
+          (country) => country["code"] == countryController.selectedCode,
+      orElse: () => countryController.countries.first,
+    );
 
     return GestureDetector(
       onTap: () => _showCountryPicker(context),
@@ -208,21 +236,20 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
         child: Row(
           children: [
             CachedNetworkImage(
-              imageUrl: countryController.countries
-                  .firstWhere((country) => country["code"] == countryController.selectedCode)["flag"]!,
+              imageUrl: selectedCountry["flag"] ?? "",
               width: 24,
               height: 24,
-              errorWidget:  (context, url, error) {
+              errorWidget: (context, url, error) {
                 return const Icon(
                   Icons.error,
                   color: Colors.red,
-                  size: 24, // حجم الأيقونة في حالة الخطاء
+                  size: 24,
                 );
-              }
+              },
             ),
             const SizedBox(width: 4),
             Text(
-              countryController.selectedCode,
+              selectedCountry["code"] ?? "",
               style: TextStyles().getTitleStyle(),
             ),
             const Icon(Icons.arrow_drop_down, color: Colors.black),

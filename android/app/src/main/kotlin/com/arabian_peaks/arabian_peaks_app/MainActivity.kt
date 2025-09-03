@@ -1,4 +1,4 @@
-package com.arabian_peaks.arabian_peaks_app
+package com.arabian_peaks_second.arabian_peaks_second_app
 
 import io.flutter.embedding.android.FlutterActivity
 

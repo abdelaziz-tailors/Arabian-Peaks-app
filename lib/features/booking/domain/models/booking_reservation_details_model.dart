@@ -42,7 +42,7 @@ class BookingReservationDetails {
   int? acceptedPassengersCount;
   int? pendingPassengersCount;
   int? rejectedPassengersCount;
-  double? totalHours;
+  num? totalHours;  // Changed from double? to num?
   Locations? location;
   Boat? boat;
   List<Passengers>? passengers;
@@ -86,7 +86,12 @@ class BookingReservationDetails {
     acceptedPassengersCount = json['acceptedPassengersCount'];
     pendingPassengersCount = json['pendingPassengersCount'];
     rejectedPassengersCount = json['rejectedPassengersCount'];
-    totalHours = json['totalHours'];
+
+    // Handling the totalHours field that could be an int or a double
+    totalHours = json['totalHours'] is int
+        ? (json['totalHours'] as int).toDouble()
+        : json['totalHours'];
+
     location = json['location'] != null
         ? new Locations.fromJson(json['location'])
         : null;

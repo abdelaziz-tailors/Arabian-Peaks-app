@@ -118,7 +118,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       children: [
                         _buildSwitch(),
                         SizedBox(height: 12),
-
                         Expanded(child: CompanyBookingScreen(showIcon: false)),
                       ],
                     )
@@ -313,6 +312,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
             children: [
               buildCircleAvatar(image: products?.image ?? ''),
               SizedBox(height: 12),
+              Consumer<CompanyController>(
+                builder: (_, viewModel, _) {
+                  final company = viewModel.getMyProfileCompany?.data;
+                  return company?.name != null
+                      ? Text(
+                        company!.name!,
+                        style: TextStyles().getRegularStyle(fontSize: 22),
+                      )
+                      : SizedBox.shrink();
+                },
+              ),
               Text(
                 products?.fullName ?? '',
                 style: TextStyles().getRegularStyle(),
@@ -502,9 +512,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             children: [
               buildCircleAvatar(image: company!.logo),
               SizedBox(height: 12),
-              Text(company?.name ?? '', style: TextStyles().getRegularStyle()),
+              Text(company.name ?? '', style: TextStyles().getRegularStyle()),
               Text(
-                company?.country?.title ?? '',
+                company.country?.title ?? '',
                 style: TextStyles().getSupDescriptionStyle(fontSize: 13),
               ),
               SizedBox(height: 12),
@@ -530,10 +540,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       MaterialPageRoute(
                         builder:
                             (context) => EditCompanyProfileScreen(
-                              image: company?.logo ?? '',
-                              name: company?.name ?? '',
-                              description: company?.description ?? '',
-                              country: company?.country?.title ?? '',
+                              image: company.logo ?? '',
+                              name: company.name ?? '',
+                              description: company.description ?? '',
+                              country: company.country?.title ?? '',
                             ),
                       ),
                     );

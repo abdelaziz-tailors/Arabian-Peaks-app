@@ -1,6 +1,6 @@
 name: arabian_peaks_app
 description: "Arabian Peaks"
-version: 1.0.4+6
+version: 1.0.4+9
 
 environment:
   sdk: ^3.7.0

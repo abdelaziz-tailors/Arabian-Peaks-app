@@ -6,6 +6,7 @@ import 'package:arabian_peaks_app/features/company/widgets/edit_company_info.dar
 import 'package:arabian_peaks_app/features/profile/controller/profile_controller.dart';
 import 'package:arabian_peaks_app/features/profile/widgets/About_us_screen.dart';
 import 'package:arabian_peaks_app/features/profile/widgets/contact_us_screen.dart';
+import 'package:arabian_peaks_app/features/profile/widgets/emp_company_wid.dart';
 import 'package:arabian_peaks_app/features/profile/widgets/setting_section_screen.dart';
 import 'package:arabian_peaks_app/features/profile/widgets/terms_screen.dart';
 import 'package:arabian_peaks_app/shared/widgets/no_data_found_screen.dart';
@@ -120,12 +121,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         SizedBox(height: 12),
                         Expanded(child: CompanyBookingScreen(showIcon: false)),
                       ],
-                    )
-                    : ListView(
+                    ):ListView(
                       children: [
                         SizedBox(height: 8),
                         _buildSwitch(),
                         SizedBox(height: 12),
+                        (!Provider.of<ProfileController>(
+                          context,
+                          listen: false,
+                        ).isSwitched &&
+                            Provider.of<ProfileController>(
+                              context,
+                              listen: false,
+                            ).myProfileModel!.data!.roleAtDepartment ==
+                                "employee")? EmpCompanyWid(
+                          company: Provider.of<ProfileController>(
+                            context,
+                            listen: false,
+                          ).myProfileModel?.data?.department?.company
+                        ):
                         !Provider.of<ProfileController>(
                               context,
                               listen: false,
@@ -146,7 +160,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               listen: false,
                             ).isSwitched
                             ? company.getMyProfileCompany?.data == null
-                                ? CustomButton(
+                                ? (!Provider.of<ProfileController>(
+                          context,
+                          listen: false,
+                        ).isSwitched &&
+                            Provider.of<ProfileController>(
+                              context,
+                              listen: false,
+                            ).myProfileModel!.data!.roleAtDepartment ==
+                                "employee")? SizedBox.shrink():CustomButton(
                                   onTap: () {
                                     Navigator.push(
                                       context,

@@ -8,13 +8,13 @@ class ProfileModel {
   ProfileModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = {};
+    data['status'] = status;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -34,19 +34,24 @@ class Data {
   String? updatedAt;
   String? roleAtDepartment;
   bool? isVerified;
+  List<String>? fcmToken;
+  Department? department;
 
-  Data(
-      {this.id,
-        this.fullName,
-        this.email,
-        this.phone,
-        this.image,
-        this.registerOtp,
-        this.isActive,
-        this.createdAt,
-        this.updatedAt,
-        this.roleAtDepartment,
-        this.isVerified});
+  Data({
+    this.id,
+    this.fullName,
+    this.email,
+    this.phone,
+    this.image,
+    this.registerOtp,
+    this.isActive,
+    this.createdAt,
+    this.updatedAt,
+    this.roleAtDepartment,
+    this.isVerified,
+    this.fcmToken,
+    this.department,
+  });
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -60,21 +65,151 @@ class Data {
     updatedAt = json['updatedAt'];
     roleAtDepartment = json['roleAtDepartment'];
     isVerified = json['isVerified'];
+
+    // Handle fcmToken (string or list)
+    if (json['fcmToken'] != null) {
+      try {
+        fcmToken = List<String>.from(json['fcmToken']);
+      } catch (e) {
+        fcmToken = [];
+      }
+    }
+
+    department =
+    json['department'] != null ? Department.fromJson(json['department']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['fullName'] = this.fullName;
-    data['email'] = this.email;
-    data['phone'] = this.phone;
-    data['image'] = this.image;
-    data['registerOtp'] = this.registerOtp;
-    data['isActive'] = this.isActive;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    data['roleAtDepartment'] = this.roleAtDepartment;
-    data['isVerified'] = this.isVerified;
+    final Map<String, dynamic> data = {};
+    data['id'] = id;
+    data['fullName'] = fullName;
+    data['email'] = email;
+    data['phone'] = phone;
+    data['image'] = image;
+    data['registerOtp'] = registerOtp;
+    data['isActive'] = isActive;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    data['roleAtDepartment'] = roleAtDepartment;
+    data['isVerified'] = isVerified;
+    if (fcmToken != null) {
+      data['fcmToken'] = fcmToken;
+    }
+    if (department != null) {
+      data['department'] = department!.toJson();
+    }
+    return data;
+  }
+}
+
+class Department {
+  int? id;
+  String? name;
+  String? description;
+  int? isActive;
+  String? createdAt;
+  String? updatedAt;
+  Company? company;
+  int? employeesCount;
+
+  Department({
+    this.id,
+    this.name,
+    this.description,
+    this.isActive,
+    this.createdAt,
+    this.updatedAt,
+    this.company,
+    this.employeesCount,
+  });
+
+  Department.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    name = json['name'];
+    description = json['description'];
+    isActive = json['isActive'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
+    company = json['company'] != null ? Company.fromJson(json['company']) : null;
+    employeesCount = json['employeesCount'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = {};
+    data['id'] = id;
+    data['name'] = name;
+    data['description'] = description;
+    data['isActive'] = isActive;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    if (company != null) {
+      data['company'] = company!.toJson();
+    }
+    data['employeesCount'] = employeesCount;
+    return data;
+  }
+}
+
+class Company {
+  int? id;
+  String? name;
+  String? description;
+  String? logo;
+  String? createdAt;
+  String? updatedAt;
+  Country? country;
+
+  Company({
+    this.id,
+    this.name,
+    this.description,
+    this.logo,
+    this.createdAt,
+    this.updatedAt,
+    this.country,
+  });
+
+  Company.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    name = json['name'];
+    description = json['description'];
+    logo = json['logo'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
+    country =
+    json['country'] != null ? Country.fromJson(json['country']) : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = {};
+    data['id'] = id;
+    data['name'] = name;
+    data['description'] = description;
+    data['logo'] = logo;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    if (country != null) {
+      data['country'] = country!.toJson();
+    }
+    return data;
+  }
+}
+
+class Country {
+  int? id;
+  String? title;
+
+  Country({this.id, this.title});
+
+  Country.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    title = json['title'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = {};
+    data['id'] = id;
+    data['title'] = title;
     return data;
   }
 }

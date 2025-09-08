@@ -13,7 +13,7 @@ class BookingReservationModel {
     if (json['data'] != null) {
       data = <BookingReservation>[];
       json['data'].forEach((v) {
-        data!.add(new BookingReservation.fromJson(v));
+        data!.add(BookingReservation.fromJson(v));
       });
     }
   }

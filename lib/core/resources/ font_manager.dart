@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../main.dart';
-
 class FontConstants {
   static String getFontFamily(String? langCode) {
     return langCode == 'ar' ? 'Tajawal' : 'Alexandria';

@@ -46,9 +46,9 @@ Future<void> requestNotificationPermission() async {
   NotificationSettings settings = await messaging.requestPermission(alert: true, announcement: false, badge: true, carPlay: false, criticalAlert: false, provisional: false, sound: true);
 
   if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-    print("User granted permission");
+    debugPrint("User granted permission");
   } else {
-    print("User denied or has not accepted permission");
+    debugPrint("User denied or has not accepted permission");
   }
 }
 

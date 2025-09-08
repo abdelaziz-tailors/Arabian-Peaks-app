@@ -12,10 +12,17 @@ class EmpCompanyWid extends StatelessWidget {
     return Column(
       spacing: 12,
       children: [
-        CustomNetworkImage(url: company!.logo!, width: double.infinity, height: 150,
-        fit: BoxFit.cover,),
+        CustomNetworkImage(
+          url: company!.logo!,
+          width: double.infinity,
+          height: 150,
+          fit: BoxFit.cover,
+        ),
         CompanyInfoTile(title: company?.name ?? '', value: 'Company Name'),
-        CompanyInfoTile(title: company?.description ?? '', value: 'Description'),
+        CompanyInfoTile(
+          title: company?.description ?? '',
+          value: 'Description',
+        ),
       ],
     );
   }
@@ -42,10 +49,7 @@ class CompanyInfoTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       padding: EdgeInsets.all(8),
-      child: _buildTabItem(
-        title: title,
-        value: value
-      )
+      child: _buildTabItem(title: title, value: value),
     );
   }
 
@@ -60,13 +64,16 @@ class CompanyInfoTile extends StatelessWidget {
           Text('$value: '),
           SizedBox(width: 8),
           Expanded(
-            child: Text(title, style: TextStyles().getSupTitleStyle(fontSize: 16),
-            overflow: TextOverflow.ellipsis, softWrap: true,
-            maxLines: 2),
+            child: Text(
+              title,
+              style: TextStyles().getSupTitleStyle(fontSize: 16),
+              overflow: TextOverflow.ellipsis,
+              softWrap: true,
+              maxLines: 2,
+            ),
           ),
         ],
       ),
     );
   }
 }
-

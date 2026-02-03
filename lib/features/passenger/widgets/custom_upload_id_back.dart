@@ -15,8 +15,13 @@ import '../controller/passenger_controller.dart';
 class CustomUploadIdBack extends StatefulWidget {
   final String? buttonText;
   final String? idBack;
-   String? idBackNet ;
-    CustomUploadIdBack({super.key, this.buttonText, this.idBack, this.idBackNet,
+  final String? idBackNet;
+
+  const CustomUploadIdBack({
+    super.key,
+    this.buttonText,
+    this.idBack,
+    this.idBackNet,
   });
 
   @override
@@ -24,37 +29,53 @@ class CustomUploadIdBack extends StatefulWidget {
 }
 
 class _CustomUploadIdBackState extends State<CustomUploadIdBack> {
+  String? _idBackNet;
+
+  @override
+  void initState() {
+    super.initState();
+    _idBackNet = widget.idBackNet;
+  }
 
   Future<void> _pickGalleryImageBack(context) async {
-    final passengerController = Provider.of<PassengerController>(context, listen: false);
+    final passengerController = Provider.of<PassengerController>(
+      context,
+      listen: false,
+    );
     Navigator.of(context).pop();
 
     final ImagePicker picker = ImagePicker();
-    final XFile? pickedImage = await picker.pickImage(source: ImageSource.gallery);
+    final XFile? pickedImage = await picker.pickImage(
+      source: ImageSource.gallery,
+    );
 
     if (pickedImage != null) {
       setState(() {
         passengerController.setBackIdImage(pickedImage.path);
-        widget.idBackNet = null; // التأكد من عدم عرض الصورة القديمة من الشبكة
+        _idBackNet = null; // التأكد من عدم عرض الصورة القديمة من الشبكة
       });
     }
   }
 
   Future<void> _pickFrontCameraImage(context) async {
-    final passengerController = Provider.of<PassengerController>(context, listen: false);
+    final passengerController = Provider.of<PassengerController>(
+      context,
+      listen: false,
+    );
     Navigator.of(context).pop();
 
     final ImagePicker picker = ImagePicker();
-    final XFile? pickedImage = await picker.pickImage(source: ImageSource.camera);
+    final XFile? pickedImage = await picker.pickImage(
+      source: ImageSource.camera,
+    );
 
     if (pickedImage != null) {
       setState(() {
         passengerController.setBackIdImage(pickedImage.path);
-        widget.idBackNet = null;
+        _idBackNet = null;
       });
     }
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -66,13 +87,15 @@ class _CustomUploadIdBackState extends State<CustomUploadIdBack> {
             width: 300,
             child: Center(
               child: DottedBorder(
-                dashPattern: const  [10, 10],
-                color: ColorResources.primaryColor600.withOpacity(0.5),
+                dashPattern: const [10, 10],
+                color: ColorResources.primaryColor600.withValues(alpha: 0.5),
                 child: Container(
                   height: 116,
                   width: 232,
                   decoration: BoxDecoration(
-                    color: ColorResources.primaryColor2700.withOpacity(0.07),
+                    color: ColorResources.primaryColor2700.withValues(
+                      alpha: 0.07,
+                    ),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Consumer<PassengerController>(
@@ -85,17 +108,21 @@ class _CustomUploadIdBackState extends State<CustomUploadIdBack> {
                             borderRadius: BorderRadius.circular(8),
                             image: DecorationImage(
                               fit: BoxFit.cover,
-                              image: FileImage(File(imagePath)), // تحميل الصورة المحلية
+                              image: FileImage(
+                                File(imagePath),
+                              ), // تحميل الصورة المحلية
                             ),
                           ),
                         );
-                      } else if (widget.idBackNet != null && widget.idBackNet!.isNotEmpty) {
+                      } else if (_idBackNet != null && _idBackNet!.isNotEmpty) {
                         return Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(8),
                             image: DecorationImage(
                               fit: BoxFit.cover,
-                              image: CachedNetworkImageProvider(widget.idBackNet!), // تحميل الصورة من الإنترنت
+                              image: CachedNetworkImageProvider(
+                                _idBackNet!,
+                              ), // تحميل الصورة من الإنترنت
                             ),
                           ),
                         );
@@ -104,8 +131,6 @@ class _CustomUploadIdBackState extends State<CustomUploadIdBack> {
                       }
                     },
                   ),
-
-
                 ),
               ),
             ),
@@ -117,10 +142,9 @@ class _CustomUploadIdBackState extends State<CustomUploadIdBack> {
           bottom: 20,
           child: Container(
             decoration: BoxDecoration(
-                color: ColorResources.white,
-                borderRadius: BorderRadius.all(
-                  Radius.circular(16),
-                )),
+              color: ColorResources.white,
+              borderRadius: BorderRadius.all(Radius.circular(16)),
+            ),
             width: 136,
             height: 44,
             child: GestureDetector(
@@ -140,7 +164,9 @@ class _CustomUploadIdBackState extends State<CustomUploadIdBack> {
                       initialChildSize: 0.3, // نصف الشاشة
                       maxChildSize: 0.5, // أقصى ارتفاع للشاشة
                       minChildSize: 0.3, // أقل ارتفاع
-                      builder: (_, controller) => _buildFilterUI(controller,context),
+                      builder:
+                          (_, controller) =>
+                              _buildFilterUI(controller, context),
                     );
                   },
                 );
@@ -150,14 +176,17 @@ class _CustomUploadIdBackState extends State<CustomUploadIdBack> {
                 spacing: 10,
                 children: [
                   SvgPicture.asset(Images.uploadICon),
-                  Text('${widget.buttonText} ',
-                      style:TextStyles().getTitleStyle()
-                          .copyWith(color: ColorResources.primaryColor2700)),
+                  Text(
+                    '${widget.buttonText} ',
+                    style: TextStyles().getTitleStyle().copyWith(
+                      color: ColorResources.primaryColor2700,
+                    ),
+                  ),
                 ],
               ),
             ),
           ),
-        )
+        ),
       ],
     );
   }
@@ -173,12 +202,12 @@ class _CustomUploadIdBackState extends State<CustomUploadIdBack> {
               width: 72,
               height: 4,
               decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(4),
-                  color: ColorResources.primaryColor2700
+                borderRadius: BorderRadius.circular(4),
+                color: ColorResources.primaryColor2700,
               ),
             ),
           ),
-          SizedBox(height: 12,),
+          SizedBox(height: 12),
           Row(
             children: [
               Container(),
@@ -224,7 +253,10 @@ class _CustomUploadIdBackState extends State<CustomUploadIdBack> {
                         child: SvgPicture.asset(Images.gallery),
                       ),
                     ),
-                    Text("${getTranslated('gallery', context)}", style: TextStyles().getSupDescriptionStyle()),
+                    Text(
+                      "${getTranslated('gallery', context)}",
+                      style: TextStyles().getSupDescriptionStyle(),
+                    ),
                   ],
                 ),
                 SizedBox(width: 40),
@@ -242,7 +274,10 @@ class _CustomUploadIdBackState extends State<CustomUploadIdBack> {
                         child: SvgPicture.asset(Images.camera),
                       ),
                     ),
-                    Text('${getTranslated('camera', context)}', style: TextStyles().getSupDescriptionStyle()),
+                    Text(
+                      '${getTranslated('camera', context)}',
+                      style: TextStyles().getSupDescriptionStyle(),
+                    ),
                   ],
                 ),
               ],

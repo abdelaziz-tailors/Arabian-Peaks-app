@@ -1,9 +1,7 @@
-import 'dart:developer';
 import 'package:arabian_peaks_app/main.dart';
 import 'package:arabian_peaks_app/utils/colors.dart';
 import 'package:arabian_peaks_app/utils/images.dart';
 import 'package:flutter/material.dart';
-
 import '../../../localization/language_constrants.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../utils/custom_themes.dart';

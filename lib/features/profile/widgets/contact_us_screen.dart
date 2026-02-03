@@ -29,7 +29,7 @@ class ContactUsScreen extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             children: [
-              Center(child: SvgPicture.asset(Images.contactusimage)),
+              Center(child: SvgPicture.asset(Images.contactUsImage)),
               SizedBox(height: 16),
               Form(
                 key: formKey,

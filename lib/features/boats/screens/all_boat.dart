@@ -2,8 +2,6 @@ import 'package:arabian_peaks_app/features/search/controller/search_controller.d
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
-
-import '../controller/boats_controller.dart';
 import '../widgets/all_boat_item.dart';
 
 class AllBoat extends StatelessWidget {

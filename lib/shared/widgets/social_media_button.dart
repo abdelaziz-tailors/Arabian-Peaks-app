@@ -29,10 +29,10 @@ class SocialMediaButtons extends StatelessWidget {
       spacing: 8,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _buildIconButton(Images.facebooklogo, "fb://page/yourPageId", "https://www.facebook.com/yourPageId"),
-        _buildIconButton(Images.twitterlogo, "twitter://profile/yourTwitterHandle", "https://twitter.com/yourTwitterHandle"),
-        _buildIconButton(Images.tiktoklogo, "tiktok://profile/yourTikTokHandle", "https://www.tiktok.com/@yourTikTokHandle"),
-        _buildIconButton(Images.instagramlogo, "instagram://profile/yourInstagramHandle", "https://www.instagram.com/yourInstagramHandle"),],
+        _buildIconButton(Images.facebookLogo, "fb://page/yourPageId", "https://www.facebook.com/yourPageId"),
+        _buildIconButton(Images.twitterLogo, "twitter://profile/yourTwitterHandle", "https://twitter.com/yourTwitterHandle"),
+        _buildIconButton(Images.tiktokLogo, "tiktok://profile/yourTikTokHandle", "https://www.tiktok.com/@yourTikTokHandle"),
+        _buildIconButton(Images.instagramLogo, "instagram://profile/yourInstagramHandle", "https://www.instagram.com/yourInstagramHandle"),],
     );
   }
 

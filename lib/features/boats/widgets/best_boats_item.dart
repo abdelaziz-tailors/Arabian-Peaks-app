@@ -15,7 +15,6 @@ import '../../../shared/component/button/custom_button.dart';
 import '../../../utils/custom_themes.dart';
 import '../../boat_details/screens/boat_details_screen.dart';
 import '../../reserve/screens/reserve_screen.dart';
-import '../controller/boats_controller.dart';
 import '../domain/models/best_boats_model.dart';
 
 class BestBoatsItem extends StatelessWidget {

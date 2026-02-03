@@ -130,7 +130,6 @@ class _CompanyPickImageState extends State<CompanyPickImage> {
       },
     );
   }
-  bool _isValidImageCompany = false;
 
   Future<void> _checkImageValidityCompany(String? url) async {
     if (url == null || url.isEmpty) return;
@@ -138,7 +137,6 @@ class _CompanyPickImageState extends State<CompanyPickImage> {
       final response = await http.head(Uri.parse(url));
       if (response.statusCode == 200) {
         setState(() {
-          _isValidImageCompany = true;
         });
       }
     } catch (e) {

@@ -19,9 +19,9 @@ class BookingReservationModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -98,29 +98,29 @@ class BookingReservation {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['code'] = this.code;
-    data['creatorId'] = this.creatorId;
-    data['boatId'] = this.boatId;
-    data['startTime'] = this.startTime;
-    data['endTime'] = this.endTime;
-    data['passengersCount'] = this.passengersCount;
-    data['locationId'] = this.locationId;
-    data['status'] = this.status;
-    data['cancelReason'] = this.cancelReason;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    data['deletedAt'] = this.deletedAt;
-    data['acceptedPassengersCount'] = this.acceptedPassengersCount;
-    data['pendingPassengersCount'] = this.pendingPassengersCount;
-    data['rejectedPassengersCount'] = this.rejectedPassengersCount;
-    data['totalHours'] = this.totalHours;
-    if (this.locations != null) {
-      data['location'] = this.locations!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['code'] = code;
+    data['creatorId'] = creatorId;
+    data['boatId'] = boatId;
+    data['startTime'] = startTime;
+    data['endTime'] = endTime;
+    data['passengersCount'] = passengersCount;
+    data['locationId'] = locationId;
+    data['status'] = status;
+    data['cancelReason'] = cancelReason;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    data['deletedAt'] = deletedAt;
+    data['acceptedPassengersCount'] = acceptedPassengersCount;
+    data['pendingPassengersCount'] = pendingPassengersCount;
+    data['rejectedPassengersCount'] = rejectedPassengersCount;
+    data['totalHours'] = totalHours;
+    if (locations != null) {
+      data['location'] = locations!.toJson();
     }
-    if (this.boat != null) {
-      data['boat'] = this.boat!.toJson();
+    if (boat != null) {
+      data['boat'] = boat!.toJson();
     }
     return data;
   }
@@ -191,27 +191,27 @@ class Boat {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['arabicName'] = this.arabicName;
-    data['description'] = this.description;
-    data['arabicDescription'] = this.arabicDescription;
-    data['model'] = this.model;
-    data['passengersCapacity'] = this.passengersCapacity;
-    data['isActive'] = this.isActive;
-    data['recommended'] = this.recommended;
-    data['bestBoat'] = this.bestBoat;
-    data['portId'] = this.portId;
-    data['boatShape'] = this.boatShape;
-    data['photos'] = this.photos;
-    data['rating'] = this.rating;
-    data['isFavourite'] = this.isFavourite;
-    if (this.port != null) {
-      data['port'] = this.port!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['arabicName'] = arabicName;
+    data['description'] = description;
+    data['arabicDescription'] = arabicDescription;
+    data['model'] = model;
+    data['passengersCapacity'] = passengersCapacity;
+    data['isActive'] = isActive;
+    data['recommended'] = recommended;
+    data['bestBoat'] = bestBoat;
+    data['portId'] = portId;
+    data['boatShape'] = boatShape;
+    data['photos'] = photos;
+    data['rating'] = rating;
+    data['isFavourite'] = isFavourite;
+    if (port != null) {
+      data['port'] = port!.toJson();
     }
-    if (this.locations != null) {
-      data['locations'] = this.locations!.map((v) => v.toJson()).toList();
+    if (locations != null) {
+      data['locations'] = locations!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -247,14 +247,14 @@ class Port {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['arabicName'] = this.arabicName;
-    data['cityId'] = this.cityId;
-    data['isActive'] = this.isActive;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['arabicName'] = arabicName;
+    data['cityId'] = cityId;
+    data['isActive'] = isActive;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
     return data;
   }
 }

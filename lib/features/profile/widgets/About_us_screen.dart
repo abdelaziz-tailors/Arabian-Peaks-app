@@ -38,7 +38,7 @@ class _AboutUsScreenState extends State<AboutUsScreen> {
         return ListView(
             physics: const BouncingScrollPhysics(),
             children: [
-          Center(child: SvgPicture.asset(Images.aboutusimage)),
+          Center(child: SvgPicture.asset(Images.aboutUsImage)),
          load ? _buildTextShimmerEffect() : Padding(
            padding:EdgeInsets.symmetric(
                horizontal: 16

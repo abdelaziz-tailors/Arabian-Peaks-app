@@ -9,7 +9,6 @@ import '../../../localization/language_constrants.dart' show getTranslated;
 import '../../../shared/component/button/custom_button.dart';
 import '../../../utils/custom_themes.dart';
 import '../../../utils/flutter_toast.dart';
-import '../../boat_details/screens/boat_details_screen.dart';
 import '../../reserve/screens/reserve_screen.dart';
 import '../../wishlist/controller/wishlist_controller.dart';
 import '../domain/models/all_boat_model.dart';

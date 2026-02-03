@@ -2,7 +2,6 @@ import 'package:arabian_peaks_app/localization/language_constrants.dart';
 import 'package:arabian_peaks_app/shared/component/button/custom_button.dart';
 import 'package:arabian_peaks_app/utils/colors.dart';
 import 'package:arabian_peaks_app/utils/custom_themes.dart';
-import 'package:arabian_peaks_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -32,10 +31,7 @@ class InternetConnectionScreen extends StatelessWidget {
             Center(
               child: Container(
                 decoration: BoxDecoration(
-                  border: Border.all(
-                    color: ColorResources.white,
-                    width: 6,
-                  ),
+                  border: Border.all(color: ColorResources.white, width: 6),
                   shape: BoxShape.circle,
                 ),
                 child: Padding(
@@ -44,7 +40,10 @@ class InternetConnectionScreen extends StatelessWidget {
                     'assets/svg/wifi-off.svg',
                     height: 100,
                     width: 100,
-                    color: Colors.white,
+                    colorFilter: const ColorFilter.mode(
+                      Colors.white,
+                      BlendMode.srcIn,
+                    ),
                   ),
                 ),
               ),
@@ -66,22 +65,27 @@ class InternetConnectionScreen extends StatelessWidget {
             ),
             Spacer(),
             Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 16,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 16),
               child: CustomButton(
                 onTap: () async {
                   // تحقق من الاتصال بالإنترنت
-                  ConnectivityResult result = await Connectivity().checkConnectivity();
+                  ConnectivityResult result =
+                      await Connectivity().checkConnectivity();
 
-                  if (result != ConnectivityResult.none) {
+                  if (result != ConnectivityResult.none && context.mounted) {
                     // إذا كان هناك اتصال، أغلق شاشة الاتصال المفقود
                     Navigator.of(context).pop();
                   } else {
                     // إذا كان لا يزال الاتصال مفقودًا، عرض رسالة أو ترك الشاشة مفتوحة
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('No internet connection. Please try again later.')),
-                    );
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            'No internet connection. Please try again later.',
+                          ),
+                        ),
+                      );
+                    }
                   }
                 },
                 title: '${getTranslated('try_again', context)}',

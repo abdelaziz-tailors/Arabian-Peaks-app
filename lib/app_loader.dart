@@ -1,9 +1,7 @@
 import 'dart:developer';
-
 import 'package:arabian_peaks_app/app.dart';
 import 'package:arabian_peaks_app/features/auth/screens/login_screen.dart';
 import 'package:arabian_peaks_app/features/home/widgets/bottom_nav_bar.dart';
-import 'package:arabian_peaks_app/features/onboarding/screens/get_started_screen.dart';
 import 'package:arabian_peaks_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:arabian_peaks_app/features/splash/splash_screen.dart';
 import 'package:arabian_peaks_app/main.dart';

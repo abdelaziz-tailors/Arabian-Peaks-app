@@ -37,10 +37,10 @@ class RecommendedBoats {
   String? description;
   String? arabicDescription;
   String? model;
-  int? passengersCapacity;
-  int? portId;
+  String? passengersCapacity;
+  String? portId;
   bool? isActive;
-  int? recommended;
+  String? recommended;
   int? bestBoat;
   String? boatShape;
   List<String>? photos;

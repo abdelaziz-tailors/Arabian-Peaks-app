@@ -32,11 +32,11 @@ class Data {
   String? title;
   String? arabicTitle;
   int? parentId;
-  int? isActive;
+  String? isActive;
   String? code;
   String? flag;
-  int? phoneLength;
-  int? phoneLengthWithZero;
+  String? phoneLength;
+  String? phoneLengthWithZero;
 
   Data(
       {this.id,

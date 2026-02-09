@@ -29,7 +29,7 @@ class Data {
   String? phone;
   String? image;
   String? registerOtp;
-  int? isActive;
+  String? isActive;
   String? createdAt;
   String? updatedAt;
   String? roleAtDepartment;

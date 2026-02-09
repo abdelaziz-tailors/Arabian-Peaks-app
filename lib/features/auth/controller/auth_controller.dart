@@ -400,16 +400,16 @@ class AuthController with ChangeNotifier {
           for (var country in _countriesModel!.data!)
             if (country.code != null &&
                 country.phoneLengthWithZero != null &&
-                country.phoneLengthWithZero! > 0)
-              country.code!: country.phoneLengthWithZero!,
+                int.parse(country.phoneLengthWithZero!) > 0)
+              country.code!: int.parse(country.phoneLengthWithZero!),
         };
 
         countryPhoneLengths = {
           for (var country in _countriesModel!.data!)
             if (country.code != null &&
                 country.phoneLength != null &&
-                country.phoneLength! > 0)
-              country.code!: country.phoneLength!,
+                int.parse(country.phoneLength!) > 0)
+              country.code!: int.parse(country.phoneLength!),
         };
 
         // If no valid countries are found, set a default

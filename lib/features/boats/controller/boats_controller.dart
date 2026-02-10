@@ -6,15 +6,12 @@ import '../domain/models/all_boat_model.dart';
 import '../domain/models/best_boats_model.dart';
 import '../domain/models/recommended_boats.dart';
 
-
 class BoatsController with ChangeNotifier {
   BoatsRepositoryInterface boatsRepositoryInterface;
 
   BoatsController({required this.boatsRepositoryInterface});
 
-
   // ---------------------------- Variables ---------------------------- //
-
 
   // ---------------------------- Setters ---------------------------- //
 
@@ -29,15 +26,15 @@ class BoatsController with ChangeNotifier {
   AllBoatModel? get allBoatModel => _allBoatModel;
   BestBoatsModel? get bestBoatsModel => _bestBoatsModel;
   RecommendedBoatsModel? get recommendedBoatsModel => _recommendedBoatsModel;
-// ---------------------------- Fetch Data Methods ---------------------------- //
-
+  // ---------------------------- Fetch Data Methods ---------------------------- //
 
   Future<void> fetchAllBoats() async {
     _isLoading = true;
     notifyListeners();
     ApiResponse apiResponse = await boatsRepositoryInterface.getAllBoats();
     _isLoading = false;
-    if (apiResponse.response != null && apiResponse.response!.statusCode == 200) {
+    if (apiResponse.response != null &&
+        apiResponse.response!.statusCode == 200) {
       _allBoatModel = AllBoatModel.fromJson(apiResponse.response!.data);
 
       notifyListeners();
@@ -52,7 +49,8 @@ class BoatsController with ChangeNotifier {
     notifyListeners();
     ApiResponse apiResponse = await boatsRepositoryInterface.getBestBoats();
     _isLoading = false;
-    if (apiResponse.response != null && apiResponse.response!.statusCode == 200) {
+    if (apiResponse.response != null &&
+        apiResponse.response!.statusCode == 200) {
       _bestBoatsModel = BestBoatsModel.fromJson(apiResponse.response!.data);
 
       notifyListeners();
@@ -61,13 +59,18 @@ class BoatsController with ChangeNotifier {
     }
     notifyListeners();
   }
+
   Future<void> fetchRecommendedBoats() async {
     _isLoading = true;
     notifyListeners();
-    ApiResponse apiResponse = await boatsRepositoryInterface.getRecommendedBoats();
+    ApiResponse apiResponse =
+        await boatsRepositoryInterface.getRecommendedBoats();
     _isLoading = false;
-    if (apiResponse.response != null && apiResponse.response!.statusCode == 200) {
-      _recommendedBoatsModel = RecommendedBoatsModel.fromJson(apiResponse.response!.data);
+    if (apiResponse.response != null &&
+        apiResponse.response!.statusCode == 200) {
+      _recommendedBoatsModel = RecommendedBoatsModel.fromJson(
+        apiResponse.response!.data,
+      );
 
       notifyListeners();
     } else {
@@ -75,6 +78,4 @@ class BoatsController with ChangeNotifier {
     }
     notifyListeners();
   }
-
-
 }

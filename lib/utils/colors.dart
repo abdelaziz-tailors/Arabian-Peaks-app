@@ -4,8 +4,11 @@ import '../themes/controllers/theme_controller.dart';
 
 class ColorResources {
   static Color getYellow(BuildContext context) {
-    return Provider.of<ThemeController>(context).darkTheme ? const Color(0xFF916129) :  const Color(0xFFFE961C);
+    return Provider.of<ThemeController>(context).darkTheme
+        ? const Color(0xFF916129)
+        : const Color(0xFFFE961C);
   }
+
   static const Color primaryColor = Color(0xff146AA1);
   static const Color gray = Color(0xff777777);
   static const Color gray2 = Color(0xffF5F5F5);
@@ -57,9 +60,9 @@ class ColorResources {
   static Color textColor = Color(0xff666B88);
   static Color text1Color = Color(0xff49464D);
   static Color backColor = Color(0xffFEF4EB);
-  static Color containargrayColor = Color(0xffF8F8F8);
-  static Color ConfirmedColor = Color(0xffE2FBF4);
-  static Color ConfirmedTextColor = Color(0xff18BA92);
-  static Color CanceledColor = Color(0xffFDE4E4);
-  static Color CanceledTextColor = Color(0xffF42829);
+  static Color containerGrayColor = Color(0xffF8F8F8);
+  static Color confirmedColor = Color(0xffE2FBF4);
+  static Color confirmedTextColor = Color(0xff18BA92);
+  static Color canceledColor = Color(0xffFDE4E4);
+  static Color canceledTextColor = Color(0xffF42829);
 }

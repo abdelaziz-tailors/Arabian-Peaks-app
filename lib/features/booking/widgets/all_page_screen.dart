@@ -105,13 +105,15 @@ class _AllPageScreenState extends State<AllPageScreen> {
                             location:
                                 '${products[index].locations?.title ?? ''} - ${products[index].boat?.port?.name ?? ''}',
                             acceptedPassengersCount:
-                                products[index].acceptedPassengersCount ?? 0,
+                                int.parse(products[index].acceptedPassengersCount ?? '0'),
                             rejectedPassengersCount:
-                                products[index].rejectedPassengersCount ?? 0,
-                            passengers: products[index].passengersCount ?? 0,
+                                int.parse(products[index].rejectedPassengersCount ?? '0'),
+                            passengers: int.parse(
+                              products[index].passengersCount ?? '0',
+                            ),
                             id: products[index].id ?? 0,
                           )
-                          :BookingItem(
+                          : BookingItem(
                             image: products![index].boat?.photos?[0] ?? '',
                             status: products[index].status ?? '',
                             title: products[index].boat?.name ?? '',
@@ -120,10 +122,12 @@ class _AllPageScreenState extends State<AllPageScreen> {
                             location:
                                 '${products[index].locations?.title ?? ''} - ${products[index].boat?.port?.name ?? ''}',
                             acceptedPassengersCount:
-                                products[index].acceptedPassengersCount ?? 0,
+                                int.parse(products[index].acceptedPassengersCount ?? '0'),
                             rejectedPassengersCount:
-                                products[index].rejectedPassengersCount ?? 0,
-                            passengers: products[index].passengersCount ?? 0,
+                                int.parse(products[index].rejectedPassengersCount ?? '0'),
+                            passengers: int.parse(
+                              products[index].passengersCount ?? '0',
+                            ),
                             id: products[index].id ?? 0,
                           );
                     },

@@ -230,26 +230,4 @@ class _ChangePasswordState extends State<ChangePassword> {
       ),
     );
   }
-
-  // Helper method to build each validation row
-  Widget _buildValidationRow(BuildContext context, String label, bool isValid) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
-      child: Row(
-        children: [
-          Icon(
-            isValid ? Icons.check_circle : Icons.cancel,
-            color: isValid ? ColorResources.primaryColor2700 : Colors.grey,
-            size: 20,
-          ),
-          const SizedBox(width: 8),
-          CustomText(
-            label,
-            color: isValid ? ColorResources.primaryColor2700 : Colors.grey,
-            fontSize: 14,
-          ),
-        ],
-      ),
-    );
-  }
 }

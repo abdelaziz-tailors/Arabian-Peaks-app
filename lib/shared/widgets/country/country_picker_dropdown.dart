@@ -2,7 +2,6 @@ import 'package:arabian_peaks_app/features/auth/controller/auth_controller.dart'
 import 'package:arabian_peaks_app/utils/colors.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -177,7 +176,7 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
     final controller = Provider.of<AuthController>(context, listen: false);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      String fullPhoneNumberFromBackend = '${widget.phoneNumber?.text ?? ''}';
+      String fullPhoneNumberFromBackend = widget.phoneNumber?.text ?? '';
 
       if (controller.selectedCode.isEmpty && controller.countries.isNotEmpty) {
         controller.setCountryByPhoneNumber(fullPhoneNumberFromBackend);

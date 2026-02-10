@@ -24,6 +24,7 @@ class GetMyProfileCompany {
     return data;
   }
 }
+
 class Data {
   int? id;
   String? name;
@@ -34,15 +35,16 @@ class Data {
   String? updatedAt;
   Country? country;
 
-  Data(
-      {this.id,
-        this.name,
-        this.description,
-        this.logo,
-        this.isActive,
-        this.createdAt,
-        this.updatedAt,
-        this.country});
+  Data({
+    this.id,
+    this.name,
+    this.description,
+    this.logo,
+    this.isActive,
+    this.createdAt,
+    this.updatedAt,
+    this.country,
+  });
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -53,11 +55,11 @@ class Data {
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     country =
-    json['country'] != null ? new Country.fromJson(json['country']) : null;
+        json['country'] != null ? Country.fromJson(json['country']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['name'] = name;
     data['description'] = description;
@@ -84,7 +86,7 @@ class Country {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['title'] = title;
     return data;

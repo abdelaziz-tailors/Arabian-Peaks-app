@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'dart:io';
 import 'package:arabian_peaks_app/features/profile/controller/profile_controller.dart';
 import 'package:arabian_peaks_app/utils/colors.dart';

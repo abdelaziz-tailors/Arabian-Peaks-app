@@ -13,12 +13,10 @@ void main() {
   late AuthRepository authRepository;
   late MockDioClient mockDioClient;
   late MockSharedPreferences mockPrefs;
-  late MockFirebaseMessaging mockFirebaseMessaging;
 
   setUp(() {
     mockDioClient = MockDioClient();
     mockPrefs = MockSharedPreferences();
-    mockFirebaseMessaging = MockFirebaseMessaging();
 
     authRepository = AuthRepository(
       dioClient: mockDioClient,
@@ -49,7 +47,9 @@ void main() {
         data: {'data': 'test data'},
         statusCode: 200,
       );
-      when(mockDioClient.get('supervisor/getAuthCategory')).thenAnswer((_) async => response);
+      when(
+        mockDioClient.get('supervisor/getAuthCategory'),
+      ).thenAnswer((_) async => response);
 
       final result = await authRepository.getData();
 
@@ -77,8 +77,12 @@ void main() {
         data: {'message': 'Account deleted'},
         statusCode: 200,
       );
-      when(mockDioClient.get('deleteAccount', queryParameters: anyNamed('queryParameters')))
-          .thenAnswer((_) async => response);
+      when(
+        mockDioClient.get(
+          'deleteAccount',
+          queryParameters: anyNamed('queryParameters'),
+        ),
+      ).thenAnswer((_) async => response);
 
       final result = await authRepository.deleteAccount();
 
@@ -106,10 +110,17 @@ void main() {
         data: {'token': 'abc123'},
         statusCode: 200,
       );
-      when(mockDioClient.post('login', queryParameters: anyNamed('queryParameters')))
-          .thenAnswer((_) async => response);
+      when(
+        mockDioClient.post(
+          'login',
+          queryParameters: anyNamed('queryParameters'),
+        ),
+      ).thenAnswer((_) async => response);
 
-      final result = await authRepository.login({'email': 'test@test.com', 'password': '123456'});
+      final result = await authRepository.login({
+        'email': 'test@test.com',
+        'password': '123456',
+      });
 
       expect(result.response?.data['token'], 'abc123');
       expect(result.error, isNull);
@@ -121,10 +132,17 @@ void main() {
         data: {'message': 'User registered'},
         statusCode: 200,
       );
-      when(mockDioClient.post('register', queryParameters: anyNamed('queryParameters')))
-          .thenAnswer((_) async => response);
+      when(
+        mockDioClient.post(
+          'register',
+          queryParameters: anyNamed('queryParameters'),
+        ),
+      ).thenAnswer((_) async => response);
 
-      final result = await authRepository.signUp({'email': 'newuser@test.com', 'password': '123456'});
+      final result = await authRepository.signUp({
+        'email': 'newuser@test.com',
+        'password': '123456',
+      });
 
       expect(result.response?.data['message'], 'User registered');
       expect(result.error, isNull);
@@ -136,10 +154,13 @@ void main() {
         data: {'message': 'Password reset link sent'},
         statusCode: 200,
       );
-      when(mockDioClient.post('forgetPassword', data: anyNamed('data')))
-          .thenAnswer((_) async => response);
+      when(
+        mockDioClient.post('forgetPassword', data: anyNamed('data')),
+      ).thenAnswer((_) async => response);
 
-      final result = await authRepository.forgetPassword({'email': 'test@test.com'});
+      final result = await authRepository.forgetPassword({
+        'email': 'test@test.com',
+      });
 
       expect(result.response?.data['message'], 'Password reset link sent');
       expect(result.error, isNull);
@@ -151,10 +172,13 @@ void main() {
         data: {'message': 'Password updated'},
         statusCode: 200,
       );
-      when(mockDioClient.post('updatePassword', data: anyNamed('data')))
-          .thenAnswer((_) async => response);
+      when(
+        mockDioClient.post('updatePassword', data: anyNamed('data')),
+      ).thenAnswer((_) async => response);
 
-      final result = await authRepository.updatePassword({'password': 'newpassword'});
+      final result = await authRepository.updatePassword({
+        'password': 'newpassword',
+      });
 
       expect(result.response?.data['message'], 'Password updated');
       expect(result.error, isNull);
@@ -166,8 +190,12 @@ void main() {
         data: {'message': 'OTP verified'},
         statusCode: 200,
       );
-      when(mockDioClient.post('verifyOtp', queryParameters: anyNamed('queryParameters')))
-          .thenAnswer((_) async => response);
+      when(
+        mockDioClient.post(
+          'verifyOtp',
+          queryParameters: anyNamed('queryParameters'),
+        ),
+      ).thenAnswer((_) async => response);
 
       final result = await authRepository.otp({'otp': '123456'});
 
@@ -181,10 +209,16 @@ void main() {
         data: {'message': 'Email verified'},
         statusCode: 200,
       );
-      when(mockDioClient.post('verifyEmail', queryParameters: anyNamed('queryParameters')))
-          .thenAnswer((_) async => response);
+      when(
+        mockDioClient.post(
+          'verifyEmail',
+          queryParameters: anyNamed('queryParameters'),
+        ),
+      ).thenAnswer((_) async => response);
 
-      final result = await authRepository.verifyEmail({'email': 'test@test.com'});
+      final result = await authRepository.verifyEmail({
+        'email': 'test@test.com',
+      });
 
       expect(result.response?.data['message'], 'Email verified');
       expect(result.error, isNull);
@@ -196,8 +230,9 @@ void main() {
         data: {'message': 'Token updated'},
         statusCode: 200,
       );
-      when(mockDioClient.post('tokenUri', data: anyNamed('data')))
-          .thenAnswer((_) async => response);
+      when(
+        mockDioClient.post('tokenUri', data: anyNamed('data')),
+      ).thenAnswer((_) async => response);
 
       final result = await authRepository.updateToken();
 

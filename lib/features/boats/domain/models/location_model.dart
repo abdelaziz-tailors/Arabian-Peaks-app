@@ -2,8 +2,8 @@ class Locations {
   int? id;
   String? title;
   String? arabicTitle;
-  int? parentId;
-  int? isActive;
+  String? parentId;
+  String? isActive;
 
   Locations(
       {this.id, this.title, this.arabicTitle, this.parentId, this.isActive});

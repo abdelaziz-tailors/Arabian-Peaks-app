@@ -71,7 +71,7 @@ class EmployeesController with ChangeNotifier {
     if (responseModel.response != null &&
         responseModel.response?.statusCode == 200) {
       _isDeleteEmployee = false;
-      if(responseModel.response?.data['status'] == 200){
+      if(responseModel.response?.data['status'] == 200 && context.mounted){
         Navigator.pop(context) ;
         ToastHelper.showSuccess('${responseModel.response?.data['message']}');
         getEmployeeInDepartment(context, departmentID: departmentID);

@@ -104,7 +104,7 @@ class _BookingScreenState extends State<BookingScreen>
       case 'completed':
         return ColorResources.completed;
       case 'confirmed':
-        return ColorResources.ConfirmedColor;
+        return ColorResources.confirmedColor;
       default:
         return const Color(0xffFBFCC5).withValues(alpha:0.5); // Default color
     }

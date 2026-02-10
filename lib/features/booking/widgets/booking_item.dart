@@ -323,9 +323,9 @@ class _BookingItemState extends State<BookingItem> {
       case "pending":
         return ColorResources.pending;
       case 'confirmed':
-        return ColorResources.ConfirmedColor;
+        return ColorResources.confirmedColor;
       case 'cancelled':
-        return ColorResources.CanceledColor;
+        return ColorResources.canceledColor;
       case 'completed':
         return ColorResources.completed;
       default:
@@ -632,7 +632,7 @@ class _CompanyBookingItemState extends State<CompanyBookingItem> {
 
                                       title:
                                           '${getTranslated("cancel", context)}',
-                                      color: ColorResources.CanceledTextColor,
+                                      color: ColorResources.canceledTextColor,
                                     ),
                                   ),
                                 ],
@@ -655,9 +655,9 @@ class _CompanyBookingItemState extends State<CompanyBookingItem> {
       case "pending":
         return ColorResources.pending;
       case 'confirmed':
-        return ColorResources.ConfirmedColor;
+        return ColorResources.confirmedColor;
       case 'cancelled':
-        return ColorResources.CanceledColor;
+        return ColorResources.canceledColor;
       case 'completed':
         return ColorResources.completed;
       default:

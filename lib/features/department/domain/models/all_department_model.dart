@@ -11,17 +11,17 @@ class AllDepartmentsModel {
     if (json['data'] != null) {
       allDepartments = <AllDepartments>[];
       json['data'].forEach((v) {
-        allDepartments!.add(new AllDepartments.fromJson(v));
+        allDepartments!.add(AllDepartments.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
-    data['message'] = this.message;
-    if (this.allDepartments != null) {
-      data['data'] = this.allDepartments!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    data['message'] = message;
+    if (allDepartments != null) {
+      data['data'] = allDepartments!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -36,14 +36,15 @@ class AllDepartments {
   int? employeesCount;
   Company? company;
 
-  AllDepartments(
-      {this.id,
-        this.name,
-        this.description,
-        this.createdAt,
-        this.updatedAt,
-        this.employeesCount,
-        this.company});
+  AllDepartments({
+    this.id,
+    this.name,
+    this.description,
+    this.createdAt,
+    this.updatedAt,
+    this.employeesCount,
+    this.company,
+  });
 
   AllDepartments.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -53,19 +54,19 @@ class AllDepartments {
     updatedAt = json['updatedAt'];
     employeesCount = json['employeesCount'];
     company =
-    json['company'] != null ? new Company.fromJson(json['company']) : null;
+        json['company'] != null ? Company.fromJson(json['company']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['description'] = this.description;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    data['employeesCount'] = this.employeesCount;
-    if (this.company != null) {
-      data['company'] = this.company!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['description'] = description;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    data['employeesCount'] = employeesCount;
+    if (company != null) {
+      data['company'] = company!.toJson();
     }
     return data;
   }
@@ -83,9 +84,9 @@ class Company {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
     return data;
   }
 }

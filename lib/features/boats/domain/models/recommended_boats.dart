@@ -41,7 +41,7 @@ class RecommendedBoats {
   String? portId;
   bool? isActive;
   String? recommended;
-  int? bestBoat;
+  String? bestBoat;
   String? boatShape;
   List<String>? photos;
   dynamic rating;
@@ -124,8 +124,8 @@ class Port {
   int? id;
   String? name;
   String? arabicName;
-  int? cityId;
-  int? isActive;
+  String? cityId;
+  String? isActive;
   String? createdAt;
   String? updatedAt;
 

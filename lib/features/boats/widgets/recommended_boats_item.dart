@@ -82,7 +82,7 @@ class RecommendedBoatsItem extends StatelessWidget {
                   ),
                 ),
                 errorWidget: (context, url, error) =>
-                    Image.asset('assets/images/3793096.jpg'),
+                    Icon(Icons.error),
                 height: 150,
                 width: 120,
                 fit: BoxFit.cover,

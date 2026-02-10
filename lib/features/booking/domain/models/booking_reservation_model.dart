@@ -32,20 +32,20 @@ class BookingReservationModel {
 class BookingReservation {
   int? id;
   String? code;
-  int? creatorId;
-  int? boatId;
+  String? creatorId;
+  String? boatId;
   String? startTime;
   String? endTime;
-  int? passengersCount;
-  int? locationId;
+  String? passengersCount;
+  String? locationId;
   String? status;
   String? cancelReason;
   String? createdAt;
   String? updatedAt;
   String? deletedAt;
-  int? acceptedPassengersCount;
-  int? pendingPassengersCount;
-  int? rejectedPassengersCount;
+  String? acceptedPassengersCount;
+  String? pendingPassengersCount;
+  String? rejectedPassengersCount;
   double? totalHours;
   Locations? locations;
   Boat? boat;
@@ -133,11 +133,11 @@ class Boat {
   String? description;
   String? arabicDescription;
   String? model;
-  int? passengersCapacity;
+  String? passengersCapacity;
   bool? isActive;
-  int? recommended;
-  int? bestBoat;
-  int? portId;
+  String? recommended;
+  String? bestBoat;
+  String? portId;
   String? boatShape;
   List<String>? photos;
   dynamic rating;
@@ -221,8 +221,8 @@ class Port {
   int? id;
   String? name;
   String? arabicName;
-  int? cityId;
-  int? isActive;
+  String? cityId;
+  String? isActive;
   String? createdAt;
   String? updatedAt;
 

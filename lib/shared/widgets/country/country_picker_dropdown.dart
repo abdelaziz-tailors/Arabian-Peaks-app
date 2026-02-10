@@ -102,7 +102,7 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
                                         : Colors.grey.shade300,
                                   ),
                                   color: isSelected
-                                      ? Colors.blue.withOpacity(0.1)
+                                      ? Colors.blue.withValues(alpha:0.1)
                                       : Colors.white,
                                 ),
                                 child: Row(
@@ -226,7 +226,7 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha:0.1),
               blurRadius: 18,
               spreadRadius: 0,
               offset: const Offset(0, 2),

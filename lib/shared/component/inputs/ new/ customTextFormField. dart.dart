@@ -116,7 +116,7 @@ class _CustomTextFormFiledState extends State<CustomTextFormFiled> {
                   borderRadius: BorderRadius.circular(12),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
+                      color: Colors.black.withValues(alpha:0.1),
                       offset: Offset(0, 4), // ظل من الأسفل
                       blurRadius: 4,
                       spreadRadius: 0,

@@ -329,7 +329,7 @@ class _BookingItemState extends State<BookingItem> {
       case 'completed':
         return ColorResources.completed;
       default:
-        return const Color(0xffFBFCC5).withOpacity(0.5); // Default color
+        return const Color(0xffFBFCC5).withValues(alpha:0.5); // Default color
     }
   }
 
@@ -661,7 +661,7 @@ class _CompanyBookingItemState extends State<CompanyBookingItem> {
       case 'completed':
         return ColorResources.completed;
       default:
-        return const Color(0xffFBFCC5).withOpacity(0.5); // Default color
+        return const Color(0xffFBFCC5).withValues(alpha:0.5); // Default color
     }
   }
 

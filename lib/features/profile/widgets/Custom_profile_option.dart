@@ -6,7 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import '../../../shared/widgets/arrow_back_widget.dart';
 
 class CustomProfileOption extends StatelessWidget {
-  CustomProfileOption(
+  const CustomProfileOption(
       {super.key,
       required this.title,
       this.ontap,
@@ -19,7 +19,7 @@ class CustomProfileOption extends StatelessWidget {
   final bool? showicon;
   final bool? showimgae;
 
-  void Function()? ontap;
+  final void Function()? ontap;
   @override
   Widget build(BuildContext context) {
     return GestureDetector(

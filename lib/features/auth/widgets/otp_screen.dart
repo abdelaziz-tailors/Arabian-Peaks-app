@@ -61,7 +61,7 @@ class _OtpScreenState extends State<OtpScreen> with TickerProviderStateMixin {
       decoration: BoxDecoration(
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withValues(alpha:0.1),
             offset: Offset(0, 3), // ظل من الأسفل
             blurRadius: 24,
             spreadRadius: 0,
@@ -156,7 +156,7 @@ class _OtpScreenState extends State<OtpScreen> with TickerProviderStateMixin {
                         decoration: BoxDecoration(
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.1),
+                              color: Colors.black.withValues(alpha:0.1),
                               offset: Offset(0, 3), // ظل من الأسفل
                               blurRadius: 24,
                               spreadRadius: 0,

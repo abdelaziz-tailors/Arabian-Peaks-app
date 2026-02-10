@@ -73,7 +73,7 @@ class ThemeShadow {
       BoxShadow(
         color: Provider.of<ThemeController>(context, listen: false).darkTheme
             ? Colors.black26
-            : Theme.of(context).primaryColor.withOpacity(.075),
+            : Theme.of(context).primaryColor.withValues(alpha:.075),
         blurRadius: 5,
         spreadRadius: 1,
         offset: const Offset(1, 1),

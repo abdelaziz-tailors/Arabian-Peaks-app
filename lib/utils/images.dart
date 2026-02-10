@@ -44,35 +44,33 @@ class Images {
   static const String capcityicon = "assets/svg/CapcityIcon.svg";
   static const String locationicon = "assets/svg/LocationIcon.svg";
   static const String searchicon = "assets/images/searchicon.png";
-  static const String notificationiconsvg = "assets/svg/NotificationsSettingIcon.svg";
+  static const String notificationiconsvg =
+      "assets/svg/NotificationsSettingIcon.svg";
   static const String hearticonsvg = "assets/svg/heart.svg";
   static const String accountstatementicon =
       "assets/svg/AccountStatementIcon.svg";
   static const String bookingicon = "assets/svg/BookingFinaceIcon.svg";
-  static const String paymentmethodsicon =
-      "assets/svg/paymentMethodIcon.svg";
+  static const String paymentmethodsicon = "assets/svg/paymentMethodIcon.svg";
   static const String bankaccounticon = "assets/svg/BankAccountIcon.svg";
   static const String ewalleticon = "assets/svg/EwalletIcon.svg";
   static const String smallusericon = "assets/svg/UserContactUs.svg";
-  static const String termsandconditionsimage =
-      "assets/svg/TermsImage.svg";
+  static const String termsandconditionsimage = "assets/svg/TermsImage.svg";
   static const String smallphoneicon = "assets/svg/PhoneContactUs.svg";
   static const String smallmessageicon = "assets/svg/EmailContactUs.svg";
   static const String filtericon = "assets/images/filterIcons.png";
   static const String homeIcon = "assets/svg/home-2.svg";
-  static const String Bestboat = "assets/images/bestboatsImage.png";
+  static const String bestBoat = "assets/images/bestboatsImage.png";
   static const String recommendedboat = "assets/svg/RecomendedBoat.svg";
   static const String editIcon = "assets/svg/Edit icon.svg";
   static const String calendar = "assets/svg/calendar.svg";
   static const String notificationIcon = "assets/images/notificationicon.png";
-  static const String wishlist_empty = "assets/images/wishlist_empty.png";
+  static const String wishlistEmpty = "assets/images/wishlist_empty.png";
   static const String idImage = "assets/svg/IdcardImage.svg";
   static const String nodata = "assets/images/not_found.png";
   static const String uploadICon = "assets/svg/UploadIcon.svg";
   static const String applanguageicon = "assets/svg/LangIcon.svg";
   static const String deleteaccounticon = "assets/svg/DelAccountIcon.svg";
-  static const String mangepasswordicon =
-      "assets/svg/MangePasswordIcon.svg";
+  static const String mangepasswordicon = "assets/svg/MangePasswordIcon.svg";
   static const String smallnotificationicon =
       "assets/svg/NotificationsSettingIcon.svg";
   static const String onboardingimage = "assets/images/OnboardingImage.png";
@@ -80,6 +78,4 @@ class Images {
   static const String binicon = "assets/svg/binIcon.svg";
   static const String editcompanyicon = "assets/svg/EditIcon.svg";
   static const String thankyouicon = "assets/svg/thankyouIcon.svg";
-
-
 }

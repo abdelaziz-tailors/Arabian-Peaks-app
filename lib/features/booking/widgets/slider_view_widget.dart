@@ -150,7 +150,7 @@ class _SliderViewWidgetState extends State<SliderViewWidget> {
       child: Container(
         padding: EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.45),
+          color: Colors.white.withValues(alpha:0.45),
           borderRadius: BorderRadius.circular(12),
         ),
         child: ArrowBackWidget(icon: asset, height: 22, width: 22),

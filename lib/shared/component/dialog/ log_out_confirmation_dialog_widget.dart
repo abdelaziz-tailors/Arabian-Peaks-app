@@ -60,7 +60,7 @@ class LogOutConfirmationDialogWidget extends StatelessWidget {
                             buttonRadius: 8,
                             title:'${getTranslated('no', context)}',
                             textColor: Colors.white,
-                            color: Theme.of(context).hintColor.withOpacity(.25),
+                            color: Theme.of(context).hintColor.withValues(alpha:.25),
                             onTap: () => Navigator.pop(context),
                           ),
                         ),

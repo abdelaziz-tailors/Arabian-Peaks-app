@@ -170,7 +170,7 @@ class CodePickerWidgetState extends State<CodePickerWidget> {
             direction: Axis.horizontal,
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              SizedBox(width: 25, child: Image.asset(widget.fromCountryList? Images.country : Images.callIcon, color: Theme.of(context).primaryColor.withOpacity(.6),)),
+              SizedBox(width: 25, child: Image.asset(widget.fromCountryList? Images.country : Images.callIcon, color: Theme.of(context).primaryColor.withValues(alpha:.6),)),
               SizedBox(width: widget.fromCountryList? Dimensions.paddingSizeDefault : Dimensions.paddingSizeExtraSmall),
               if (widget.showFlagMain != null
                   ? widget.showFlagMain!
@@ -273,7 +273,7 @@ class CodePickerWidgetState extends State<CodePickerWidget> {
 
   void showCodePickerWidgetDialog() async {
     final item = await showDialog(
-      barrierColor: widget.barrierColor ?? Colors.grey.withOpacity(0.5),
+      barrierColor: widget.barrierColor ?? Colors.grey.withValues(alpha:0.5),
       context: context,
       builder: (context) => Center(
         child: Dialog(

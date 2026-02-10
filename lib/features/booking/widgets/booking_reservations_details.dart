@@ -395,13 +395,13 @@ class _BookingReservationsDetailsState
       case 'upcoming':
         return ColorResources.upcoming;
       case 'ongoing':
-        return Colors.green.withOpacity(0.5);
+        return Colors.green.withValues(alpha: 0.5);
       case 'completed':
         return ColorResources.completed;
       case 'confirmed':
         return ColorResources.ConfirmedColor;
       default:
-        return const Color(0xffFBFCC5).withOpacity(0.5); // Default color
+        return const Color(0xffFBFCC5).withValues(alpha: 0.5); // Default color
     }
   }
 

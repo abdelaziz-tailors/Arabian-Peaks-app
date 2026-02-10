@@ -1,4 +1,4 @@
-library country_code_picker;
+library;
 
 // ignore: depend_on_referenced_packages
 import 'package:collection/collection.dart';
@@ -125,7 +125,7 @@ class CodePickerWidget extends StatefulWidget {
     List<Map<String, String>> jsonList = countryList;
 
     List<CountryCode> elements =
-    jsonList.map((json) => CountryCode.fromJson(json)).toList();
+        jsonList.map((json) => CountryCode.fromJson(json)).toList();
 
     if (comparator != null) {
       elements.sort(comparator);
@@ -133,13 +133,16 @@ class CodePickerWidget extends StatefulWidget {
 
     if (countryFilter != null && countryFilter!.isNotEmpty) {
       final uppercaseCustomList =
-      countryFilter!.map((criteria) => criteria.toUpperCase()).toList();
-      elements = elements
-          .where((criteria) =>
-      uppercaseCustomList.contains(criteria.code) ||
-          uppercaseCustomList.contains(criteria.name) ||
-          uppercaseCustomList.contains(criteria.dialCode))
-          .toList();
+          countryFilter!.map((criteria) => criteria.toUpperCase()).toList();
+      elements =
+          elements
+              .where(
+                (criteria) =>
+                    uppercaseCustomList.contains(criteria.code) ||
+                    uppercaseCustomList.contains(criteria.name) ||
+                    uppercaseCustomList.contains(criteria.dialCode),
+              )
+              .toList();
     }
 
     return CodePickerWidgetState(elements);
@@ -170,8 +173,19 @@ class CodePickerWidgetState extends State<CodePickerWidget> {
             direction: Axis.horizontal,
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              SizedBox(width: 25, child: Image.asset(widget.fromCountryList? Images.country : Images.callIcon, color: Theme.of(context).primaryColor.withValues(alpha:.6),)),
-              SizedBox(width: widget.fromCountryList? Dimensions.paddingSizeDefault : Dimensions.paddingSizeExtraSmall),
+              SizedBox(
+                width: 25,
+                child: Image.asset(
+                  widget.fromCountryList ? Images.country : Images.callIcon,
+                  color: Theme.of(context).primaryColor.withValues(alpha: .6),
+                ),
+              ),
+              SizedBox(
+                width:
+                    widget.fromCountryList
+                        ? Dimensions.paddingSizeDefault
+                        : Dimensions.paddingSizeExtraSmall,
+              ),
               if (widget.showFlagMain != null
                   ? widget.showFlagMain!
                   : widget.showFlag)
@@ -179,13 +193,15 @@ class CodePickerWidgetState extends State<CodePickerWidget> {
                   flex: widget.alignLeft ? 0 : 1,
                   fit: widget.alignLeft ? FlexFit.tight : FlexFit.loose,
                   child: Container(
-                    clipBehavior: widget.flagDecoration == null
-                        ? Clip.none
-                        : Clip.hardEdge,
+                    clipBehavior:
+                        widget.flagDecoration == null
+                            ? Clip.none
+                            : Clip.hardEdge,
                     decoration: widget.flagDecoration,
-                    margin: widget.alignLeft
-                        ? const EdgeInsets.only(right: 16.0, left: 8.0)
-                        : const EdgeInsets.only(right: 16.0),
+                    margin:
+                        widget.alignLeft
+                            ? const EdgeInsets.only(right: 16.0, left: 8.0)
+                            : const EdgeInsets.only(right: 16.0),
                     child: Image.asset(
                       selectedItem!.flagUri!,
                       package: 'country_code_picker',
@@ -200,13 +216,12 @@ class CodePickerWidgetState extends State<CodePickerWidget> {
                     widget.showOnlyCountryWhenClosed
                         ? selectedItem!.toCountryStringOnly()
                         : selectedItem.toString(),
-                    style: widget.textStyle ??
+                    style:
+                        widget.textStyle ??
                         Theme.of(context).textTheme.labelLarge,
                     overflow: widget.textOverflow,
                   ),
                 ),
-
-
             ],
           ),
         ),
@@ -230,13 +245,14 @@ class CodePickerWidgetState extends State<CodePickerWidget> {
     if (oldWidget.initialSelection != widget.initialSelection) {
       if (widget.initialSelection != null) {
         selectedItem = elements.firstWhere(
-                (criteria) =>
-            (criteria.code!.toUpperCase() ==
-                widget.initialSelection!.toUpperCase()) ||
-                (criteria.dialCode == widget.initialSelection) ||
-                (criteria.name!.toUpperCase() ==
-                    widget.initialSelection!.toUpperCase()),
-            orElse: () => elements[0]);
+          (criteria) =>
+              (criteria.code!.toUpperCase() ==
+                  widget.initialSelection!.toUpperCase()) ||
+              (criteria.dialCode == widget.initialSelection) ||
+              (criteria.name!.toUpperCase() ==
+                  widget.initialSelection!.toUpperCase()),
+          orElse: () => elements[0],
+        );
       } else {
         selectedItem = elements[0];
       }
@@ -250,36 +266,38 @@ class CodePickerWidgetState extends State<CodePickerWidget> {
 
     if (widget.initialSelection != null) {
       selectedItem = elements.firstWhere(
-              (item) =>
-          (item.code!.toUpperCase() ==
-              widget.initialSelection!.toUpperCase()) ||
-              (item.dialCode == widget.initialSelection) ||
-              (item.name!.toUpperCase() ==
-                  widget.initialSelection!.toUpperCase()),
-          orElse: () => elements[0]);
+        (item) =>
+            (item.code!.toUpperCase() ==
+                widget.initialSelection!.toUpperCase()) ||
+            (item.dialCode == widget.initialSelection) ||
+            (item.name!.toUpperCase() ==
+                widget.initialSelection!.toUpperCase()),
+        orElse: () => elements[0],
+      );
     } else {
       selectedItem = elements[0];
     }
 
-    favoriteElements = elements
-        .where((item) =>
-    widget.favorite.firstWhereOrNull((criteria) =>
-    item.code!.toUpperCase() == criteria.toUpperCase() ||
-        item.dialCode == criteria ||
-        item.name!.toUpperCase() == criteria.toUpperCase()) !=
-        null)
-        .toList();
+    favoriteElements =
+        elements
+            .where(
+              (item) =>
+                  widget.favorite.firstWhereOrNull(
+                    (criteria) =>
+                        item.code!.toUpperCase() == criteria.toUpperCase() ||
+                        item.dialCode == criteria ||
+                        item.name!.toUpperCase() == criteria.toUpperCase(),
+                  ) !=
+                  null,
+            )
+            .toList();
   }
 
   void showCodePickerWidgetDialog() async {
     final item = await showDialog(
-      barrierColor: widget.barrierColor ?? Colors.grey.withValues(alpha:0.5),
+      barrierColor: widget.barrierColor ?? Colors.grey.withValues(alpha: 0.5),
       context: context,
-      builder: (context) => Center(
-        child: Dialog(
-          child: Container(),
-        ),
-      ),
+      builder: (context) => Center(child: Dialog(child: Container())),
     );
 
     if (item != null) {

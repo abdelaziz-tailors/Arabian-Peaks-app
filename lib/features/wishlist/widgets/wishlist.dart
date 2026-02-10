@@ -143,7 +143,7 @@ class _WishlistState extends State<Wishlist> {
                     fit: BoxFit.cover,
                     imageUrl: widget.image,
                     errorWidget: (context, url, error) =>
-                        Image.asset('assets/images/placeholder.png'),
+                        Icon(Icons.error),
                   ),
                 ),
               ),

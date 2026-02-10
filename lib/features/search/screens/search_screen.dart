@@ -10,7 +10,8 @@ import 'package:provider/provider.dart';
 import '../../../localization/language_constrants.dart';
 import '../../../shared/component/appbars/ custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
-import '../../../shared/widgets/no_data_found_screen.dart' show NoDataFoundScreen;
+import '../../../shared/widgets/no_data_found_screen.dart'
+    show NoDataFoundScreen;
 import '../../../utils/custom_themes.dart';
 import '../../boats/domain/models/all_boat_model.dart';
 import '../../boats/screens/all_boat.dart';
@@ -45,19 +46,23 @@ class _SearchScreenState extends State<SearchScreen> {
     locationController.dispose();
     locationIdController.dispose();
   }
+
   @override
   Widget build(BuildContext context) {
-    final searchViewModel = Provider.of<SearchResultsController>(context,listen: false);
+    final searchViewModel = Provider.of<SearchResultsController>(
+      context,
+      listen: false,
+    );
 
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
       },
       child: Scaffold(
-        appBar:  CustomAppBar(
+        appBar: CustomAppBar(
           showIcon: true,
           title: '${getTranslated('search', context)}',
-          onBackPress: (){
+          onBackPress: () {
             Navigator.pop(context);
             searchViewModel.fetchSearchResults(context);
           },
@@ -66,8 +71,10 @@ class _SearchScreenState extends State<SearchScreen> {
           backgroundColor: ColorResources.primaryColor2700,
           color: Colors.white,
           onRefresh: () async {
-            await  Provider.of<SearchResultsController>(context, listen: false).fetchSearchResults(context);
-
+            await Provider.of<SearchResultsController>(
+              context,
+              listen: false,
+            ).fetchSearchResults(context);
           },
           child: Padding(
             padding: const EdgeInsets.all(16.0),
@@ -108,13 +115,20 @@ class _SearchScreenState extends State<SearchScreen> {
                           builder: (context) {
                             return Padding(
                               padding: EdgeInsets.only(
-                                bottom: MediaQuery.of(context).viewInsets.bottom, // لتحريك `bottomSheet` عند ظهور الكيبورد
+                                bottom:
+                                    MediaQuery.of(context)
+                                        .viewInsets
+                                        .bottom, // لتحريك `bottomSheet` عند ظهور الكيبورد
                               ),
                               child: DraggableScrollableSheet(
                                 expand: false,
                                 maxChildSize: 0.9,
                                 initialChildSize: 0.50,
-                                builder: (_, controller) => _buildFilterUI(controller, searchViewModel),
+                                builder:
+                                    (_, controller) => _buildFilterUI(
+                                      controller,
+                                      searchViewModel,
+                                    ),
                               ),
                             );
                           },
@@ -122,22 +136,22 @@ class _SearchScreenState extends State<SearchScreen> {
                       },
                       child: Container(
                         padding: EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 18
+                          horizontal: 16,
+                          vertical: 18,
                         ),
                         decoration: BoxDecoration(
-                          color:Colors.white,
+                          color: Colors.white,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: SvgPicture.asset(
-                            'assets/svg/candle.svg'),
+                        child: SvgPicture.asset('assets/svg/candle.svg'),
                       ),
                     ),
                   ],
                 ),
                 Visibility(
-                    visible: searchController.text.isNotEmpty,
-                    child: const SizedBox(height: 12)),
+                  visible: searchController.text.isNotEmpty,
+                  child: const SizedBox(height: 12),
+                ),
                 Visibility(
                   visible: searchController.text.isNotEmpty,
                   child: Row(
@@ -145,25 +159,37 @@ class _SearchScreenState extends State<SearchScreen> {
                       Text(
                         '${getTranslated('results_for', context)} ‘${searchController.text}’',
                         style: TextStyles().getTitleStyle(fontSize: 16),
-                      ) ,
+                      ),
                       Spacer(),
-                       Text(
-                        '${searchViewModel.allBoatModel?.data?.length??'0'}',
-                         style: TextStyles().getTitleStyle(fontSize: 16).copyWith(
-                           color: ColorResources.primaryColor2700
-                         ),
-                      )
+                      Text(
+                        '${searchViewModel.allBoatModel?.data?.length ?? '0'}',
+                        style: TextStyles()
+                            .getTitleStyle(fontSize: 16)
+                            .copyWith(color: ColorResources.primaryColor2700),
+                      ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 16),
                 Expanded(
-                  child: context.watch<SearchResultsController>().isLoading ? Center(child: CircularProgressIndicator(color: ColorResources.primaryColor2700),) :
-                  searchViewModel.allBoatModel == null ? SizedBox() : searchViewModel.allBoatModel!.data!.isEmpty ?  SingleChildScrollView(
-                   child: NoDataFoundScreen(
-                     text: '${getTranslated('no_data_found', context)}',
-                     desc: '',),
-                 ) : const AllBoat(),
+                  child:
+                      context.watch<SearchResultsController>().isLoading
+                          ? Center(
+                            child: CircularProgressIndicator(
+                              color: ColorResources.primaryColor2700,
+                            ),
+                          )
+                          : searchViewModel.allBoatModel == null
+                          ? SizedBox()
+                          : searchViewModel.allBoatModel!.data!.isEmpty
+                          ? SingleChildScrollView(
+                            child: NoDataFoundScreen(
+                              text:
+                                  '${getTranslated('no_data_found', context)}',
+                              desc: '',
+                            ),
+                          )
+                          : const AllBoat(),
                 ),
               ],
             ),
@@ -173,28 +199,27 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  Widget _buildFilterUI(ScrollController controller, SearchResultsController viewmodel) {
+  Widget _buildFilterUI(
+    ScrollController controller,
+    SearchResultsController viewmodel,
+  ) {
     return Padding(
       padding: const EdgeInsets.all(16.0),
       child: ListView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         children: [
-          SizedBox(
-            height: 12,
-          ),
+          SizedBox(height: 12),
           Center(
             child: Container(
               width: 70,
               height: 4,
               decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  color: ColorResources.primaryColor2700
+                borderRadius: BorderRadius.circular(12),
+                color: ColorResources.primaryColor2700,
               ),
             ),
           ),
-          SizedBox(
-            height: 12,
-          ),
+          SizedBox(height: 12),
           Row(
             children: [
               Container(),
@@ -210,11 +235,11 @@ class _SearchScreenState extends State<SearchScreen> {
                 onTap: () {
                   Navigator.pop(context);
                 },
-                child:Container(
+                child: Container(
                   padding: EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      color: Colors.white
+                    borderRadius: BorderRadius.circular(12),
+                    color: Colors.white,
                   ),
                   child: SvgPicture.asset('assets/svg/CloseIcon.svg'),
                 ),
@@ -230,7 +255,7 @@ class _SearchScreenState extends State<SearchScreen> {
               Text(
                 "${getTranslated('capacity', context)}",
                 style: TextStyles().getSupTitleStyle(fontSize: 16),
-              )
+              ),
             ],
           ),
           SizedBox(height: 8),
@@ -247,7 +272,7 @@ class _SearchScreenState extends State<SearchScreen> {
               Text(
                 "${getTranslated('location', context)}",
                 style: TextStyles().getSupTitleStyle(fontSize: 16),
-              )
+              ),
             ],
           ),
           SizedBox(height: 8),
@@ -256,8 +281,17 @@ class _SearchScreenState extends State<SearchScreen> {
             controller: locationController,
             borderColor: Colors.transparent,
             readOnly: true,
-            onTap: (){
-              Navigator.push(context,  MaterialPageRoute(builder: (context) => RegionsScreen(controller: locationController,regionsId: locationIdController,)));
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder:
+                      (context) => RegionsScreen(
+                        controller: locationController,
+                        regionsId: locationIdController,
+                      ),
+                ),
+              );
             },
           ),
           SizedBox(height: 24),
@@ -276,14 +310,18 @@ class _SearchScreenState extends State<SearchScreen> {
                   textColor: ColorResources.primaryColor2700,
                 ),
               ),
-              SizedBox(width: 12,),
+              SizedBox(width: 12),
               Expanded(
                 child: CustomButton(
                   onTap: () {
                     viewmodel.fetchSearchResults(
                       context,
                       name: searchController.text,
-                      location: Provider.of<CompanyController>(context,listen: false ).regionId,
+                      location:
+                          Provider.of<CompanyController>(
+                            context,
+                            listen: false,
+                          ).regionId,
                       passengersCapacity: capacityController.text,
                     );
                     Navigator.pop(context);
@@ -292,9 +330,9 @@ class _SearchScreenState extends State<SearchScreen> {
                   textColor: Colors.white,
                   color: ColorResources.primaryColor2700,
                 ),
-              )
+              ),
             ],
-          )
+          ),
         ],
       ),
     );
@@ -324,122 +362,127 @@ class _BoatItemState extends State<BoatItem> {
       _isFav = !_isFav; // Toggle favorite state
     });
 
-
     Navigator.pop(context);
-
-
   }
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-      },
-      child:  Container(
-          padding: EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            color: Colors.white,
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: CachedNetworkImage(
-                  imageUrl: widget.boat.photos!.isNotEmpty
-                      ? widget.boat.photos!.first
-                      : 'assets/images/placeholder.png',
-                  errorWidget: (context, url, error) =>
-                      Image.asset('assets/images/3793096.jpg'),
-                  height: 120,
-                  width: 120,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              SizedBox(width: 8),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.49,
-                    child: Text(
-                      widget.boat.name??'',
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyles()
-                          .getTitleStyle(fontSize: 16)
-                          .copyWith(color: ColorResources.primaryColor2700),
-                    ),
-                  ),
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.48,
-                    child: Row(
-                      spacing: 4,
-                      children: [
-                        Text(widget.boat.boatShape??'',
-                            style: TextStyles().getTitleStyle().copyWith(
-                                 fontWeight: FontWeight.w300)),
-                        Container(
-                          width: 4,
-                          height: 4,
-                          decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: ColorResources.primaryColor2700
-                          ),
-                        ),
-                        Flexible(
-                          child: Text(
-                              overflow: TextOverflow.ellipsis,
-                              '${widget.boat.passengersCapacity??''} ${getTranslated("passenger", context)}',
-                              style: TextStyles().getTitleStyle().copyWith(
-                                   fontWeight: FontWeight.w300)),
-                        ),
-
-                      ],
-                    ),
-                  ),
-                  Text('${widget.boat.locations!.isNotEmpty?
-                  widget.boat.locations![0].title : ''}',
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyles().getTitleStyle().copyWith(
-                           fontWeight: FontWeight.w300)),
-                  SizedBox(height: 12),
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.48,
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: CustomButton(
-                            onTap: () {
-                            },
-                            fontSize: 15,
-                            title: '${getTranslated("reserve_now", context)}',
-                            color: ColorResources.primaryColor2700,
-                            buttonRadius: 12,
-                          ),
-                        ),
-                        SizedBox(width: 8),
-                        GestureDetector(
-                          onTap: _toggleFavorite,
-                          child: _isFav
-                              ? SvgPicture.asset(
-                              'assets/svg_icon/fav.svg') // Filled heart
-                              : SvgPicture.asset(
-                            height: 22,
-                            width: 22,
-                            Images.hearticonsvg, // Empty heart
-                            color: Colors.black,
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
-                ],
-              )
-            ],
-          ),
+      onTap: () {},
+      child: Container(
+        padding: EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: Colors.white,
         ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: CachedNetworkImage(
+                imageUrl:
+                    widget.boat.photos!.isNotEmpty
+                        ? widget.boat.photos!.first
+                        : 'assets/images/placeholder.webp',
+                errorWidget:
+                    (context, url, error) =>
+                        Icon(Icons.error),
+                height: 120,
+                width: 120,
+                fit: BoxFit.cover,
+              ),
+            ),
+            SizedBox(width: 8),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.49,
+                  child: Text(
+                    widget.boat.name ?? '',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyles()
+                        .getTitleStyle(fontSize: 16)
+                        .copyWith(color: ColorResources.primaryColor2700),
+                  ),
+                ),
+                SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.48,
+                  child: Row(
+                    spacing: 4,
+                    children: [
+                      Text(
+                        widget.boat.boatShape ?? '',
+                        style: TextStyles().getTitleStyle().copyWith(
+                          fontWeight: FontWeight.w300,
+                        ),
+                      ),
+                      Container(
+                        width: 4,
+                        height: 4,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: ColorResources.primaryColor2700,
+                        ),
+                      ),
+                      Flexible(
+                        child: Text(
+                          overflow: TextOverflow.ellipsis,
+                          '${widget.boat.passengersCapacity ?? ''} ${getTranslated("passenger", context)}',
+                          style: TextStyles().getTitleStyle().copyWith(
+                            fontWeight: FontWeight.w300,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Text(
+                  '${widget.boat.locations!.isNotEmpty ? widget.boat.locations![0].title : ''}',
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyles().getTitleStyle().copyWith(
+                    fontWeight: FontWeight.w300,
+                  ),
+                ),
+                SizedBox(height: 12),
+                SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.48,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: CustomButton(
+                          onTap: () {},
+                          fontSize: 15,
+                          title: '${getTranslated("reserve_now", context)}',
+                          color: ColorResources.primaryColor2700,
+                          buttonRadius: 12,
+                        ),
+                      ),
+                      SizedBox(width: 8),
+                      GestureDetector(
+                        onTap: _toggleFavorite,
+                        child:
+                            _isFav
+                                ? SvgPicture.asset(
+                                  'assets/svg_icon/fav.svg',
+                                ) // Filled heart
+                                : SvgPicture.asset(
+                                  height: 22,
+                                  width: 22,
+                                  Images.hearticonsvg, // Empty heart
+                                  color: Colors.black,
+                                ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

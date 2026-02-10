@@ -29,7 +29,7 @@ class GetBoatDetails {
   String? name;
   String? description;
   String? model;
-  int? passengersCapacity;
+  String? passengersCapacity;
   List<Locations>? locations;
   String? boatShape;
   List<String>? photos;

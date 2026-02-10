@@ -34,11 +34,11 @@ class Data {
   String? description;
   String? arabicDescription;
   String? model;
-  int? passengersCapacity;
+  String? passengersCapacity;
   bool? isActive;
-  int? recommended;
-  int? bestBoat;
-  int? portId;
+  String? recommended;
+  String? bestBoat;
+  String? portId;
   String? boatShape;
   List<String>? photos;
   dynamic rating;
@@ -121,8 +121,8 @@ class Port {
   int? id;
   String? name;
   String? arabicName;
-  int? cityId;
-  int? isActive;
+  String? cityId;
+  String? isActive;
   String? createdAt;
   String? updatedAt;
 
@@ -162,8 +162,8 @@ class Locations {
   int? id;
   String? title;
   String? arabicTitle;
-  int? parentId;
-  int? isActive;
+  String? parentId;
+  String? isActive;
 
   Locations(
       {this.id, this.title, this.arabicTitle, this.parentId, this.isActive});

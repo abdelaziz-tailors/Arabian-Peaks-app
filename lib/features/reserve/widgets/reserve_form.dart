@@ -342,7 +342,7 @@ void _showCountryPicker(
                               );
                             },
                           )
-                          : const SizedBox(),
+                          : const SizedBox(width: double.infinity),
                 ),
               ],
             ),

@@ -1,5 +1,8 @@
 import 'dart:io';
+import 'package:arabian_peaks_app/main.dart';
+import 'package:arabian_peaks_app/utils/fixed_variables.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter_alice/alice.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart' show PrettyDioLogger;
@@ -39,10 +42,13 @@ class DioClient {
         AppConstants.dioLang:
             countryCode == 'US' ? 'en' : countryCode!.toLowerCase(),
       };
-
+    final alice = Alice(navigatorKey: navigatorKey);
     dio!.interceptors.add(
       PrettyDioLogger(requestHeader: true, requestBody: true),
     );
+    if (!FixedVariables.isProduction) {
+      dio!.interceptors.add(alice.getDioInterceptor());
+    }
   }
 
   void updateHeader(String? token, String? countryCode) {

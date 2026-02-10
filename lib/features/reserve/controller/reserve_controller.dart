@@ -54,15 +54,15 @@ class ReserveController with ChangeNotifier {
     try {
       final response = await repositoryInterface.fetchRegions(boatId);
       if (response.response != null && response.response?.statusCode == 200) {
-        _isLoading = false;
         _regionsModel = RegionsModel.fromJson(response.response!.data);
+        _isLoading = false;
       }else{
         ApiChecker.checkApi(response);
       }
     } catch (e) {
       _isLoading = false;
-      notifyListeners();
     }
+    notifyListeners();
   }
 
   set selectedCountry(String? value) {

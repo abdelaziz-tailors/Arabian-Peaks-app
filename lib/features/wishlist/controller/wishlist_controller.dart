@@ -46,14 +46,13 @@ WishlistModel? get wishlistModel => _wishlistModel;
     if (response.response != null && response.response?.statusCode == 200) {
       if (response.response!.data['status'] == 201) {
         showCustomSnackBar('${response.response!.data['message']}', context);
-        getWishList();
         Provider.of<BoatsController>(context,listen: false).fetchAllBoats();
         Provider.of<BoatsController>(context,listen: false).fetchBestBoats();
         Provider.of<BoatsController>(context,listen: false).fetchRecommendedBoats();
 
       }else if(response.response!.data['status'] == 204){
         showCustomSnackBar('${response.response!.data['message']}',isError: true, context);
-        getWishList();
+
         Provider.of<BoatsController>(context,listen: false).fetchAllBoats();
         Provider.of<BoatsController>(context,listen: false).fetchBestBoats();
         Provider.of<BoatsController>(context,listen: false).fetchRecommendedBoats();
@@ -61,6 +60,7 @@ WishlistModel? get wishlistModel => _wishlistModel;
       }else{
         ApiChecker.checkApi(response);
       }
+      getWishList();
     } else {
      boat.isFavourite = previousState;
       notifyListeners();

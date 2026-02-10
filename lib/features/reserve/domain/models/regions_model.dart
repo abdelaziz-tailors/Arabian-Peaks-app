@@ -33,24 +33,51 @@ class Data {
   String? arabicTitle;
   int? parentId;
   int? isActive;
+  String? code;
+  String? flag;
+  int? phoneLength;
+  int? phoneLengthWithZero;
 
-  Data({this.id, this.title, this.arabicTitle, this.parentId, this.isActive});
+  Data({
+    this.id,
+    this.title,
+    this.arabicTitle,
+    this.parentId,
+    this.isActive,
+    this.code,
+    this.flag,
+    this.phoneLength,
+    this.phoneLengthWithZero,
+  });
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     title = json['title'];
     arabicTitle = json['arabicTitle'];
-    parentId = json['parentId'];
-    isActive = json['isActive'];
+
+    // SAFELY parse string → int
+    parentId = int.tryParse(json['parentId']?.toString() ?? '');
+    isActive = int.tryParse(json['isActive']?.toString() ?? '');
+
+    code = json['code'];
+    flag = json['flag'];
+
+    phoneLength = int.tryParse(json['phoneLength']?.toString() ?? '');
+    phoneLengthWithZero =
+        int.tryParse(json['phoneLengthWithZero']?.toString() ?? '');
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['title'] = this.title;
-    data['arabicTitle'] = this.arabicTitle;
-    data['parentId'] = this.parentId;
-    data['isActive'] = this.isActive;
-    return data;
+    return {
+      'id': id,
+      'title': title,
+      'arabicTitle': arabicTitle,
+      'parentId': parentId,
+      'isActive': isActive,
+      'code': code,
+      'flag': flag,
+      'phoneLength': phoneLength,
+      'phoneLengthWithZero': phoneLengthWithZero,
+    };
   }
 }

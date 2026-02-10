@@ -47,6 +47,8 @@ dependencies:
   pretty_dio_logger: ^1.4.0
   http: ^1.6.0
   intl: ^0.20.2
+  flutter_alice: ^2.0.1
+  overlay_support: ^2.1.0
 
 dev_dependencies:
   flutter_test:

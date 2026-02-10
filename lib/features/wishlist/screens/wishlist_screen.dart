@@ -12,7 +12,6 @@ import '../../../shared/widgets/no_data_found_screen.dart';
 import '../../boat_details/screens/boat_details_screen.dart';
 import '../../reserve/screens/reserve_screen.dart';
 
-
 class WishlistScreen extends StatefulWidget {
   const WishlistScreen({super.key});
 
@@ -33,120 +32,170 @@ class _WishlistScreenState extends State<WishlistScreen> {
   Widget build(BuildContext context) {
     final load = context.watch<WishlistController>().isLoading;
     return Scaffold(
-        appBar:  CustomAppBar(
-          title: '${getTranslated('wishlist', context)}',
-        ),
-        body: RefreshIndicator(
-          backgroundColor: ColorResources.primaryColor2700,
-          color: Colors.white,
-          onRefresh: () async {
-            await Provider.of<WishlistController>(context, listen: false).getWishList();
-          },
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            child: Skeletonizer(
-              enabled: load,
-              child: Consumer<WishlistController>(builder: (context, viewModel, child) {
+      appBar: CustomAppBar(title: '${getTranslated('wishlist', context)}'),
+      body: RefreshIndicator(
+        backgroundColor: ColorResources.primaryColor2700,
+        color: Colors.white,
+        onRefresh: () async {
+          await Provider.of<WishlistController>(
+            context,
+            listen: false,
+          ).getWishList();
+        },
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Skeletonizer(
+            enabled: load,
+            child: Consumer<WishlistController>(
+              builder: (context, viewModel, child) {
                 final products = viewModel.wishlistModel?.data;
                 return Padding(
                   padding: EdgeInsets.symmetric(horizontal: 12.0),
-                  child: products != null
-                      ? products.isNotEmpty ?
-                  ListView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: products.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      return Wishlist(
-                        fav: products[index].isFavourite!,
-                        ontap:  () {
-                          Navigator.push(
-                            context,
-                            PageRouteBuilder(
-                              pageBuilder: (context, animation, secondaryAnimation) {
-                                return BoatDetailsScreen(id:  products[index].id??0, isBooking: false,);
-                              },
-                              transitionsBuilder:
-                                  (context, animation, secondaryAnimation, child) {
-                                const begin = 1.2;
-                                const end = 1.0;
-                                const curve = Curves.fastEaseInToSlowEaseOut;
-                                var tween = Tween(begin: begin, end: end)
-                                    .chain(CurveTween(curve: curve));
-                                var scaleAnimation = animation.drive(tween);
+                  child:
+                      products != null
+                          ? products.isNotEmpty
+                              ? ListView.builder(
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: products.length,
+                                itemBuilder: (BuildContext context, int index) {
+                                  return Wishlist(
+                                    fav: products[index].isFavourite!,
+                                    ontap: () {
+                                      Navigator.push(
+                                        context,
+                                        PageRouteBuilder(
+                                          pageBuilder: (
+                                            context,
+                                            animation,
+                                            secondaryAnimation,
+                                          ) {
+                                            return BoatDetailsScreen(
+                                              id: products[index].id ?? 0,
+                                              isBooking: false,
+                                            );
+                                          },
+                                          transitionsBuilder: (
+                                            context,
+                                            animation,
+                                            secondaryAnimation,
+                                            child,
+                                          ) {
+                                            const begin = 1.2;
+                                            const end = 1.0;
+                                            const curve =
+                                                Curves.fastEaseInToSlowEaseOut;
+                                            var tween = Tween(
+                                              begin: begin,
+                                              end: end,
+                                            ).chain(CurveTween(curve: curve));
+                                            var scaleAnimation = animation
+                                                .drive(tween);
 
-                                return ScaleTransition(scale: scaleAnimation, child: child);
-                              },
-                            ),
-                          );
+                                            return ScaleTransition(
+                                              scale: scaleAnimation,
+                                              child: child,
+                                            );
+                                          },
+                                        ),
+                                      );
+                                    },
+                                    reserveTap: () {
+                                      Navigator.push(
+                                        context,
+                                        PageRouteBuilder(
+                                          pageBuilder: (
+                                            context,
+                                            animation,
+                                            secondaryAnimation,
+                                          ) {
+                                            return ReserveScreen(
+                                              isUpdate: false,
 
-                        },
-                        reserveTap: () {
-                          Navigator.push(context, PageRouteBuilder(
-                              pageBuilder: (context, animation, secondaryAnimation) {
-                                return ReserveScreen(
-                                  isUpdate: false,
+                                              boatName:
+                                                  products[index].name ?? '',
+                                              id: "${products[index].id}",
+                                              boatId: "${products[index].id}",
+                                              checkIn: '',
+                                              checkOut: '',
+                                              hours: '',
+                                              passengers: '',
+                                              location: '',
+                                              port:
+                                                  products[index].port?.name ??
+                                                  '',
+                                            );
+                                          },
+                                          transitionsBuilder: (
+                                            context,
+                                            animation,
+                                            secondaryAnimation,
+                                            child,
+                                          ) {
+                                            const begin = 1.2;
+                                            const end = 1.0;
+                                            const curve =
+                                                Curves.fastEaseInToSlowEaseOut;
+                                            var tween = Tween(
+                                              begin: begin,
+                                              end: end,
+                                            ).chain(CurveTween(curve: curve));
+                                            var scaleAnimation = animation
+                                                .drive(tween);
 
-                                  boatName: products[index].name??'',
-                                  id: "${products[index].id}",
-                                  boatId: "${products[index].id}",
-                                  checkIn:'',
-                                  checkOut: '',
-                                  hours: '',
-                                  passengers: '',
-                                  location: '',
-                                  port: products[index].port?.name??'',
-                                );
-                              },
-                              transitionsBuilder:
-                                  (context, animation, secondaryAnimation, child) {
-                                const begin = 1.2;
-                                const end = 1.0;
-                                const curve = Curves.fastEaseInToSlowEaseOut;
-                                var tween = Tween(begin: begin, end: end)
-                                    .chain(CurveTween(curve: curve));
-                                var scaleAnimation = animation.drive(tween);
-
-                                return ScaleTransition(scale: scaleAnimation, child: child);
-                              }
-                          ));
-                        },
-                        reservationId: products[index].id!,
-                        title: products[index].name!,
-                        image: products[index].photos![0],
-                        subtitle: products[index].boatShape!,
-                        noOfPassenger: products[index].passengersCapacity!,
-                        location: products[index].locations![0].title!,
-                        data: products[index],
-                        port: products[index].port!.name!,
-                      );
-                    },
-                  )
-                      :  Center(
-                    child: NoDataFoundScreen(
-                      text: '${getTranslated('no_favorites', context)}',
-                      desc: '${getTranslated('no_favorites_message', context)}',
-                      icon: 'assets/svg/wishlist_empty.svg',
-                    ),
-                  ):
-                  ListView.separated(
-                    physics: const BouncingScrollPhysics(),
-                    shrinkWrap: true,
-                    itemCount: 3,
-                    itemBuilder: (BuildContext context, int index) {
-                      return _buildShimmerEffect();
-                    }, separatorBuilder: (BuildContext context, int index) {
-                    return SizedBox(height: 12,);
-                  },
-                  ),
+                                            return ScaleTransition(
+                                              scale: scaleAnimation,
+                                              child: child,
+                                            );
+                                          },
+                                        ),
+                                      );
+                                    },
+                                    reservationId: products[index].id!,
+                                    title: products[index].name!,
+                                    image: products[index].photos![0],
+                                    subtitle: products[index].boatShape!,
+                                    noOfPassenger: int.parse(
+                                      products[index].passengersCapacity!,
+                                    ),
+                                    location:
+                                        products[index].locations![0].title!,
+                                    data: products[index],
+                                    port: products[index].port!.name!,
+                                  );
+                                },
+                              )
+                              : Center(
+                                child: NoDataFoundScreen(
+                                  text:
+                                      '${getTranslated('no_favorites', context)}',
+                                  desc:
+                                      '${getTranslated('no_favorites_message', context)}',
+                                  icon: 'assets/svg/wishlist_empty.svg',
+                                ),
+                              )
+                          : ListView.separated(
+                            physics: const BouncingScrollPhysics(),
+                            shrinkWrap: true,
+                            itemCount: 3,
+                            itemBuilder: (BuildContext context, int index) {
+                              return _buildShimmerEffect();
+                            },
+                            separatorBuilder: (
+                              BuildContext context,
+                              int index,
+                            ) {
+                              return SizedBox(height: 12);
+                            },
+                          ),
                 );
-              }),
+              },
             ),
           ),
-        )
+        ),
+      ),
     );
   }
-
 
   Widget _buildShimmerEffect() {
     return Shimmer.fromColors(
@@ -163,10 +212,7 @@ class _WishlistScreenState extends State<WishlistScreen> {
               Expanded(
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                  child: Container(
-                    height: 100,
-                    color: Colors.white,
-                  ),
+                  child: Container(height: 100, color: Colors.white),
                 ),
               ),
               SizedBox(width: 8),
@@ -182,11 +228,7 @@ class _WishlistScreenState extends State<WishlistScreen> {
                     SizedBox(height: 8),
                     Row(
                       children: [
-                        Container(
-                          width: 75,
-                          height: 12,
-                          color: Colors.white,
-                        ),
+                        Container(width: 75, height: 12, color: Colors.white),
                         SizedBox(width: 4),
                         Container(
                           height: 8,
@@ -197,34 +239,19 @@ class _WishlistScreenState extends State<WishlistScreen> {
                           ),
                         ),
                         SizedBox(width: 4),
-                        Container(
-                          width: 50,
-                          height: 12,
-                          color: Colors.white,
-                        ),
+                        Container(width: 50, height: 12, color: Colors.white),
                       ],
                     ),
                     SizedBox(height: 8),
-                    Container(
-                      width: 120,
-                      height: 12,
-                      color: Colors.white,
-                    ),
+                    Container(width: 120, height: 12, color: Colors.white),
                     SizedBox(height: 8),
                     Row(
                       children: [
                         Expanded(
-                          child: Container(
-                            height: 48,
-                            color: Colors.white,
-                          ),
+                          child: Container(height: 48, color: Colors.white),
                         ),
                         SizedBox(width: 8),
-                        Container(
-                          height: 22,
-                          width: 22,
-                          color: Colors.white,
-                        ),
+                        Container(height: 22, width: 22, color: Colors.white),
                       ],
                     ),
                   ],
@@ -236,6 +263,4 @@ class _WishlistScreenState extends State<WishlistScreen> {
       ),
     );
   }
-
-
 }

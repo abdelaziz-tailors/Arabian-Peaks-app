@@ -21,6 +21,7 @@ import "package:flutter/material.dart";
 import "package:flutter_local_notifications/flutter_local_notifications.dart";
 import "package:flutter_localizations/flutter_localizations.dart";
 import 'package:hive_flutter/hive_flutter.dart';
+import "package:overlay_support/overlay_support.dart";
 import "package:permission_handler/permission_handler.dart";
 import "package:provider/provider.dart";
 import "package:shared_preferences/shared_preferences.dart";
@@ -38,12 +39,21 @@ import "themes/light_theme.dart";
 import "utils/app_constants.dart";
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
-final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+    FlutterLocalNotificationsPlugin();
 SharedPreferences? prefs;
 
 Future<void> requestNotificationPermission() async {
   FirebaseMessaging messaging = FirebaseMessaging.instance;
-  NotificationSettings settings = await messaging.requestPermission(alert: true, announcement: false, badge: true, carPlay: false, criticalAlert: false, provisional: false, sound: true);
+  NotificationSettings settings = await messaging.requestPermission(
+    alert: true,
+    announcement: false,
+    badge: true,
+    carPlay: false,
+    criticalAlert: false,
+    provisional: false,
+    sound: true,
+  );
 
   if (settings.authorizationStatus == AuthorizationStatus.authorized) {
     debugPrint("User granted permission");
@@ -72,21 +82,37 @@ Future<void> main() async {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (context) => di.sl<ThemeController>()),
-        ChangeNotifierProvider(create: (context) => di.sl<LocalizationController>()),
+        ChangeNotifierProvider(
+          create: (context) => di.sl<LocalizationController>(),
+        ),
         ChangeNotifierProvider(create: (context) => di.sl<AuthController>()),
         ChangeNotifierProvider(create: (context) => di.sl<ProfileController>()),
         ChangeNotifierProvider(create: (context) => di.sl<HomeController>()),
         ChangeNotifierProvider(create: (context) => di.sl<BoatsController>()),
-        ChangeNotifierProvider(create: (context) => di.sl<SearchResultsController>()),
+        ChangeNotifierProvider(
+          create: (context) => di.sl<SearchResultsController>(),
+        ),
         ChangeNotifierProvider(create: (context) => di.sl<CompanyController>()),
-        ChangeNotifierProvider(create: (context) => di.sl<WishlistController>()),
-        ChangeNotifierProvider(create: (context) => di.sl<BoatDetailsController>()),
+        ChangeNotifierProvider(
+          create: (context) => di.sl<WishlistController>(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => di.sl<BoatDetailsController>(),
+        ),
         ChangeNotifierProvider(create: (context) => di.sl<ReserveController>()),
-        ChangeNotifierProvider(create: (context) => di.sl<PassengerController>()),
+        ChangeNotifierProvider(
+          create: (context) => di.sl<PassengerController>(),
+        ),
         ChangeNotifierProvider(create: (context) => di.sl<BookingController>()),
-        ChangeNotifierProvider(create: (context) => di.sl<DepartmentController>()),
-        ChangeNotifierProvider(create: (context) => di.sl<EmployeesController>()),
-        ChangeNotifierProvider(create: (context) => di.sl<NotificationController>()),
+        ChangeNotifierProvider(
+          create: (context) => di.sl<DepartmentController>(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => di.sl<EmployeesController>(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => di.sl<NotificationController>(),
+        ),
         ChangeNotifierProvider(create: (context) => di.sl<DateTimeProvider>()),
       ],
       child: const MyApp(),
@@ -100,7 +126,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     checkInternetConnection(context);
-    final langCode = Provider.of<LocalizationController>(context, listen: false).locale.languageCode;
+    final langCode =
+        Provider.of<LocalizationController>(
+          context,
+          listen: false,
+        ).locale.languageCode;
 
     List<Locale> locals = [];
     for (var language in AppConstants.languages) {
@@ -108,18 +138,31 @@ class MyApp extends StatelessWidget {
     }
     return Consumer<ThemeController>(
       builder: (context, themeController, _) {
-        return MaterialApp(
-          title: AppConstants.appName,
-          navigatorKey: navigatorKey,
-          debugShowCheckedModeBanner: false,
-          theme: light(langCode),
-          locale: Provider.of<LocalizationController>(context).locale,
-          localizationsDelegates: [AppLocalization.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate, FallbackLocalizationDelegate()],
-          builder: (context, child) {
-            return MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling), child: child!);
-          },
-          supportedLocales: locals,
-          home: AppLoader(),
+        return OverlaySupport(
+          child: MaterialApp(
+            title: AppConstants.appName,
+            navigatorKey: navigatorKey,
+            debugShowCheckedModeBanner: false,
+            theme: light(langCode),
+            locale: Provider.of<LocalizationController>(context).locale,
+            localizationsDelegates: [
+              AppLocalization.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+              FallbackLocalizationDelegate(),
+            ],
+            builder: (context, child) {
+              return MediaQuery(
+                data: MediaQuery.of(
+                  context,
+                ).copyWith(textScaler: TextScaler.noScaling),
+                child: child!,
+              );
+            },
+            supportedLocales: locals,
+            home: AppLoader(),
+          ),
         );
       },
     );
@@ -134,15 +177,19 @@ class Get {
 class MyHttpOverrides extends HttpOverrides {
   @override
   HttpClient createHttpClient(SecurityContext? context) {
-    return super.createHttpClient(context)..badCertificateCallback = (X509Certificate cert, String host, int port) => true;
+    return super.createHttpClient(context)
+      ..badCertificateCallback =
+          (X509Certificate cert, String host, int port) => true;
   }
 }
 
-class FallbackLocalizationDelegate extends LocalizationsDelegate<MaterialLocalizations> {
+class FallbackLocalizationDelegate
+    extends LocalizationsDelegate<MaterialLocalizations> {
   @override
   bool isSupported(Locale locale) => true;
   @override
-  Future<MaterialLocalizations> load(Locale locale) async => const DefaultMaterialLocalizations();
+  Future<MaterialLocalizations> load(Locale locale) async =>
+      const DefaultMaterialLocalizations();
   @override
   bool shouldReload(old) => false;
 }

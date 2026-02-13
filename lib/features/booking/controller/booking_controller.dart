@@ -108,7 +108,7 @@ class BookingController with ChangeNotifier {
         if (response.response!.data['status'] == 200) {
           ToastHelper.showSuccess(response.response!.data['message']);
           reviewController.clear();
-          Navigator.pop(context);
+          if (context.mounted) Navigator.pop(context);
         } else {
           ToastHelper.showWarning(response.response!.data['message']);
         }
@@ -134,7 +134,7 @@ class BookingController with ChangeNotifier {
     try {
       if (response.response != null && response.response?.statusCode == 200) {
         _reservationStatusIsLoading = false;
-        if (response.response!.data['status'] == 200) {
+        if (response.response!.data['status'] == 200 && context.mounted) {
           ToastHelper.showSuccess(response.response!.data['message']);
 
           fetchCompanyReservations(context);

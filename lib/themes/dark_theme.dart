@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-
 import '../core/resources/ font_manager.dart';
-import '../main.dart';
 
 ThemeData dark(String langCode) => ThemeData(
   fontFamily: FontConstants.getFontFamily(langCode),

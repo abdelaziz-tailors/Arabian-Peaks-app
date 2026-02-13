@@ -12,7 +12,6 @@ import '../../../shared/widgets/time_picker/check_time_picker_screen.dart';
 import '../../../shared/widgets/time_picker/date_time_provider.dart';
 import '../../../utils/colors.dart';
 import '../../../utils/custom_themes.dart';
-import '../../company/screens/regions_screen.dart';
 
 class ReserveForm extends StatefulWidget {
   final String id;
@@ -313,12 +312,13 @@ void _showCountryPicker(
                                     children: [
                                       SvgPicture.asset(
                                         'assets/svg/LocationIcon.svg',
-                                        color:
-                                            controller.selectedCountry ==
-                                                    country.title
-                                                ? Colors.white
-                                                : ColorResources
-                                                    .primaryColor2700,
+                                        colorFilter: ColorFilter.mode(
+                                          controller.selectedCountry ==
+                                                  country.title
+                                              ? Colors.white
+                                              : ColorResources.primaryColor2700,
+                                          BlendMode.srcIn,
+                                        ),
                                       ),
                                       SizedBox(width: 8),
                                       Flexible(

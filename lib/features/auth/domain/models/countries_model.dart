@@ -11,15 +11,15 @@ class CountriesModel {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(Data.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -38,16 +38,17 @@ class Data {
   String? phoneLength;
   String? phoneLengthWithZero;
 
-  Data(
-      {this.id,
-        this.title,
-        this.arabicTitle,
-        this.parentId,
-        this.isActive,
-        this.code,
-        this.flag,
-        this.phoneLength,
-        this.phoneLengthWithZero});
+  Data({
+    this.id,
+    this.title,
+    this.arabicTitle,
+    this.parentId,
+    this.isActive,
+    this.code,
+    this.flag,
+    this.phoneLength,
+    this.phoneLengthWithZero,
+  });
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -62,16 +63,16 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['title'] = this.title;
-    data['arabicTitle'] = this.arabicTitle;
-    data['parentId'] = this.parentId;
-    data['isActive'] = this.isActive;
-    data['code'] = this.code;
-    data['flag'] = this.flag;
-    data['phoneLength'] = this.phoneLength;
-    data['phoneLengthWithZero'] = this.phoneLengthWithZero;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['title'] = title;
+    data['arabicTitle'] = arabicTitle;
+    data['parentId'] = parentId;
+    data['isActive'] = isActive;
+    data['code'] = code;
+    data['flag'] = flag;
+    data['phoneLength'] = phoneLength;
+    data['phoneLengthWithZero'] = phoneLengthWithZero;
     return data;
   }
 }

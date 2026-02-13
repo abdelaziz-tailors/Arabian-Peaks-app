@@ -8,7 +8,7 @@ class LocalizationController extends ChangeNotifier {
   LocalizationController({required this.dioClient}) {
     _loadCurrentLanguage();
   }
-  Locale _locale = Locale(prefs?.getString('lang')??'en');
+  Locale _locale = Locale(prefs?.getString('lang') ?? 'en');
   bool _isLtr = true;
   int? _languageIndex;
 
@@ -20,7 +20,6 @@ class LocalizationController extends ChangeNotifier {
     var token = prefs?.getString('token');
     dioClient.updateHeader(token, lang);
   }
-
 
   void setLanguage(Locale locale, countryCode) {
     _locale = locale;
@@ -36,7 +35,7 @@ class LocalizationController extends ChangeNotifier {
   }
 
   _loadCurrentLanguage() async {
-    _locale = Locale(prefs?.getString('lang')??'en');
+    _locale = Locale(prefs?.getString('lang') ?? 'en');
     _isLtr = _locale.languageCode != 'ar';
     for (int index = 0; index < AppConstants.languages.length; index++) {
       if (AppConstants.languages[index].languageCode == locale.languageCode) {
@@ -50,7 +49,7 @@ class LocalizationController extends ChangeNotifier {
   _saveLanguage(Locale locale) async {
     prefs!.setString(AppConstants.languageCode, locale.languageCode);
     prefs!.setString(AppConstants.countryCode, locale.countryCode ?? 'en');
-    prefs!.setString(AppConstants.lang, locale.languageCode ?? 'en');
+    prefs!.setString(AppConstants.lang, locale.languageCode);
   }
 
   String? getCurrentLanguage() {

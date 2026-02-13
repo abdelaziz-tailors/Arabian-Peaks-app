@@ -14,7 +14,6 @@ import '../domain/domain/employees_repo_interface.dart';
 import '../domain/models/employee_in_department_model.dart';
 import 'package:http/http.dart' as http;
 
-
 class EmployeesController with ChangeNotifier {
   final EmployeesRepositoryInterface repositoryInterface;
 
@@ -35,10 +34,9 @@ class EmployeesController with ChangeNotifier {
   bool get isDeleteEmployee => _isDeleteEmployee;
   final ImagePicker picker = ImagePicker();
   String? imagePath;
-  EmployeeInDepartmentModel? _employeeInDepartmentModel ;
-  EmployeeInDepartmentModel? get employeeInDepartmentModel => _employeeInDepartmentModel ;
-
-
+  EmployeeInDepartmentModel? _employeeInDepartmentModel;
+  EmployeeInDepartmentModel? get employeeInDepartmentModel =>
+      _employeeInDepartmentModel;
 
   // ✅ اختيار الصورة
   Future<void> pickImage(ImageSource source) async {
@@ -49,13 +47,19 @@ class EmployeesController with ChangeNotifier {
     }
   }
 
-  Future<ApiResponse> getEmployeeInDepartment(BuildContext context,{required departmentID}) async {
+  Future<ApiResponse> getEmployeeInDepartment(
+    BuildContext context, {
+    required departmentID,
+  }) async {
     _isLoading = true;
-    ApiResponse responseModel = await repositoryInterface.getEmployeeInDepartment(departmentID);
+    ApiResponse responseModel = await repositoryInterface
+        .getEmployeeInDepartment(departmentID);
     if (responseModel.response != null &&
         responseModel.response?.statusCode == 200) {
       _isLoading = false;
-      _employeeInDepartmentModel = EmployeeInDepartmentModel.fromJson(responseModel.response?.data);
+      _employeeInDepartmentModel = EmployeeInDepartmentModel.fromJson(
+        responseModel.response?.data,
+      );
     } else {
       _isLoading = false;
     }
@@ -64,32 +68,47 @@ class EmployeesController with ChangeNotifier {
     return responseModel;
   }
 
-  Future<ApiResponse> deleteEmployee(BuildContext context,{required employeeId,required departmentID}) async {
+  Future<ApiResponse> deleteEmployee(
+    BuildContext context, {
+    required employeeId,
+    required departmentID,
+  }) async {
     _isDeleteEmployee = true;
     notifyListeners();
-    ApiResponse responseModel = await repositoryInterface.deleteEmployee(employeeId,departmentID);
+    ApiResponse responseModel = await repositoryInterface.deleteEmployee(
+      employeeId,
+      departmentID,
+    );
     if (responseModel.response != null &&
         responseModel.response?.statusCode == 200) {
       _isDeleteEmployee = false;
-      if(responseModel.response?.data['status'] == 200 && context.mounted){
-        Navigator.pop(context) ;
+      if (responseModel.response?.data['status'] == 200 && context.mounted) {
+        Navigator.pop(context);
         ToastHelper.showSuccess('${responseModel.response?.data['message']}');
         getEmployeeInDepartment(context, departmentID: departmentID);
-        Provider.of<DepartmentController>(context,listen: false).getDepartment(context, departmentID: departmentID);
-        Provider.of<DepartmentController>(context,listen: false).allDepartment(context);
+        Provider.of<DepartmentController>(
+          context,
+          listen: false,
+        ).getDepartment(context, departmentID: departmentID);
+        Provider.of<DepartmentController>(
+          context,
+          listen: false,
+        ).allDepartment(context);
       }
       _isDeleteEmployee = false;
     } else {
       _isDeleteEmployee = false;
-      ApiChecker.checkApi(responseModel) ;
+      ApiChecker.checkApi(responseModel);
     }
     _isDeleteEmployee = false;
     notifyListeners();
     return responseModel;
   }
 
-  Future<void> addNewEmployees(BuildContext context,{required id}) async {
-    final uri = Uri.parse('${AppConstants.baseUrl}${AppConstants.kDepartmentURL}/$id/employees',);
+  Future<void> addNewEmployees(BuildContext context, {required id}) async {
+    final uri = Uri.parse(
+      '${AppConstants.baseUrl}${AppConstants.kDepartmentURL}/$id/employees',
+    );
     String token = '${prefs?.getString('token')}';
 
     _isNewEmployee = true; // ✅ تفعيل حالة التحميل
@@ -107,29 +126,42 @@ class EmployeesController with ChangeNotifier {
       request.fields['phone'] = phoneController.text;
       request.fields['password'] = passwordController.text;
       request.fields['countryId'] = countryIdController.text;
-      request.fields['roleAtDepartment'] = roleAtDepartmentController.text.isEmpty?'head':roleAtDepartmentController.text;
+      request.fields['roleAtDepartment'] =
+          roleAtDepartmentController.text.isEmpty
+              ? 'head'
+              : roleAtDepartmentController.text;
       if (imagePath != null && File(imagePath!).existsSync()) {
-        request.files.add(await http.MultipartFile.fromPath('image', imagePath!));
+        request.files.add(
+          await http.MultipartFile.fromPath('image', imagePath!),
+        );
       }
 
       var response = await request.send();
       String responseData = await response.stream.bytesToString();
 
-      var jsonData;
+      dynamic jsonData;
       try {
         jsonData = jsonDecode(responseData);
       } catch (e) {
-        print("Failed to decode JSON response: $e");
+        debugPrint("Failed to decode JSON response: $e");
         _isNewEmployee = false;
         return;
       }
 
       if (response.statusCode == 200) {
         ToastHelper.showSuccess('${jsonData['message']}');
-        getEmployeeInDepartment(context, departmentID: id);
-        Provider.of<DepartmentController>(context,listen: false).getDepartment(context, departmentID: id);
-        Provider.of<DepartmentController>(context,listen: false).allDepartment(context);
-        Navigator.pop(context);
+        if (context.mounted) {
+          getEmployeeInDepartment(context, departmentID: id);
+          Provider.of<DepartmentController>(
+            context,
+            listen: false,
+          ).getDepartment(context, departmentID: id);
+          Provider.of<DepartmentController>(
+            context,
+            listen: false,
+          ).allDepartment(context);
+          Navigator.pop(context);
+        }
         fullNameController.clear();
         userNameController.clear();
         emailController.clear();
@@ -144,21 +176,29 @@ class EmployeesController with ChangeNotifier {
           if (errorMessage is List) {
             errorMessage = errorMessage.join(", ");
           }
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(errorMessage),
-          ));
+          if (context.mounted) {
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(errorMessage)));
+          }
         }
       }
     } catch (e) {
-      print("Error uploading $e");
+      debugPrint("Error uploading $e");
     } finally {
       _isNewEmployee = false; // ✅ إيقاف التحميل بعد انتهاء الطلب
       notifyListeners();
     }
   }
 
-  Future<void> updateEmployees(BuildContext context, {required id,required departmentId}) async {
-    final uri = Uri.parse('${AppConstants.baseUrl}${AppConstants.kEmployeesURL}/$id');
+  Future<void> updateEmployees(
+    BuildContext context, {
+    required id,
+    required departmentId,
+  }) async {
+    final uri = Uri.parse(
+      '${AppConstants.baseUrl}${AppConstants.kEmployeesURL}/$id',
+    );
     String token = '${prefs?.getString('token')}';
 
     _isNewEmployee = true; // ✅ تفعيل حالة التحميل
@@ -178,30 +218,42 @@ class EmployeesController with ChangeNotifier {
       request.fields['email'] = emailController.text;
       request.fields['phone'] = phoneController.text;
       request.fields['countryId'] = countryIdController.text;
-      request.fields['roleAtDepartment'] = roleAtDepartmentController.text.isEmpty ? 'head' : roleAtDepartmentController.text;
+      request.fields['roleAtDepartment'] =
+          roleAtDepartmentController.text.isEmpty
+              ? 'head'
+              : roleAtDepartmentController.text;
 
       // ✅ إضافة الصورة فقط إذا كانت موجودة
       if (imagePath != null && File(imagePath!).existsSync()) {
-        request.files.add(await http.MultipartFile.fromPath('image', imagePath!));
+        request.files.add(
+          await http.MultipartFile.fromPath('image', imagePath!),
+        );
       }
 
       var response = await request.send();
       String responseData = await response.stream.bytesToString();
 
-      var jsonData;
+      dynamic jsonData;
       try {
         jsonData = jsonDecode(responseData);
       } catch (e) {
-        print("Failed to decode JSON response: $e");
+        debugPrint("Failed to decode JSON response: $e");
         _isNewEmployee = false;
         return;
       }
 
-      if (response.statusCode == 200) {
+      if (response.statusCode == 200 && context.mounted) {
         ToastHelper.showSuccess('${jsonData['message']}');
         await getEmployeeInDepartment(context, departmentID: departmentId);
-        Provider.of<DepartmentController>(context,listen: false).getDepartment(context, departmentID: departmentId);
-        Provider.of<DepartmentController>(context,listen: false).allDepartment(context);
+        if (!context.mounted) return;
+        Provider.of<DepartmentController>(
+          context,
+          listen: false,
+        ).getDepartment(context, departmentID: departmentId);
+        Provider.of<DepartmentController>(
+          context,
+          listen: false,
+        ).allDepartment(context);
         Navigator.pop(context);
       } else {
         if (jsonData is Map && jsonData.containsKey('message')) {
@@ -209,17 +261,18 @@ class EmployeesController with ChangeNotifier {
           if (errorMessage is List) {
             errorMessage = errorMessage.join(", ");
           }
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(errorMessage),
-          ));
+          if(context.mounted) {
+            ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(errorMessage)));
+          }
         }
       }
     } catch (e) {
-      print("Error uploading: $e");
+      debugPrint("Error uploading: $e");
     } finally {
       _isNewEmployee = false; // ✅ إيقاف التحميل بعد انتهاء الطلب
       notifyListeners();
     }
   }
-
 }

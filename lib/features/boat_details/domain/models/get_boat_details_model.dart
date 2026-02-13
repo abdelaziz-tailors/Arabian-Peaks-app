@@ -62,10 +62,10 @@ class GetBoatDetails {
     if (json['locations'] != null) {
       locations = <Locations>[];
       json['locations'].forEach((v) {
-        locations!.add(new Locations.fromJson(v));
+        locations!.add(Locations.fromJson(v));
       });
     }
-    port = json['port'] != null ? new Port.fromJson(json['port']) : null;
+    port = json['port'] != null ? Port.fromJson(json['port']) : null;
     boatShape = json['boatShape'];
     photos = json['photos']?.cast<String>();
     rating = (json['rating'] is int || json['rating'] is double) ? json['rating'].toDouble() : null;
@@ -80,11 +80,11 @@ class GetBoatDetails {
     data['description'] = description;
     data['model'] = model;
     data['passengersCapacity'] = passengersCapacity;
-    if (this.port != null) {
-      data['port'] = this.port!.toJson();
+    if (port != null) {
+      data['port'] = port!.toJson();
     }
-    if (this.locations != null) {
-      data['locations'] = this.locations!.map((v) => v.toJson()).toList();
+    if (locations != null) {
+      data['locations'] = locations!.map((v) => v.toJson()).toList();
     }
     data['boatShape'] = boatShape;
     data['photos'] = photos;
@@ -156,7 +156,7 @@ class Port {
   int? id;
   String? name;
   String? arabicName;
-  int? cityId;
+  String? cityId;
   int? isActive;
   String? createdAt;
   String? updatedAt;
@@ -181,14 +181,14 @@ class Port {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['arabicName'] = this.arabicName;
-    data['cityId'] = this.cityId;
-    data['isActive'] = this.isActive;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['arabicName'] = arabicName;
+    data['cityId'] = cityId;
+    data['isActive'] = isActive;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
     return data;
   }
 }

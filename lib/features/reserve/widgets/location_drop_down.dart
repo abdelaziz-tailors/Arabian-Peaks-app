@@ -1,6 +1,5 @@
 import 'package:arabian_peaks_app/features/reserve/controller/reserve_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 import '../../../localization/language_constrants.dart';

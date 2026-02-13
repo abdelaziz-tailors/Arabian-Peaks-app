@@ -120,7 +120,7 @@ class CustomButton extends StatelessWidget {
                     padding:
                     EdgeInsets.symmetric(horizontal: 8),
                     child: SVGIcon(
-                      _icon ?? '',
+                      _icon,
                       width: 24,
                       height: 24,
                       color: _iconColor,

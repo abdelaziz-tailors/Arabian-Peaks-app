@@ -5,7 +5,6 @@ import 'package:flutter_svg/svg.dart';
 import '../../../utils/colors.dart';
 import '../../../utils/custom_themes.dart';
 
-
 class CustomTextFieldWidget extends StatefulWidget {
   final String? hintText;
   final String? titleText;
@@ -80,7 +79,7 @@ class CustomTextFieldWidget extends StatefulWidget {
     this.titleText,
     this.nextFocus,
     this.isEnabled = true,
-    this.borderColor  ,
+    this.borderColor,
     this.inputType = TextInputType.text,
     this.inputAction = TextInputAction.next,
     this.maxLines = 1,
@@ -88,7 +87,7 @@ class CustomTextFieldWidget extends StatefulWidget {
     this.onTap,
     this.prefixIcon,
     this.suffixIcon,
-    this.suffixIconSize= 12,
+    this.suffixIconSize = 12,
     this.capitalization = TextCapitalization.none,
     this.readOnly = false,
     this.isPassword = false,
@@ -106,11 +105,38 @@ class CustomTextFieldWidget extends StatefulWidget {
     this.inputFormatters,
     this.labelText,
     this.textAlign = TextAlign.start,
-    this.required = false, this.suffixOnTap, this.suffix2OnTap, this.prefixOnTap,
+    this.required = false,
+    this.suffixOnTap,
+    this.suffix2OnTap,
+    this.prefixOnTap,
     this.prefixColor,
     this.suffixColor,
-    this.suffixIcon2, this.hintColor, this.widget, this.image, this.defaultValue, this.icon, this.iconOnTap, this.imageOnTap, this.validationMSG, this.suffixText, this.prefixText, this.suffixWidget, this.prefixWidget, this.formatter, this.height, this.imageWidth, this.imageHeight, this.iconWidth, this.iconHeight, this.paddingHorizontal, this.borderWidth, this.backGroundColor, this.iconColor, this.imageColor, this.textInputAction, this.textInputType,
-
+    this.suffixIcon2,
+    this.hintColor,
+    this.widget,
+    this.image,
+    this.defaultValue,
+    this.icon,
+    this.iconOnTap,
+    this.imageOnTap,
+    this.validationMSG,
+    this.suffixText,
+    this.prefixText,
+    this.suffixWidget,
+    this.prefixWidget,
+    this.formatter,
+    this.height,
+    this.imageWidth,
+    this.imageHeight,
+    this.iconWidth,
+    this.iconHeight,
+    this.paddingHorizontal,
+    this.borderWidth,
+    this.backGroundColor,
+    this.iconColor,
+    this.imageColor,
+    this.textInputAction,
+    this.textInputType,
   });
 
   @override
@@ -118,7 +144,7 @@ class CustomTextFieldWidget extends StatefulWidget {
 }
 
 class _CustomTextFieldWidgetState extends State<CustomTextFieldWidget> {
-  bool _obscureText = true;
+  final bool _obscureText = true;
 
   @override
   Widget build(BuildContext context) {
@@ -126,13 +152,27 @@ class _CustomTextFieldWidgetState extends State<CustomTextFieldWidget> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (widget.titleText != null)
-          RichText(text: TextSpan(
-              text: widget.titleText ?? "", style: Theme.of(context).textTheme.titleMedium!.copyWith(
-              fontWeight: FontWeight.w400,
-              fontSize: 14, color: const Color(0xFF202532)), children: [
-            if (widget.isRequiredFill)
-              TextSpan(text: " *", style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                  fontWeight: FontWeight.w500, fontSize: 16, color: Colors.red))])),
+          RichText(
+            text: TextSpan(
+              text: widget.titleText ?? "",
+              style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                fontWeight: FontWeight.w400,
+                fontSize: 14,
+                color: const Color(0xFF202532),
+              ),
+              children: [
+                if (widget.isRequiredFill)
+                  TextSpan(
+                    text: " *",
+                    style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 16,
+                      color: Colors.red,
+                    ),
+                  ),
+              ],
+            ),
+          ),
         if (widget.titleText != null) const SizedBox(height: 8),
         Container(
           decoration: BoxDecoration(
@@ -140,7 +180,7 @@ class _CustomTextFieldWidgetState extends State<CustomTextFieldWidget> {
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha:0.1),
+                color: Colors.black.withValues(alpha: 0.1),
                 offset: Offset(0, 4), // ظل من الأسفل
                 blurRadius: 4,
                 spreadRadius: 0,
@@ -161,91 +201,114 @@ class _CustomTextFieldWidgetState extends State<CustomTextFieldWidget> {
                 .copyWith(color: widget.hintColor ?? Colors.black),
             textInputAction: widget.inputAction,
 
-            keyboardType:widget.inputType,
+            keyboardType: widget.inputType,
 
             cursorColor: Theme.of(context).primaryColor,
             textCapitalization: widget.capitalization,
             enabled: widget.isEnabled,
             autofocus: false,
-            autofillHints: widget.inputType == TextInputType.name ? [AutofillHints.name]
-                : widget.inputType == TextInputType.emailAddress ? [AutofillHints.email]
-                : widget.inputType == TextInputType.phone ? [AutofillHints.telephoneNumber]
-                : widget.inputType == TextInputType.streetAddress ? [AutofillHints.fullStreetAddress]
-                : widget.inputType == TextInputType.url ? [AutofillHints.url]
-                : widget.inputType == TextInputType.visiblePassword ? [AutofillHints.password] : null,
+            autofillHints:
+                widget.inputType == TextInputType.name
+                    ? [AutofillHints.name]
+                    : widget.inputType == TextInputType.emailAddress
+                    ? [AutofillHints.email]
+                    : widget.inputType == TextInputType.phone
+                    ? [AutofillHints.telephoneNumber]
+                    : widget.inputType == TextInputType.streetAddress
+                    ? [AutofillHints.fullStreetAddress]
+                    : widget.inputType == TextInputType.url
+                    ? [AutofillHints.url]
+                    : widget.inputType == TextInputType.visiblePassword
+                    ? [AutofillHints.password]
+                    : null,
             obscureText: widget.isPassword ? _obscureText : false,
-            inputFormatters: widget.inputType == TextInputType.phone ? <TextInputFormatter>[FilteringTextInputFormatter.allow(RegExp(r'[0-9+]'))]
-                : widget.isAmount ? [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))] : widget.inputFormatters,
+            inputFormatters:
+                widget.inputType == TextInputType.phone
+                    ? <TextInputFormatter>[
+                      FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
+                    ]
+                    : widget.isAmount
+                    ? [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))]
+                    : widget.inputFormatters,
             decoration: InputDecoration(
               alignLabelWithHint: true,
               border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: widget.borderColor??const Color(0xFFBFBFBF),
-                    width: widget.showBorder ? 0 : .75,)),
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide(
+                  color: widget.borderColor ?? const Color(0xFFBFBFBF),
+                  width: widget.showBorder ? 0 : .75,
+                ),
+              ),
               focusedBorder: OutlineInputBorder(
                 //<-- SEE HERE
                 borderSide: BorderSide(
-                    width: widget.borderWidth ?? 1,
-                    color: widget.borderColor ?? ColorResources.primaryColor2700),
-                borderRadius: BorderRadius.circular(widget.borderRadius ?? 10),
+                  width: widget.borderWidth ?? 1,
+                  color: widget.borderColor ?? ColorResources.primaryColor2700,
+                ),
+                borderRadius: BorderRadius.circular(widget.borderRadius),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
+                borderSide: BorderSide.none,
+              ),
+              hintText: widget.hintText,
+              hintStyle: TextStyles()
+                  .getTitleStyle(fontSize: 16)
+                  .copyWith(color: widget.hintColor ?? ColorResources.hintText),
 
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 8,
               ),
-              hintText : widget.hintText,
-              hintStyle: TextStyles().getTitleStyle(fontSize: 16).copyWith(
-                color: widget.hintColor ?? ColorResources.hintText,
-              ),
-
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              prefixIcon: widget.icon == null
-                  ? null
-                  : GestureDetector(
-                onTap: widget.iconOnTap,
-                child: Container(
-                  width: (widget.iconWidth ?? 20),
-                  height: (widget.iconHeight ?? 20),
-                  child: Center(
-                    child: SvgPicture.asset(
-                      widget.icon ?? '',
-                      width: (widget.iconWidth ?? 20),
-                      height: (widget.iconHeight ?? 20),
-                    ),
-                  ),
-                ),
-              ),
-              suffixIcon: widget.image == null
-                  ? const SizedBox()
-                  : GestureDetector(
-                onTap: widget.imageOnTap,
-                child: widget.imageColor == null
-                    ? SvgPicture.asset(
-                  widget.image ?? '',
-                  width: (widget.imageWidth ?? 20),
-                  height: (widget.imageHeight ?? 20),
-                )
-                    :  SvgPicture.asset(
-                  widget.image ?? '',
-                  width: (widget.imageWidth ?? 24),
-                  height: (widget.imageHeight ?? 24),
-                  color: Colors.black,
-                ),
-              ),
-
+              prefixIcon:
+                  widget.icon == null
+                      ? null
+                      : GestureDetector(
+                        onTap: widget.iconOnTap,
+                        child: SizedBox(
+                          width: (widget.iconWidth ?? 20),
+                          height: (widget.iconHeight ?? 20),
+                          child: Center(
+                            child: SvgPicture.asset(
+                              widget.icon ?? '',
+                              width: (widget.iconWidth ?? 20),
+                              height: (widget.iconHeight ?? 20),
+                            ),
+                          ),
+                        ),
+                      ),
+              suffixIcon:
+                  widget.image == null
+                      ? const SizedBox()
+                      : GestureDetector(
+                        onTap: widget.imageOnTap,
+                        child:
+                            widget.imageColor == null
+                                ? SvgPicture.asset(
+                                  widget.image ?? '',
+                                  width: (widget.imageWidth ?? 20),
+                                  height: (widget.imageHeight ?? 20),
+                                )
+                                : SvgPicture.asset(
+                                  widget.image ?? '',
+                                  width: (widget.imageWidth ?? 24),
+                                  height: (widget.imageHeight ?? 24),
+                                  colorFilter: ColorFilter.mode(
+                                    Colors.black,
+                                    BlendMode.srcIn,
+                                  ),
+                                ),
+                      ),
             ),
-            onFieldSubmitted: (text) => widget.nextFocus != null ? FocusScope.of(context).requestFocus(widget.nextFocus) : null,
+            onFieldSubmitted:
+                (text) =>
+                    widget.nextFocus != null
+                        ? FocusScope.of(context).requestFocus(widget.nextFocus)
+                        : null,
             onChanged: widget.onChanged,
           ),
         ),
       ],
     );
-  }
-
-  void _toggle() {
-    setState(() {
-      _obscureText = !_obscureText;
-    });
   }
 }

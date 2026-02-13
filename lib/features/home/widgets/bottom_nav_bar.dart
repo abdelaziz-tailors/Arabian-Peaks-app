@@ -9,7 +9,7 @@ import 'package:provider/provider.dart';
 import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.dart';
 
 import '../../../localization/language_constrants.dart';
-import '../../../shared/component/dialog/ log_out_confirmation_dialog_widget.dart';
+import '../../../shared/component/dialog/log_out_confirmation_dialog_widget.dart';
 import '../../../utils/custom_themes.dart';
 import '../../../utils/images.dart';
 import '../../search/screens/search_screen.dart';

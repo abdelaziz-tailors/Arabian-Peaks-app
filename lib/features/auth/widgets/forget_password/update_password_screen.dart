@@ -6,7 +6,7 @@ import '../../../../localization/language_constrants.dart';
 import '../../../../shared/component/appbars/ custom_app_bar.dart';
 import '../../../../shared/component/button/custom_button.dart';
 import '../../../../shared/component/custom_text.dart';
-import '../../../../shared/component/inputs/customTextFormFieldPassword.dart';
+import '../../../../shared/component/inputs/custom_text_form_field_password.dart';
 import '../../controller/auth_controller.dart';
 import '../../screens/login_screen.dart';
 

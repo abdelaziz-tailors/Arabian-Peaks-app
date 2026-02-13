@@ -1,7 +1,7 @@
 import 'package:arabian_peaks_app/features/auth/widgets/forget_password/forget_password_screen.dart';
 import 'package:arabian_peaks_app/features/profile/controller/profile_controller.dart';
 import 'package:arabian_peaks_app/shared/component/button/custom_button.dart';
-import 'package:arabian_peaks_app/shared/component/inputs/customTextFormFieldPassword.dart';
+import 'package:arabian_peaks_app/shared/component/inputs/custom_text_form_field_password.dart';
 import 'package:arabian_peaks_app/utils/colors.dart';
 import 'package:arabian_peaks_app/utils/custom_text.dart';
 import 'package:flutter/material.dart';

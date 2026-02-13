@@ -64,6 +64,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       context,
       listen: false,
     ).getMyProfile(context);
+    if (!mounted) return;
     await Provider.of<CompanyController>(
       context,
       listen: false,
@@ -78,7 +79,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         setState(() {});
       }
     } catch (e) {
-      print("خطأ في تحميل الصورة: $e");
+      debugPrint("خطأ في تحميل الصورة: $e");
     }
   }
 
@@ -90,7 +91,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         setState(() {});
       }
     } catch (e) {
-      print("خطأ في تحميل الصورة: $e");
+      debugPrint("خطأ في تحميل الصورة: $e");
     }
   }
 
@@ -121,26 +122,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         SizedBox(height: 12),
                         Expanded(child: CompanyBookingScreen(showIcon: false)),
                       ],
-                    ):ListView(
+                    )
+                    : ListView(
                       children: [
                         SizedBox(height: 8),
                         _buildSwitch(),
                         SizedBox(height: 12),
                         (!Provider.of<ProfileController>(
-                          context,
-                          listen: false,
-                        ).isSwitched &&
-                            Provider.of<ProfileController>(
-                              context,
-                              listen: false,
-                            ).myProfileModel!.data!.roleAtDepartment ==
-                                "employee")? EmpCompanyWid(
-                          company: Provider.of<ProfileController>(
-                            context,
-                            listen: false,
-                          ).myProfileModel?.data?.department?.company
-                        ):
-                        !Provider.of<ProfileController>(
+                                  context,
+                                  listen: false,
+                                ).isSwitched &&
+                                Provider.of<ProfileController>(
+                                      context,
+                                      listen: false,
+                                    ).myProfileModel!.data!.roleAtDepartment ==
+                                    "employee")
+                            ? EmpCompanyWid(
+                              company:
+                                  Provider.of<ProfileController>(
+                                    context,
+                                    listen: false,
+                                  ).myProfileModel?.data?.department?.company,
+                            )
+                            : !Provider.of<ProfileController>(
                               context,
                               listen: false,
                             ).isSwitched
@@ -161,30 +165,36 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ).isSwitched
                             ? company.getMyProfileCompany?.data == null
                                 ? (!Provider.of<ProfileController>(
-                          context,
-                          listen: false,
-                        ).isSwitched &&
-                            Provider.of<ProfileController>(
-                              context,
-                              listen: false,
-                            ).myProfileModel!.data!.roleAtDepartment ==
-                                "employee")? SizedBox.shrink():CustomButton(
-                                  onTap: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder:
-                                            (context) =>
-                                                CompanyScreen(isProfile: true),
-                                      ),
-                                    );
-                                  },
-                                  title:
-                                      '${getTranslated('add_company', context)}',
+                                          context,
+                                          listen: false,
+                                        ).isSwitched &&
+                                        Provider.of<ProfileController>(
+                                                  context,
+                                                  listen: false,
+                                                )
+                                                .myProfileModel!
+                                                .data!
+                                                .roleAtDepartment ==
+                                            "employee")
+                                    ? SizedBox.shrink()
+                                    : CustomButton(
+                                      onTap: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder:
+                                                (context) => CompanyScreen(
+                                                  isProfile: true,
+                                                ),
+                                          ),
+                                        );
+                                      },
+                                      title:
+                                          '${getTranslated('add_company', context)}',
 
-                                  color: ColorResources.primaryColor600,
-                                  textColor: Colors.white,
-                                )
+                                      color: ColorResources.primaryColor600,
+                                      textColor: Colors.white,
+                                    )
                                 : _buildCompany(
                                   company
                                           .getMyProfileCompany
@@ -208,7 +218,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       decoration: BoxDecoration(
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha:0.1),
+            color: Colors.black.withValues(alpha: 0.1),
             blurRadius: 24,
             spreadRadius: 0,
             offset: Offset(0, 4),
@@ -359,7 +369,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 decoration: BoxDecoration(
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha:0.1),
+                      color: Colors.black.withValues(alpha: 0.1),
                       blurRadius: 15,
                       spreadRadius: 0,
                       offset: Offset(0, 4),
@@ -477,7 +487,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       decoration: BoxDecoration(
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha:0.1),
+            color: Colors.black.withValues(alpha: 0.1),
             blurRadius: 24,
             spreadRadius: 0,
             offset: Offset(0, 4),
@@ -545,7 +555,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 decoration: BoxDecoration(
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha:0.1),
+                      color: Colors.black.withValues(alpha: 0.1),
                       blurRadius: 15,
                       spreadRadius: 0,
                       offset: Offset(0, 4),
@@ -600,7 +610,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha:0.1),
+                color: Colors.black.withValues(alpha: 0.1),
                 blurRadius: 15,
                 spreadRadius: 0,
                 offset: Offset(0, 4),
@@ -640,7 +650,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             decoration: BoxDecoration(
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha:0.1),
+                  color: Colors.black.withValues(alpha: 0.1),
                   blurRadius: 15,
                   spreadRadius: 0,
                   offset: Offset(0, 4),
@@ -685,7 +695,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             decoration: BoxDecoration(
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha:0.1),
+                  color: Colors.black.withValues(alpha: 0.1),
                   blurRadius: 15,
                   spreadRadius: 0,
                   offset: Offset(0, 4),
@@ -812,7 +822,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         shape: BoxShape.circle,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha:0.1),
+            color: Colors.black.withValues(alpha: 0.1),
             blurRadius: 10,
             spreadRadius: 0,
             offset: Offset(0, 4),

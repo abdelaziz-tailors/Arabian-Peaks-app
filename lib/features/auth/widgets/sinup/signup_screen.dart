@@ -10,7 +10,7 @@ import '../../../../shared/component/appbars/ custom_app_bar.dart';
 import '../../../../shared/component/button/custom_button.dart';
 import '../../../../shared/component/custom_text.dart';
 import '../../../../shared/component/inputs/ new/ customTextFormField. dart.dart';
-import '../../../../shared/component/inputs/customTextFormFieldPassword.dart';
+import '../../../../shared/component/inputs/custom_text_form_field_password.dart';
 import '../../../../shared/widgets/id_phone_validation_screen.dart';
 import '../../../../utils/custom_themes.dart';
 import '../../../../utils/toast_helper.dart';

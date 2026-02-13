@@ -169,7 +169,7 @@ class _BookingReservationsDetailsState
                                     ),
                                     SizedBox(width: 8),
                                     Text(
-                                      '${booking.acceptedPassengersCount ?? ''}',
+                                      booking.acceptedPassengersCount ?? '',
                                       style: TextStyles()
                                           .getSupTitleStyle()
                                           .copyWith(
@@ -185,7 +185,7 @@ class _BookingReservationsDetailsState
                                     ),
                                     SizedBox(width: 8),
                                     Text(
-                                      '${booking.rejectedPassengersCount ?? ''}',
+                                      booking.rejectedPassengersCount ?? '',
                                       style: TextStyles()
                                           .getSupTitleStyle()
                                           .copyWith(

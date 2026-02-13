@@ -11,17 +11,17 @@ class EmployeeInDepartmentModel {
     if (json['data'] != null) {
       employees = <Employees>[];
       json['data'].forEach((v) {
-        employees!.add(new Employees.fromJson(v));
+        employees!.add(Employees.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
-    data['message'] = this.message;
-    if (this.employees != null) {
-      data['data'] = this.employees!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    data['message'] = message;
+    if (employees != null) {
+      data['data'] = employees!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -68,18 +68,18 @@ class Employees {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['fullName'] = this.fullName;
-    data['email'] = this.email;
-    data['phone'] = this.phone;
-    data['image'] = this.image;
-    data['roleAtDepartment'] = this.roleAtDepartment;
-    data['registerOtp'] = this.registerOtp;
-    data['isActive'] = this.isActive;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    data['isVerified'] = this.isVerified;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['fullName'] = fullName;
+    data['email'] = email;
+    data['phone'] = phone;
+    data['image'] = image;
+    data['roleAtDepartment'] = roleAtDepartment;
+    data['registerOtp'] = registerOtp;
+    data['isActive'] = isActive;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    data['isVerified'] = isVerified;
     return data;
   }
 }

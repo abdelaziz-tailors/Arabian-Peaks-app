@@ -1,22 +1,19 @@
-
 import 'package:arabian_peaks_app/features/auth/controller/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../../../localization/language_constrants.dart';
 import '../../../utils/custom_text.dart';
 import '../../component/inputs/ new/ customTextFormField. dart.dart';
-import '../country/controller/country_controller.dart';
 
 class CustomIdCardNumberField extends StatefulWidget {
   const CustomIdCardNumberField({super.key, this.controller});
-  final TextEditingController? controller ;
+  final TextEditingController? controller;
   @override
-  State<CustomIdCardNumberField> createState() => _CustomIdCardNumberFieldState();
+  State<CustomIdCardNumberField> createState() =>
+      _CustomIdCardNumberFieldState();
 }
 
 class _CustomIdCardNumberFieldState extends State<CustomIdCardNumberField> {
-
   // قائمة الدول مع أكواد الاتصال والأعلام
   final List<Map<String, String>> countries = [
     {"code": "+02", "name": "Egypt (EGY)", "flag": "🇪🇬"},
@@ -36,12 +33,17 @@ class _CustomIdCardNumberFieldState extends State<CustomIdCardNumberField> {
 
   // التحقق من صحة رقم الهوية
   String? validateID(String? value) {
-    final countryController = Provider.of<AuthController>(context, listen:  false) ;
+    final countryController = Provider.of<AuthController>(
+      context,
+      listen: false,
+    );
 
     if (value == null || value.isEmpty) {
       return '${getTranslated('enter_id_number', context)}';
     }
-    final int requiredLength = countryController.countryIDLengths[countryController.selectedCode] ?? 14;
+    final int requiredLength =
+        countryController.countryIDLengths[countryController.selectedCode] ??
+        14;
     if (value.length != requiredLength) {
       return '${getTranslated('id_number_exact_digits', context)} $requiredLength';
     }

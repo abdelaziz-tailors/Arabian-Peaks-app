@@ -52,10 +52,12 @@ class CustomTextFormFiledPassword extends StatefulWidget {
   });
 
   @override
-  State<CustomTextFormFiledPassword> createState() => _CustomTextFormFiledPasswordState();
+  State<CustomTextFormFiledPassword> createState() =>
+      _CustomTextFormFiledPasswordState();
 }
 
-class _CustomTextFormFiledPasswordState extends State<CustomTextFormFiledPassword> {
+class _CustomTextFormFiledPasswordState
+    extends State<CustomTextFormFiledPassword> {
   bool _showPassword = true;
 
   @override
@@ -84,7 +86,7 @@ class _CustomTextFormFiledPasswordState extends State<CustomTextFormFiledPasswor
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha:0.1),
+            color: Colors.black.withValues(alpha: 0.1),
             offset: const Offset(0, 4), // Shadow from bottom
             blurRadius: 4,
             spreadRadius: 0,
@@ -92,21 +94,27 @@ class _CustomTextFormFiledPasswordState extends State<CustomTextFormFiledPasswor
         ],
       ),
       child: TextFormField(
-        validator: widget.validator ?? (value) {
-          if (value == null || value.isEmpty) {
-            return getTranslated('password_is_required', context) ?? 'يرجى إدخال كلمة المرور';
-          }
-          if (value.length < 8) {
-            return getTranslated('password_too_short', context) ?? 'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
-          }
-          return null; // Validation passed
-        },
+        validator:
+            widget.validator ??
+            (value) {
+              if (value == null || value.isEmpty) {
+                return getTranslated('password_is_required', context) ??
+                    'يرجى إدخال كلمة المرور';
+              }
+              if (value.length < 8) {
+                return getTranslated('password_too_short', context) ??
+                    'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
+              }
+              return null; // Validation passed
+            },
         onChanged: widget.onChanged,
         readOnly: widget.readOnly ?? false,
         autofocus: false,
         obscureText: _showPassword,
         textDirection: textDirection, // Set text direction for the field
-        textAlign: TextAlign.start, // Align based on direction (right for RTL, left for LTR)
+        textAlign:
+            TextAlign
+                .start, // Align based on direction (right for RTL, left for LTR)
         decoration: InputDecoration(
           contentPadding: EdgeInsets.symmetric(
             vertical: widget.height ?? 14,
@@ -143,40 +151,46 @@ class _CustomTextFormFiledPasswordState extends State<CustomTextFormFiledPasswor
           border: InputBorder.none,
           disabledBorder: InputBorder.none,
           focusColor: Colors.transparent,
-          suffixIcon: widget.suffixData != null
-              ? Container(
-            width: 50,
-            alignment: Alignment.center,
-            child: widget.suffixData,
-          )
-              : (widget.suffixData ??
-              (widget.suffixIconData == null
-                  ? null
-                  : Icon(
-                widget.suffixIconData,
-                color: Theme.of(context).primaryColor,
-              ))) ??
-              IconButton(
-                icon: Icon(
-                  _showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                  color: widget.isDark ? Theme.of(context).cardColor : Colors.black54,
-                ),
-                onPressed: () {
-                  _togglePasswordVisibility();
-                },
-              ),
+          suffixIcon:
+              widget.suffixData != null
+                  ? Container(
+                    width: 50,
+                    alignment: Alignment.center,
+                    child: widget.suffixData,
+                  )
+                  : (widget.suffixData ??
+                          (widget.suffixIconData == null
+                              ? null
+                              : Icon(
+                                widget.suffixIconData,
+                                color: Theme.of(context).primaryColor,
+                              ))) ??
+                      IconButton(
+                        icon: Icon(
+                          _showPassword
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
+                          color:
+                              widget.isDark
+                                  ? Theme.of(context).cardColor
+                                  : Colors.black54,
+                        ),
+                        onPressed: () {
+                          _togglePasswordVisibility();
+                        },
+                      ),
           hintText: widget.hintText,
-          hintStyle: TextStyles().getTitleStyle(fontSize: 16).copyWith(
-            color: widget.hintColor ?? ColorResources.hintText,
-          ),
+          hintStyle: TextStyles()
+              .getTitleStyle(fontSize: 16)
+              .copyWith(color: widget.hintColor ?? ColorResources.hintText),
         ),
         controller: widget.controller,
         textInputAction: widget.textInputAction,
         keyboardType: widget.textInputType ?? TextInputType.text,
         cursorColor: ColorResources.primaryColor2700,
-        style: TextStyles().getTitleStyle(fontSize: 16).copyWith(
-          color: widget.hintColor ?? ColorResources.black,
-        ),
+        style: TextStyles()
+            .getTitleStyle(fontSize: 16)
+            .copyWith(color: widget.hintColor ?? ColorResources.black),
         onSaved: (newValue) {},
       ),
     );

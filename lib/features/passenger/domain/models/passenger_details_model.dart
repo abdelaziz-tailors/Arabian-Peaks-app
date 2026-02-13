@@ -11,15 +11,15 @@ class PassengerDetailsModel {
     if (json['data'] != null) {
       data = <Passenger>[];
       json['data'].forEach((v) {
-        data!.add(new Passenger.fromJson(v));
+        data!.add(Passenger.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    data['message'] = message;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -29,7 +29,7 @@ class PassengerDetailsModel {
 
 class Passenger {
   int? id;
-  int? reservationId;
+  String? reservationId;
   String? fullName;
   String? email;
   String? phone;
@@ -74,20 +74,20 @@ class Passenger {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['reservationId'] = this.reservationId;
-    data['fullName'] = this.fullName;
-    data['email'] = this.email;
-    data['phone'] = this.phone;
-    data['nationalId'] = this.nationalId;
-    data['nationalIdExpireDate'] = this.nationalIdExpireDate;
-    data['idCardFront'] = this.idCardFront;
-    data['idCardBack'] = this.idCardBack;
-    data['status'] = this.status;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    data['deletedAt'] = this.deletedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['reservationId'] = reservationId;
+    data['fullName'] = fullName;
+    data['email'] = email;
+    data['phone'] = phone;
+    data['nationalId'] = nationalId;
+    data['nationalIdExpireDate'] = nationalIdExpireDate;
+    data['idCardFront'] = idCardFront;
+    data['idCardBack'] = idCardBack;
+    data['status'] = status;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    data['deletedAt'] = deletedAt;
     return data;
   }
 }

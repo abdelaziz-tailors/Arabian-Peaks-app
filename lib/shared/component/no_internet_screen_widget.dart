@@ -6,7 +6,6 @@ import '../../utils/colors.dart' show ColorResources;
 import '../../utils/custom_themes.dart';
 import '../../utils/dimensions.dart';
 import '../../utils/images.dart';
-import 'button/custom_button.dart';
 
 class NoInternetOrDataScreenWidget extends StatelessWidget {
   final bool isNoInternet;

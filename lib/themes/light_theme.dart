@@ -1,10 +1,11 @@
-
-import 'package:arabian_peaks_app/main.dart';
 import 'package:flutter/material.dart';
-
 import '../core/resources/ font_manager.dart';
 
-ThemeData light(String langCode, {Color? primaryColor, Color? secondaryColor}) => ThemeData(
+ThemeData light(
+  String langCode, {
+  Color? primaryColor,
+  Color? secondaryColor,
+}) => ThemeData(
   fontFamily: FontConstants.getFontFamily(langCode),
   primaryColor: primaryColor ?? const Color(0xFF146AA1),
   scaffoldBackgroundColor: Color(0xffFCFCFC),
@@ -28,10 +29,11 @@ ThemeData light(String langCode, {Color? primaryColor, Color? secondaryColor}) =
     primaryContainer: const Color(0xFF9AECC6),
     secondaryContainer: const Color(0xFFF2F2F2),
   ),
-  pageTransitionsTheme: const PageTransitionsTheme(builders: {
-    TargetPlatform.android: CupertinoPageTransitionsBuilder(),
-    TargetPlatform.iOS: ZoomPageTransitionsBuilder(),
-    TargetPlatform.fuchsia: ZoomPageTransitionsBuilder(),
-  }),
+  pageTransitionsTheme: const PageTransitionsTheme(
+    builders: {
+      TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+      TargetPlatform.iOS: ZoomPageTransitionsBuilder(),
+      TargetPlatform.fuchsia: ZoomPageTransitionsBuilder(),
+    },
+  ),
 );
-

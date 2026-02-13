@@ -7,19 +7,31 @@ class SVGIcon extends StatelessWidget {
   final double? _height;
   final double? _width;
 
-
   @override
   Widget build(BuildContext context) {
-    return SizedBox(height:_height?? 24,width:_width??  24,child: Center(child: SvgPicture.asset(_assets,height: _height??24,width: _width??24,color: _color,)));
+    return SizedBox(
+      height: _height ?? 24,
+      width: _width ?? 24,
+      child: Center(
+        child: SvgPicture.asset(
+          _assets,
+          height: _height ?? 24,
+          width: _width ?? 24,
+          colorFilter:
+              _color != null ? ColorFilter.mode(_color, BlendMode.srcIn) : null,
+        ),
+      ),
+    );
   }
 
-  const SVGIcon(String assets,{super.key,
+  const SVGIcon(
+    String assets, {
+    super.key,
     Color? color,
     double? height,
     double? width,
-  })
-      : _assets = assets,
-        _color = color,
-        _height = height,
-        _width = width;
+  }) : _assets = assets,
+       _color = color,
+       _height = height,
+       _width = width;
 }

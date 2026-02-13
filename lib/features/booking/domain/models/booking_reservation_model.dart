@@ -91,10 +91,8 @@ class BookingReservation {
     rejectedPassengersCount = json['rejectedPassengersCount'];
     totalHours = double.parse(json['totalHours'].toString());
     locations =
-        json['location'] != null
-            ? new Locations.fromJson(json['location'])
-            : null;
-    boat = json['boat'] != null ? new Boat.fromJson(json['boat']) : null;
+        json['location'] != null ? Locations.fromJson(json['location']) : null;
+    boat = json['boat'] != null ? Boat.fromJson(json['boat']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -181,11 +179,11 @@ class Boat {
     photos = json['photos'].cast<String>();
     rating = json['rating'];
     isFavourite = json['isFavourite'];
-    port = json['port'] != null ? new Port.fromJson(json['port']) : null;
+    port = json['port'] != null ? Port.fromJson(json['port']) : null;
     if (json['locations'] != null) {
       locations = <Locations>[];
       json['locations'].forEach((v) {
-        locations!.add(new Locations.fromJson(v));
+        locations!.add(Locations.fromJson(v));
       });
     }
   }

@@ -145,7 +145,6 @@ class BestBoatsItem extends StatelessWidget {
                               ) {
                                 return ReserveScreen(
                                   isUpdate: false,
-
                                   boatName: bestBoats.name ?? '',
                                   id: "${bestBoats.id}",
                                   boatId: "${bestBoats.id}",
@@ -155,6 +154,12 @@ class BestBoatsItem extends StatelessWidget {
                                   passengers: '',
                                   location: '',
                                   port: bestBoats.port?.name ?? '',
+                                  maxPassengersCapacity:
+                                      bestBoats.passengersCapacity == null
+                                          ? null
+                                          : int.parse(
+                                            bestBoats.passengersCapacity!,
+                                          ),
                                 );
                               },
                               transitionsBuilder: (

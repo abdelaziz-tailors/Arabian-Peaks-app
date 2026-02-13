@@ -21,43 +21,59 @@ class AllBoatItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        allBoat.port!.name != null ?
-        Navigator.push(context, PageRouteBuilder(
-            pageBuilder: (context, animation, secondaryAnimation) {
-              return ReserveScreen(
-                isUpdate: false,
+        allBoat.port!.name != null
+            ? Navigator.push(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (context, animation, secondaryAnimation) {
+                  return ReserveScreen(
+                    isUpdate: false,
 
-                boatName: allBoat.name??'',
-                id: "${allBoat.id}",
-                boatId: "${allBoat.id}",
-                checkIn:'',
-                checkOut: '',
-                hours: '',
-                passengers: '',
-                location: '',
-                port: allBoat.port?.name??'',
-              );
-            },
-            transitionsBuilder:
-                (context, animation, secondaryAnimation, child) {
-              const begin = 1.2;
-              const end = 1.0;
-              const curve = Curves.fastEaseInToSlowEaseOut;
-              var tween = Tween(begin: begin, end: end)
-                  .chain(CurveTween(curve: curve));
-              var scaleAnimation = animation.drive(tween);
+                    boatName: allBoat.name ?? '',
+                    id: "${allBoat.id}",
+                    boatId: "${allBoat.id}",
+                    checkIn: '',
+                    checkOut: '',
+                    hours: '',
+                    passengers: '',
+                    location: '',
+                    port: allBoat.port?.name ?? '',
+                    maxPassengersCapacity:
+                        allBoat.passengersCapacity == null
+                            ? null
+                            : int.parse(allBoat.passengersCapacity!),
+                  );
+                },
+                transitionsBuilder: (
+                  context,
+                  animation,
+                  secondaryAnimation,
+                  child,
+                ) {
+                  const begin = 1.2;
+                  const end = 1.0;
+                  const curve = Curves.fastEaseInToSlowEaseOut;
+                  var tween = Tween(
+                    begin: begin,
+                    end: end,
+                  ).chain(CurveTween(curve: curve));
+                  var scaleAnimation = animation.drive(tween);
 
-              return ScaleTransition(scale: scaleAnimation, child: child);
-            }
-        )) :
-        FlutterToast.showToast('Port not available',type: ToastType.warning);
+                  return ScaleTransition(scale: scaleAnimation, child: child);
+                },
+              ),
+            )
+            : FlutterToast.showToast(
+              'Port not available',
+              type: ToastType.warning,
+            );
       },
 
-
-      child: _buildCard(context,allBoat),
+      child: _buildCard(context, allBoat),
     );
   }
-  Widget _buildCard(BuildContext context,AllBoatData allBoat) {
+
+  Widget _buildCard(BuildContext context, AllBoatData allBoat) {
     return Container(
       padding: EdgeInsets.all(8),
       decoration: BoxDecoration(
@@ -69,20 +85,22 @@ class AllBoatItem extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: CachedNetworkImage(
-              placeholder: (context, url) => Shimmer.fromColors(
-                  baseColor: Colors.grey[300]!,
-                  highlightColor: Colors.grey[100]!,
-                  child: Container(
-                    height: 110,
-                    width: 110,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: Colors.white,
+              placeholder:
+                  (context, url) => Shimmer.fromColors(
+                    baseColor: Colors.grey[300]!,
+                    highlightColor: Colors.grey[100]!,
+                    child: Container(
+                      height: 110,
+                      width: 110,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Colors.white,
+                      ),
                     ),
-                  )
-              ),
-              errorWidget: (context, url, error) =>const Icon(Icons.error_outline),
-              imageUrl: allBoat.photos?[0]??'',
+                  ),
+              errorWidget:
+                  (context, url, error) => const Icon(Icons.error_outline),
+              imageUrl: allBoat.photos?[0] ?? '',
               height: 110,
               width: 110,
               fit: BoxFit.cover,
@@ -96,7 +114,7 @@ class AllBoatItem extends StatelessWidget {
               SizedBox(
                 width: MediaQuery.of(context).size.width * 0.45,
                 child: Text(
-                  allBoat.name??'',
+                  allBoat.name ?? '',
                   overflow: TextOverflow.ellipsis,
                   style: TextStyles()
                       .getTitleStyle(fontSize: 16)
@@ -108,33 +126,40 @@ class AllBoatItem extends StatelessWidget {
                 child: Row(
                   spacing: 4,
                   children: [
-                    Text(allBoat.boatShape??'',
-                        style: TextStyles().getTitleStyle().copyWith(
-                            color: ColorResources.black950, fontWeight: FontWeight.w300)),
+                    Text(
+                      allBoat.boatShape ?? '',
+                      style: TextStyles().getTitleStyle().copyWith(
+                        color: ColorResources.black950,
+                        fontWeight: FontWeight.w300,
+                      ),
+                    ),
                     Container(
                       width: 4,
                       height: 4,
                       decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: ColorResources.primaryColor2700
+                        shape: BoxShape.circle,
+                        color: ColorResources.primaryColor2700,
                       ),
                     ),
                     Flexible(
                       child: Text(
-                          overflow: TextOverflow.ellipsis,
-                          '${allBoat.passengersCapacity??''} ${getTranslated("passenger", context)}',
-                          style: TextStyles().getTitleStyle().copyWith(
-                               fontWeight: FontWeight.w300)),
+                        overflow: TextOverflow.ellipsis,
+                        '${allBoat.passengersCapacity ?? ''} ${getTranslated("passenger", context)}',
+                        style: TextStyles().getTitleStyle().copyWith(
+                          fontWeight: FontWeight.w300,
+                        ),
+                      ),
                     ),
-
                   ],
                 ),
               ),
-              Text('${allBoat.locations!.isNotEmpty?
-              allBoat.locations![0].title : ''}',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyles().getTitleStyle().copyWith(
-                        fontWeight: FontWeight.w300)),
+              Text(
+                '${allBoat.locations!.isNotEmpty ? allBoat.locations![0].title : ''}',
+                overflow: TextOverflow.ellipsis,
+                style: TextStyles().getTitleStyle().copyWith(
+                  fontWeight: FontWeight.w300,
+                ),
+              ),
               SizedBox(height: 8),
               SizedBox(
                 width: MediaQuery.of(context).size.width * 0.50,
@@ -143,34 +168,55 @@ class AllBoatItem extends StatelessWidget {
                     Expanded(
                       child: CustomButton(
                         onTap: () {
-                          Navigator.push(context, PageRouteBuilder(
-                              pageBuilder: (context, animation, secondaryAnimation) {
+                          Navigator.push(
+                            context,
+                            PageRouteBuilder(
+                              pageBuilder: (
+                                context,
+                                animation,
+                                secondaryAnimation,
+                              ) {
                                 return ReserveScreen(
                                   isUpdate: false,
-
-                                  boatName: allBoat.name??'',
+                                  boatName: allBoat.name ?? '',
                                   id: "${allBoat.id}",
                                   boatId: "${allBoat.id}",
-                                  checkIn:'',
+                                  checkIn: '',
                                   checkOut: '',
                                   hours: '',
                                   passengers: '',
                                   location: '',
-                                  port: allBoat.port?.name??'',
+                                  port: allBoat.port?.name ?? '',
+                                  maxPassengersCapacity:
+                                      allBoat.passengersCapacity == null
+                                          ? null
+                                          : int.parse(
+                                            allBoat.passengersCapacity!,
+                                          ),
                                 );
                               },
-                              transitionsBuilder:
-                                  (context, animation, secondaryAnimation, child) {
+                              transitionsBuilder: (
+                                context,
+                                animation,
+                                secondaryAnimation,
+                                child,
+                              ) {
                                 const begin = 1.2;
                                 const end = 1.0;
                                 const curve = Curves.fastEaseInToSlowEaseOut;
-                                var tween = Tween(begin: begin, end: end)
-                                    .chain(CurveTween(curve: curve));
+                                var tween = Tween(
+                                  begin: begin,
+                                  end: end,
+                                ).chain(CurveTween(curve: curve));
                                 var scaleAnimation = animation.drive(tween);
 
-                                return ScaleTransition(scale: scaleAnimation, child: child);
-                              }
-                          ));
+                                return ScaleTransition(
+                                  scale: scaleAnimation,
+                                  child: child,
+                                );
+                              },
+                            ),
+                          );
                         },
 
                         title: '${getTranslated("reserve_now", context)}',
@@ -180,24 +226,34 @@ class AllBoatItem extends StatelessWidget {
                     SizedBox(width: 6),
                     GestureDetector(
                       onTap: () {
-                        final wishlist = Provider.of<WishlistController>(context, listen: false);
+                        final wishlist = Provider.of<WishlistController>(
+                          context,
+                          listen: false,
+                        );
                         wishlist.wishlistToggle(context, allBoat);
-                        },
+                      },
                       child: SvgPicture.asset(
                         height: 24,
                         width: 24,
-                        allBoat.isFavourite! ? 'assets/svg/fav.svg' : Images.hearticonsvg,
-                        color: allBoat.isFavourite! ? null : Colors.black,
+                        allBoat.isFavourite!
+                            ? 'assets/svg/fav.svg'
+                            : Images.hearticonsvg,
+                        colorFilter:
+                            allBoat.isFavourite!
+                                ? null
+                                : ColorFilter.mode(
+                                  Colors.black,
+                                  BlendMode.srcIn,
+                                ),
                       ),
                     ),
                   ],
                 ),
-              )
+              ),
             ],
-          )
+          ),
         ],
       ),
     );
   }
-
 }

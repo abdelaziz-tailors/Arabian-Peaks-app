@@ -56,5 +56,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSUserNotificationsUsageDescription</key>
+    <string>نحتاج الإشعارات لإرسال التنبيهات الهامة لك.</string>
+    <key>PermissionGroupNotification</key>
+    <string>Notification</string>
 </dict>
 </plist>

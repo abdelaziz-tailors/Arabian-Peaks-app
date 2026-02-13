@@ -291,6 +291,17 @@ class _BookingReservationsDetailsState
                                               booking?.location?.title ?? '',
                                           port: booking?.boat?.port?.name ?? '',
                                           boatName: '${booking?.boat?.name}',
+                                          maxPassengersCapacity:
+                                              booking
+                                                          ?.boat
+                                                          ?.passengersCapacity ==
+                                                      null
+                                                  ? null
+                                                  : int.parse(
+                                                    booking!
+                                                        .boat!
+                                                        .passengersCapacity!,
+                                                  ),
                                         );
                                       },
                                       transitionsBuilder: (
@@ -342,6 +353,17 @@ class _BookingReservationsDetailsState
                                               booking?.location?.title ?? '',
                                           port: booking?.boat?.port?.name ?? '',
                                           boatName: '${booking?.boat?.name}',
+                                          maxPassengersCapacity:
+                                              booking
+                                                          ?.boat
+                                                          ?.passengersCapacity ==
+                                                      null
+                                                  ? null
+                                                  : int.parse(
+                                                    booking!
+                                                        .boat!
+                                                        .passengersCapacity!,
+                                                  ),
                                         );
                                       },
                                       transitionsBuilder: (
@@ -377,7 +399,9 @@ class _BookingReservationsDetailsState
                         textColor: ColorResources.white,
                         color: ColorResources.primaryColor2700,
                         title:
-                            '${widget.status == 'completed' ? getTranslated('re_booking', context) : getTranslated('edit_reservation', context)}',
+                            '${widget.status == 'completed' ? getTranslated('re_'
+                                'booking', context) : getTranslated('edit_'
+                                'reservation', context)}',
                       ),
                     ),
                   ],

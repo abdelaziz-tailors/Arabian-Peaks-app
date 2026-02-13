@@ -111,7 +111,6 @@ class _WishlistScreenState extends State<WishlistScreen> {
                                           ) {
                                             return ReserveScreen(
                                               isUpdate: false,
-
                                               boatName:
                                                   products[index].name ?? '',
                                               id: "${products[index].id}",
@@ -124,6 +123,15 @@ class _WishlistScreenState extends State<WishlistScreen> {
                                               port:
                                                   products[index].port?.name ??
                                                   '',
+                                              maxPassengersCapacity:
+                                                  products[index]
+                                                              .passengersCapacity ==
+                                                          null
+                                                      ? null
+                                                      : int.parse(
+                                                        products[index]
+                                                            .passengersCapacity!,
+                                                      ),
                                             );
                                           },
                                           transitionsBuilder: (

@@ -20,19 +20,17 @@ class PassengerController with ChangeNotifier {
 
   PassengerController({required this.repositoryInterface});
 
-
-
   ///  Setter
   bool _isLoading = false;
   bool _passengersLoading = false;
   bool _removePassengersLoading = false;
-  PassengerDetailsModel? _passengerDetailsModel ;
+  PassengerDetailsModel? _passengerDetailsModel;
 
   /// Getters
   bool get isLoading => _isLoading;
   bool get passengersLoading => _passengersLoading;
-  PassengerDetailsModel? get passengerDetailsModel => _passengerDetailsModel ;
-  bool get removePassengersLoading => _removePassengersLoading ;
+  PassengerDetailsModel? get passengerDetailsModel => _passengerDetailsModel;
+  bool get removePassengersLoading => _removePassengersLoading;
 
   /// Var
   String? idCardFront;
@@ -44,7 +42,7 @@ class PassengerController with ChangeNotifier {
   TextEditingController phoneController = TextEditingController();
   TextEditingController nationalIdController = TextEditingController();
   TextEditingController nationalExpiryController = TextEditingController();
-@override
+  @override
   void dispose() {
     nameController.dispose();
     emailController.dispose();
@@ -53,11 +51,13 @@ class PassengerController with ChangeNotifier {
     nationalExpiryController.dispose();
     super.dispose();
   }
+
   /// تحديث صورة الهوية الخلفية
   void setFrontIdImage(String imagePath) {
     idCardFront = imagePath;
     notifyListeners();
   }
+
   void setBackIdImage(String imagePath) {
     idCardBack = imagePath;
     notifyListeners();
@@ -69,7 +69,9 @@ class PassengerController with ChangeNotifier {
     if (responseModel.response != null &&
         responseModel.response?.statusCode == 200) {
       _isLoading = false;
-      _passengerDetailsModel = PassengerDetailsModel.fromJson(responseModel.response?.data);
+      _passengerDetailsModel = PassengerDetailsModel.fromJson(
+        responseModel.response?.data,
+      );
     } else {
       _isLoading = false;
     }
@@ -78,9 +80,10 @@ class PassengerController with ChangeNotifier {
     return responseModel;
   }
 
-
   Future<void> addPassengers(context) async {
-    final uri = Uri.parse('${AppConstants.baseUrl}v1/reservations/${prefs?.getString('reservationId')}/passengers');
+    final uri = Uri.parse(
+      '${AppConstants.baseUrl}v1/reservations/${prefs?.getString('reservationId')}/passengers',
+    );
     String token = prefs?.getString('token') ?? '';
     _passengersLoading = true;
     notifyListeners();
@@ -95,10 +98,16 @@ class PassengerController with ChangeNotifier {
       request.fields['nationalId'] = nationalIdController.text;
       request.fields['nationalIdExpireDate'] = nationalExpiryController.text;
 
-      if (idCardFront != null && File(idCardFront!).existsSync() &&
-          idCardBack != null && File(idCardBack!).existsSync()) {
-        request.files.add(await http.MultipartFile.fromPath('idCardFront', idCardFront!));
-        request.files.add(await http.MultipartFile.fromPath('idCardBack', idCardBack!));
+      if (idCardFront != null &&
+          File(idCardFront!).existsSync() &&
+          idCardBack != null &&
+          File(idCardBack!).existsSync()) {
+        request.files.add(
+          await http.MultipartFile.fromPath('idCardFront', idCardFront!),
+        );
+        request.files.add(
+          await http.MultipartFile.fromPath('idCardBack', idCardBack!),
+        );
       } else {
         ToastHelper.showError('صورة الهوية غير موجودة');
         _passengersLoading = false;
@@ -116,17 +125,21 @@ class PassengerController with ChangeNotifier {
       }
 
       if (response.statusCode == 200 && jsonData['status'] == 200) {
-        Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const PassengersDetails()), (route) => false , );
-        nationalExpiryController.clear() ;
-        nationalIdController.clear() ;
-        nameController.clear() ;
-        emailController.clear() ;
-        phoneController.clear() ;
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => const PassengersDetails()),
+          (route) => false,
+        );
+        nationalExpiryController.clear();
+        nationalIdController.clear();
+        nameController.clear();
+        emailController.clear();
+        phoneController.clear();
       } else {
         ToastHelper.showError(jsonData['message'] ?? 'حدث خطأ غير معروف');
       }
     } catch (e, stackTrace) {
-      print("StackTrace: $stackTrace");
+      debugPrint("StackTrace: $stackTrace");
     } finally {
       _passengersLoading = false;
       notifyListeners();
@@ -143,29 +156,35 @@ class PassengerController with ChangeNotifier {
     if (pathOrUrl.startsWith('http')) {
       // الصورة من الإنترنت → ما تضيفها في Multipart
       // ممكن تخلي السيرفر يحتفظ بالرابط زي ما هو، أو تتجاهل الإضافة
-      print('$fieldName is a remote image, skipping upload');
+      debugPrint('$fieldName is a remote image, skipping upload');
     } else {
       final file = File(pathOrUrl);
       if (file.existsSync()) {
-        request.files.add(await http.MultipartFile.fromPath(fieldName, pathOrUrl));
+        request.files.add(
+          await http.MultipartFile.fromPath(fieldName, pathOrUrl),
+        );
       } else {
         throw Exception('الملف المحلي $fieldName غير موجود');
       }
     }
   }
+
   String formatDateForServer(String input) {
     try {
       // يفترض أن التاريخ داخل النص يكون مثل 01-01-2030
       final parsed = DateFormat('dd-MM-yyyy').parseStrict(input);
       return DateFormat('yyyy-MM-dd').format(parsed);
     } catch (e) {
-      print('خطأ في تنسيق التاريخ: $input');
+      debugPrint('خطأ في تنسيق التاريخ: $input');
       return input;
     }
   }
 
-
-  Future<void> updatePassengers(BuildContext context, {passengerId,reservationsId}) async {
+  Future<void> updatePassengers(
+    BuildContext context, {
+    passengerId,
+    reservationsId,
+  }) async {
     final uri = Uri.parse('${AppConstants.baseUrl}v1/passengers/$passengerId');
     final token = prefs?.getString('token') ?? '';
     _passengersLoading = true;
@@ -182,7 +201,9 @@ class PassengerController with ChangeNotifier {
       request.fields['email'] = emailController.text;
       request.fields['phone'] = phoneController.text;
       request.fields['nationalId'] = nationalIdController.text;
-      request.fields['nationalIdExpireDate'] = formatDateForServer(nationalExpiryController.text);
+      request.fields['nationalIdExpireDate'] = formatDateForServer(
+        nationalExpiryController.text,
+      );
 
       // أضف هذا فقط إذا السيرفر يتطلب PUT
       request.fields['_method'] = 'PUT';
@@ -214,25 +235,30 @@ class PassengerController with ChangeNotifier {
       try {
         jsonData = jsonDecode(responseData);
       } catch (e) {
-        print('فشل في تحليل JSON: $responseData');
+        debugPrint('فشل في تحليل JSON: $responseData');
         _passengersLoading = false;
         notifyListeners();
         return;
       }
 
-      print('RESPONSE JSON: $jsonData');
+      debugPrint('RESPONSE JSON: $jsonData');
 
-      if (response.statusCode == 200 && jsonData['status'] == 200) {
+      if (response.statusCode == 200 &&
+          jsonData['status'] == 200 &&
+          context.mounted) {
         Navigator.pop(context);
-        getPassenger(context) ;
-        Provider.of<BookingController>(context, listen: false).fetchOneReservations(context, id: reservationsId);
+        getPassenger(context);
+        Provider.of<BookingController>(
+          context,
+          listen: false,
+        ).fetchOneReservations(context, id: reservationsId);
         ToastHelper.showSuccess('${jsonData['message']}');
       } else {
         ToastHelper.showError(jsonData['message'] ?? 'حدث خطأ غير معروف');
       }
     } catch (e, stackTrace) {
-      print("Exception: $e");
-      print("StackTrace: $stackTrace");
+      debugPrint("Exception: $e");
+      debugPrint("StackTrace: $stackTrace");
       ToastHelper.showError('حدث خطأ أثناء التحديث');
     } finally {
       _passengersLoading = false;
@@ -240,38 +266,44 @@ class PassengerController with ChangeNotifier {
     }
   }
 
-  Future<ApiResponse> deletePassenger( context,
-      {required id,
-      reservationsId
-      }) async {
+  Future<ApiResponse> deletePassenger(
+    context, {
+    required id,
+    reservationsId,
+  }) async {
     _removePassengersLoading = true;
     notifyListeners();
 
     // Fetching input values
 
     ApiResponse responseModel = await repositoryInterface.deletePassenger(id);
-   try{
-     if (responseModel.response != null &&
-         responseModel.response?.statusCode == 200) {
-       _removePassengersLoading = false ;
-       final data = responseModel.response?.data;
-       if(data['status'] == 200 ){
-         FlutterToast.showToast('${data['message']}',type: ToastType.success);
-         Navigator.pop(context);
-         getPassenger(context) ;
-         Provider.of<BookingController>(context,listen: false).fetchOneReservations(context, id: reservationsId);
-       }
-     } else {
-       FlutterToast.showToast('${responseModel.response?.data['message']}',type: ToastType.warning);
-       _removePassengersLoading = false;
-     }
-   }catch(e){
-     ApiChecker.checkApi(responseModel);
-   }
+    try {
+      if (responseModel.response != null &&
+          responseModel.response?.statusCode == 200) {
+        _removePassengersLoading = false;
+        final data = responseModel.response?.data;
+        if (data['status'] == 200) {
+          FlutterToast.showToast('${data['message']}', type: ToastType.success);
+          Navigator.pop(context);
+          getPassenger(context);
+          Provider.of<BookingController>(
+            context,
+            listen: false,
+          ).fetchOneReservations(context, id: reservationsId);
+        }
+      } else {
+        FlutterToast.showToast(
+          '${responseModel.response?.data['message']}',
+          type: ToastType.warning,
+        );
+        _removePassengersLoading = false;
+      }
+    } catch (e) {
+      ApiChecker.checkApi(responseModel);
+    }
 
     _removePassengersLoading = false;
     notifyListeners();
     return responseModel;
   }
-
 }

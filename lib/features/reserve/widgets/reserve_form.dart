@@ -1,6 +1,7 @@
 import 'package:arabian_peaks_app/features/reserve/controller/reserve_controller.dart';
 import 'package:arabian_peaks_app/utils/flutter_toast.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import '../../../localization/language_constrants.dart';
@@ -24,6 +25,7 @@ class ReserveForm extends StatefulWidget {
   final String port;
   final String boatName;
   final bool isUpdate;
+  final int? maxPassengersCapacity;
 
   const ReserveForm({
     super.key,
@@ -37,6 +39,7 @@ class ReserveForm extends StatefulWidget {
     required this.location,
     required this.port,
     required this.boatId,
+    required this.maxPassengersCapacity,
   });
 
   @override
@@ -125,7 +128,9 @@ class _ReserveFormState extends State<ReserveForm> {
               '${getTranslated('enter_passengers', context)}',
               controller: viewModel.passengersCountController,
               keyboardType: TextInputType.number,
-              validator: _validateNumberField,
+              validator:
+                  (v) => _validateNumberField(v, widget.maxPassengersCapacity),
+              formatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9]'))],
             ),
             const SizedBox(height: 12),
             _buildTitle('${getTranslated('location', context)}'),
@@ -182,6 +187,7 @@ class _ReserveFormState extends State<ReserveForm> {
     bool readOnly = false,
     TextInputType keyboardType = TextInputType.text,
     String? Function(String?)? validator,
+    List<TextInputFormatter>? formatters,
   }) {
     return CustomTextFormFiled(
       borderColor: Colors.white,
@@ -190,6 +196,7 @@ class _ReserveFormState extends State<ReserveForm> {
       controller: controller,
       textInputType: keyboardType,
       validator: validator,
+      formatter: formatters,
     );
   }
 
@@ -226,12 +233,15 @@ class _ReserveFormState extends State<ReserveForm> {
     return null;
   }
 
-  String? _validateNumberField(String? value) {
+  String? _validateNumberField(String? value, int? maxValue) {
     if (value == null || value.trim().isEmpty) {
       return '${getTranslated('this_field_is_required', context)}';
     }
     if (int.tryParse(value) == null || int.parse(value) <= 0) {
       return '${getTranslated('valid_number', context)}';
+    }
+    if (maxValue != null && int.parse(value.trim()) > maxValue) {
+      return '${getTranslated('boat_capacity_is', context)} $maxValue ${getTranslated('passengers', context)}';
     }
     return null;
   }

@@ -279,6 +279,6 @@
   "logout_all_devices" : "You must sign out of other devices. You can select this option if someone else is using your account.",
   "please_make_sure_your_internet_service_is_available_and_try_again": "Please make sure your internet service is available and try again",
   "try_again": "Try Again",
-  "mark_as_read": "Mark as Read"
-
+  "mark_as_read": "Mark as Read",
+  "boat_capacity_is": "Boat capacity is"
 }

@@ -2,7 +2,7 @@ import 'package:arabian_peaks_app/main.dart';
 import 'package:arabian_peaks_app/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../core/resources/ font_manager.dart';
+import '../core/resources/font_manager.dart';
 import '../themes/controllers/theme_controller.dart';
 
 String getLangCode(BuildContext context) => Localizations.localeOf(context).languageCode;

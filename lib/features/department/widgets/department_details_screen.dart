@@ -7,7 +7,7 @@ import 'package:skeletonizer/skeletonizer.dart';
 import 'package:arabian_peaks_app/features/department/controller/department_controller.dart';
 import 'package:arabian_peaks_app/features/department/widgets/update_department_screen.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../../shared/component/appbars/ custom_app_bar.dart';
+import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../utils/colors.dart';
 import '../../../utils/custom_themes.dart';
 import '../../employees/widgets/add_new_employee.dart';

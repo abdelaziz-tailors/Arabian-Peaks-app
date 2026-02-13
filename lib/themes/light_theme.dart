@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../core/resources/ font_manager.dart';
+import '../core/resources/font_manager.dart';
 
 ThemeData light(
   String langCode, {

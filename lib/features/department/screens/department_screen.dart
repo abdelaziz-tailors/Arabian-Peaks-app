@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../../../shared/component/appbars/ custom_app_bar.dart';
+import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/widgets/animated_list_view_widget.dart';
 import '../../../utils/custom_themes.dart';

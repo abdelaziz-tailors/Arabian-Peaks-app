@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../core/resources/ font_manager.dart';
+import '../../core/resources/font_manager.dart';
 import '../../utils/custom_themes.dart';
 
 class CustomText extends StatelessWidget {

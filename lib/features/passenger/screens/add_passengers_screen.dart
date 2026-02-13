@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../helpers/validator.dart';
 import '../../../localization/language_constrants.dart';
-import '../../../shared/component/appbars/ custom_app_bar.dart';
+import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/component/custom_text.dart';
 import '../../../shared/component/inputs/ new/ customTextFormField. dart.dart';
@@ -18,7 +18,7 @@ import '../../../utils/images.dart';
 import '../controller/passenger_controller.dart';
 
 class AddPassengerScreen extends StatefulWidget {
-  final bool? newPassenger ;
+  final bool? newPassenger;
   const AddPassengerScreen({super.key, this.newPassenger});
 
   @override
@@ -31,32 +31,37 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
   final TextEditingController checkOutController = TextEditingController();
   @override
   void initState() {
-    final viewModel = Provider.of<PassengerController>(context, listen: false) ;
-    viewModel.nameController.clear() ;
-    viewModel.emailController.clear() ;
-    viewModel.phoneController.clear() ;
+    final viewModel = Provider.of<PassengerController>(context, listen: false);
+    viewModel.nameController.clear();
+    viewModel.emailController.clear();
+    viewModel.phoneController.clear();
     viewModel.nationalIdController.clear();
-    viewModel.nationalExpiryController.clear() ;
-    viewModel.idCardFront = null ;
-    viewModel.idCardBack = null ;
+    viewModel.nationalExpiryController.clear();
+    viewModel.idCardFront = null;
+    viewModel.idCardBack = null;
 
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
-    final viewmodel = Provider.of<PassengerController>(context, listen: false);
+    final viewModel = Provider.of<PassengerController>(context, listen: false);
     return GestureDetector(
       onTap: () {
         FocusManager.instance.primaryFocus?.unfocus();
       },
-      child: WillPopScope(
-        onWillPop: () async {
-          widget.newPassenger != null ? '': ToastHelper.showWarning('${getTranslated('add_passenger_first', context)}');
-          return  widget.newPassenger != null ? true : false;
+      child: PopScope(
+        canPop: widget.newPassenger != null,
+        onPopInvokedWithResult: (didPop, result) {
+          if (!didPop) {
+            ToastHelper.showWarning(
+              getTranslated('add_passenger_first', context) ?? '',
+            );
+          }
         },
         child: Scaffold(
-          appBar:  CustomAppBar(
-            onBackPress: (){
+          appBar: CustomAppBar(
+            onBackPress: () {
               Navigator.pop(context);
             },
             showIcon: widget.newPassenger != null ? true : false,
@@ -67,26 +72,43 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
             child: Form(
               key: _formKey,
               child: SingleChildScrollView(
-                keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildHeader(),
-                    const SizedBox(height: 16,),
-                    _buildTextField('${getTranslated('passenger_name', context)}', viewmodel.nameController, '${getTranslated('enter_passenger_name', context)}',TextInputType.name,validator: Validator.validateUsername ),
-                    const SizedBox(height: 12,),
-                    _buildTextField('${getTranslated('email_address', context)}', viewmodel.emailController,'${getTranslated('enter_passenger_email', context)}',TextInputType.emailAddress,validator: Validator.validateEmail),
-                    IDPhoneValidationScreen(controller: viewmodel.phoneController,),
-                    CustomIdCardNumberField(
-                      controller: viewmodel.nationalIdController,
+                    const SizedBox(height: 16),
+                    _buildTextField(
+                      '${getTranslated('passenger_name', context)}',
+                      viewModel.nameController,
+                      '${getTranslated('enter_passenger_name', context)}',
+                      TextInputType.name,
+                      validator: Validator.validateUsername,
                     ),
-                    const SizedBox(height: 12,),
-        
-                    _buildDateField('${getTranslated('expire_date', context)}', viewmodel.nationalExpiryController),
-                    const SizedBox(height: 12,),
+                    const SizedBox(height: 12),
+                    _buildTextField(
+                      '${getTranslated('email_address', context)}',
+                      viewModel.emailController,
+                      '${getTranslated('enter_passenger_email', context)}',
+                      TextInputType.emailAddress,
+                      validator: Validator.validateEmail,
+                    ),
+                    IDPhoneValidationScreen(
+                      controller: viewModel.phoneController,
+                    ),
+                    CustomIdCardNumberField(
+                      controller: viewModel.nationalIdController,
+                    ),
+                    const SizedBox(height: 12),
+
+                    _buildDateField(
+                      '${getTranslated('expire_date', context)}',
+                      viewModel.nationalExpiryController,
+                    ),
+                    const SizedBox(height: 12),
                     _buildIdCardSection(),
-                    _buildSubmitButton(viewmodel),
-        
+                    _buildSubmitButton(viewModel),
                   ],
                 ),
               ),
@@ -101,19 +123,30 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 12,),
-        Text('${getTranslated('hi', context)}', style: TextStyles().getRegularStyle()),
-        const SizedBox(height: 12,),
+        const SizedBox(height: 12),
+        Text(
+          '${getTranslated('hi', context)}',
+          style: TextStyles().getRegularStyle(),
+        ),
+        const SizedBox(height: 12),
         Text(
           '${getTranslated('required_fields_fill', context)}',
           style: TextStyles().getTitleStyle().copyWith(
-              fontSize: 16, fontWeight: FontWeight.w300),
+            fontSize: 16,
+            fontWeight: FontWeight.w300,
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildTextField(String label, TextEditingController controller, String hint,TextInputType? textInputType,{String? Function(String?)? validator}) {
+  Widget _buildTextField(
+    String label,
+    TextEditingController controller,
+    String hint,
+    TextInputType? textInputType, {
+    String? Function(String?)? validator,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -122,7 +155,12 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
         CustomTextFormFiled(
           borderColor: Colors.white,
           textInputType: textInputType,
-          validator: validator?? (value) => value == null || value.isEmpty ? '${getTranslated('please_enter', context)} $label' : null,
+          validator:
+              validator ??
+              (value) =>
+                  value == null || value.isEmpty
+                      ? '${getTranslated('please_enter', context)} $label'
+                      : null,
           height: 14,
           hintText: hint,
           controller: controller,
@@ -150,13 +188,15 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
 
   Widget _buildIdCardSection() {
     return GestureDetector(
-      onTap: () => Get.navigator!.push(
-        MaterialPageRoute(
-          builder: (context) =>  IdCardWidget(
-            appBarTitle: '${getTranslated('add_passenger', context)}',
-          )
-        ),
-      ),
+      onTap:
+          () => Get.navigator!.push(
+            MaterialPageRoute(
+              builder:
+                  (context) => IdCardWidget(
+                    appBarTitle: '${getTranslated('add_passenger', context)}',
+                  ),
+            ),
+          ),
       child: Container(
         height: 50,
         decoration: BoxDecoration(
@@ -180,7 +220,11 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
                 borderRadius: BorderRadius.circular(5),
                 color: Colors.white,
               ),
-              child: ArrowBackWidget(icon: 'assets/svg/Icons_arrow.svg', height: 22, width: 22),
+              child: ArrowBackWidget(
+                icon: 'assets/svg/Icons_arrow.svg',
+                height: 22,
+                width: 22,
+              ),
             ),
           ],
         ),
@@ -196,12 +240,17 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
           children: [
             Text(
               label,
-              style: TextStyles().getSupDescriptionStyle().copyWith(color: ColorResources.black950),
+              style: TextStyles().getSupDescriptionStyle().copyWith(
+                color: ColorResources.black950,
+              ),
             ),
             Text(
               '*',
               style: TextStyles().getSupDescriptionStyle().copyWith(
-                  fontSize: 20, fontWeight: FontWeight.w300, color: Colors.red),
+                fontSize: 20,
+                fontWeight: FontWeight.w300,
+                color: Colors.red,
+              ),
             ),
           ],
         ),
@@ -229,10 +278,15 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
     );
   }
 
-  Future<void> _selectDate(BuildContext context, TextEditingController controller) async {
+  Future<void> _selectDate(
+    BuildContext context,
+    TextEditingController controller,
+  ) async {
     DateTime currentDate = DateTime.now();
     DateTime firstDate = DateTime.now();
-    DateTime lastDate = DateTime(currentDate.year + 50); // الحد الأقصى: بعد 50 سنة
+    DateTime lastDate = DateTime(
+      currentDate.year + 50,
+    ); // الحد الأقصى: بعد 50 سنة
 
     // محاولة تحويل التاريخ الموجود في controller إلى DateTime
     DateTime initialDate = currentDate;
@@ -245,7 +299,8 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
           int day = int.parse(parts[2]);
           initialDate = DateTime(year, month, day);
           // التأكد من أن التاريخ ضمن النطاق المسموح
-          if (initialDate.isBefore(firstDate) || initialDate.isAfter(lastDate)) {
+          if (initialDate.isBefore(firstDate) ||
+              initialDate.isAfter(lastDate)) {
             initialDate = currentDate;
           }
         }
@@ -265,8 +320,12 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
           data: ThemeData.light().copyWith(
             primaryColor: ColorResources.primaryColor700,
             hintColor: ColorResources.primaryColor700,
-            colorScheme: const ColorScheme.light(primary: ColorResources.primaryColor700),
-            buttonTheme: const ButtonThemeData(textTheme: ButtonTextTheme.primary),
+            colorScheme: const ColorScheme.light(
+              primary: ColorResources.primaryColor700,
+            ),
+            buttonTheme: const ButtonThemeData(
+              textTheme: ButtonTextTheme.primary,
+            ),
           ),
           child: child!,
         );

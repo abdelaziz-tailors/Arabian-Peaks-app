@@ -1,5 +1,5 @@
 import 'package:arabian_peaks_app/features/company/controller/company_controller.dart';
-import 'package:arabian_peaks_app/shared/component/appbars/%20custom_app_bar.dart';
+import 'package:arabian_peaks_app/shared/component/appbars/custom_app_bar.dart';
 import 'package:arabian_peaks_app/shared/component/inputs/custom_textfield_widget.dart';
 import 'package:arabian_peaks_app/utils/custom_themes.dart';
 import 'package:flutter/material.dart';

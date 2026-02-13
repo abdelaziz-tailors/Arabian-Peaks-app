@@ -13,7 +13,7 @@ class EmpCompanyWid extends StatelessWidget {
       spacing: 12,
       children: [
         CustomNetworkImage(
-          url: company!.logo!,
+          url: company?.logo ?? '',
           width: double.infinity,
           height: 150,
           fit: BoxFit.cover,

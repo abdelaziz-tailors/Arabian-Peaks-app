@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../localization/language_constrants.dart';
-import '../../../../shared/component/appbars/ custom_app_bar.dart';
+import '../../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../../shared/component/button/custom_button.dart';
 import '../../../../shared/component/custom_text.dart';
 import '../../../../shared/component/inputs/custom_text_form_field_password.dart';

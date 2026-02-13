@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../helpers/validator.dart';
 import '../../../localization/language_constrants.dart';
-import '../../../shared/component/appbars/ custom_app_bar.dart';
+import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/component/custom_text.dart';
 import '../../../shared/component/inputs/ new/ customTextFormField. dart.dart';
@@ -12,11 +12,17 @@ import 'company_pick_image.dart';
 import 'country_widget.dart';
 
 class EditCompanyProfileScreen extends StatefulWidget {
-  final String image ;
-  final String country ;
-  final String name ;
-  final String description ;
-  const EditCompanyProfileScreen({super.key, required this.image, required this.name, required this.description, required this.country});
+  final String image;
+  final String country;
+  final String name;
+  final String description;
+  const EditCompanyProfileScreen({
+    super.key,
+    required this.image,
+    required this.name,
+    required this.description,
+    required this.country,
+  });
 
   @override
   State<EditCompanyProfileScreen> createState() =>
@@ -33,7 +39,6 @@ class _EditCompanyProfileScreenState extends State<EditCompanyProfileScreen> {
     provider.companyDescriptionController.text = widget.description;
   }
 
-
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -46,11 +51,16 @@ class _EditCompanyProfileScreenState extends State<EditCompanyProfileScreen> {
           title: '${getTranslated('edit_company_info', context)}',
         ),
         body: Consumer<CompanyController>(
-          builder: (BuildContext context, CompanyController view, Widget? child) {
-            return  Padding(
-              padding:  EdgeInsets.symmetric(horizontal: 16.0),
+          builder: (
+            BuildContext context,
+            CompanyController view,
+            Widget? child,
+          ) {
+            return Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.0),
               child: SingleChildScrollView(
-                keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
                 child: Form(
                   key: _formKey,
                   child: Padding(
@@ -58,41 +68,39 @@ class _EditCompanyProfileScreenState extends State<EditCompanyProfileScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(
-                          height: 12,
-                        ),
-                         CompanyPickImage(
-                           image: widget.image,
-                         ),
+                        SizedBox(height: 12),
+                        CompanyPickImage(image: widget.image),
                         SizedBox(height: 26),
-                         CustomText('${getTranslated('company_name', context)}'),
+                        CustomText('${getTranslated('company_name', context)}'),
                         SizedBox(height: 8),
                         CustomTextFormFiled(
                           borderColor: Colors.white,
                           height: 12,
                           controller: view.companyNameController,
-                          hintText: '${getTranslated('enter_company_name', context)}',
+                          hintText:
+                              '${getTranslated('enter_company_name', context)}',
                           textInputType: TextInputType.text,
 
                           validator: Validator.validateUsername,
                         ),
                         SizedBox(height: 12),
-                         CustomText('${getTranslated('country', context)}'),
+                        CustomText('${getTranslated('country', context)}'),
                         SizedBox(height: 8),
-                         CountryWidget(country: widget.country,),
+                        CountryWidget(country: widget.country),
                         SizedBox(height: 12),
-                         CustomText('${getTranslated('description', context)}'),
+                        CustomText('${getTranslated('description', context)}'),
                         SizedBox(height: 8),
                         CustomTextFormFiled(
                           controller: view.companyDescriptionController,
-                          hintText: '${getTranslated('enter_description', context)}',
+                          hintText:
+                              '${getTranslated('enter_description', context)}',
                           maxLines: 3,
                           borderColor: Colors.white,
-                          readOnly:  view.userAddCompany!=null ? true : false,
+                          readOnly: view.userAddCompany != null ? true : false,
                         ),
                         SizedBox(height: 12),
                         // Save Button
-                         CustomButton(
+                        CustomButton(
                           loading: view.isLoading,
                           loadColor: Colors.white,
                           title: '${getTranslated('save', context)}',
@@ -110,7 +118,7 @@ class _EditCompanyProfileScreenState extends State<EditCompanyProfileScreen> {
                   ),
                 ),
               ),
-            ) ;
+            );
           },
         ),
       ),

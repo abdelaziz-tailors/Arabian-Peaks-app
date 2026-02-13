@@ -1,9 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:arabian_peaks_app/di_container.dart';
 import 'package:arabian_peaks_app/features/company/domain/domain/company_repo_interface.dart';
 import 'package:arabian_peaks_app/utils/app_constants.dart';
 import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../data/models/api_response.dart';
@@ -183,59 +185,67 @@ class CompanyController with ChangeNotifier {
     final uri = Uri.parse('${AppConstants.baseUrl}v1/me/company');
     String token = '${prefs?.getString('token')}';
 
-    _isLoading = true; // تفعيل حالة التحميل
+    _isLoading = true;
     notifyListeners();
 
     try {
-      var request = http.MultipartRequest('POST', uri);
-      request.headers.addAll({
+      final dio = sl.get<Dio>();
+
+      dio.options.headers = {
         'Authorization': 'Bearer $token',
-        'Content-Type': 'application/json',
         'Accept': 'application/json',
         'lang': 'ar',
+      };
+
+      FormData formData = FormData.fromMap({
+        '_method': 'PUT',
+        'name': companyNameController.text,
+        'description': companyDescriptionController.text,
+        if (countryId != null) 'countryId': countryId,
+        if (imagePath != null && File(imagePath!).existsSync())
+          'logo': await MultipartFile.fromFile(
+            imagePath!,
+            filename: imagePath!.split('/').last,
+          ),
       });
 
-      request.fields['_method'] = 'PUT';
-      request.fields['name'] = companyNameController.text;
-      request.fields['description'] = companyDescriptionController.text;
+      final response = await dio.post(uri.toString(), data: formData);
 
-      if (countryId != null) {
-        request.fields['countryId'] = countryId!;
-      }
-
-      // ✅ الصورة اختيارية
-      if (imagePath != null && File(imagePath!).existsSync()) {
-        request.files.add(
-          await http.MultipartFile.fromPath('logo', imagePath!),
-        );
-      }
-
-      if (request.files.isNotEmpty) {}
-
-      var response = await request.send();
-      String responseData = await response.stream.bytesToString();
-      dynamic jsonData;
-      try {
-        jsonData = jsonDecode(responseData);
-      } catch (e) {
-        _isLoading = false;
-        notifyListeners();
-        return;
-      }
+      final jsonData = response.data;
 
       if (response.statusCode == 200) {
-        ToastHelper.showSuccess('${jsonData['message']}');
+        if (jsonData['status'].toString() != '200') {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(jsonData['message']),
+              backgroundColor: Colors.red,
+            ),
+          );
+        } else {
+          ToastHelper.showSuccess(jsonData['message']);
+        }
         Navigator.pop(context);
         getMyCompanyProfile(context);
       } else {
         String errorMessage = jsonData['message'] ?? "حدث خطأ غير متوقع";
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(errorMessage)));
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(errorMessage), backgroundColor: Colors.red),
+        );
       }
+    } on DioException catch (e) {
+      String errorMessage = "حدث خطأ غير متوقع";
+
+      if (e.response != null && e.response?.data != null) {
+        errorMessage = e.response?.data['message'] ?? errorMessage;
+      }
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(errorMessage), backgroundColor: Colors.red),
+      );
     } catch (_) {
     } finally {
-      _isLoading = false; // إيقاف التحميل بعد انتهاء الطلب
+      _isLoading = false;
       notifyListeners();
     }
   }

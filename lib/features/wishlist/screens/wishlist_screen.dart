@@ -7,7 +7,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../localization/language_constrants.dart';
-import '../../../shared/component/appbars/ custom_app_bar.dart';
+import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/widgets/no_data_found_screen.dart';
 import '../../boat_details/screens/boat_details_screen.dart';
 import '../../reserve/screens/reserve_screen.dart';

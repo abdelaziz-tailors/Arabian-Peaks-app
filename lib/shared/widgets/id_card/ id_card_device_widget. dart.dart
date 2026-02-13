@@ -10,7 +10,7 @@ import '../../../localization/language_constrants.dart';
 import '../../../main.dart';
 import '../../../utils/custom_themes.dart';
 import '../../../utils/flutter_toast.dart';
-import '../../component/appbars/ custom_app_bar.dart';
+import '../../component/appbars/custom_app_bar.dart';
 import '../../component/button/custom_button.dart';
 
 class IdCardWidget extends StatelessWidget {

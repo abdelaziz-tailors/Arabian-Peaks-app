@@ -6,7 +6,6 @@ class FontConstants {
   }
 }
 
-
 class FontWeightManager {
   static const FontWeight extraBold = FontWeight.w900;
   static const FontWeight bold = FontWeight.w800;

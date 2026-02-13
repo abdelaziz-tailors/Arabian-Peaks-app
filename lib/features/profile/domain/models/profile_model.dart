@@ -106,7 +106,7 @@ class Department {
   int? id;
   String? name;
   String? description;
-  int? isActive;
+  String? isActive;
   String? createdAt;
   String? updatedAt;
   Company? company;

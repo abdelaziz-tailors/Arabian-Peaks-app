@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../localization/language_constrants.dart';
-import '../../../shared/component/appbars/ custom_app_bar.dart';
+import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../widgets/reserve_form.dart';
 
 class ReserveScreen extends StatelessWidget {

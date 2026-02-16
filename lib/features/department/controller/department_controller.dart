@@ -124,9 +124,11 @@ class DepartmentController with ChangeNotifier {
           }
         } else {
           _isDepartmentLoading = false;
+          ToastHelper.showWarning(responseModel.response?.data['message']);
         }
       } else {
         _isDepartmentLoading = false;
+        ToastHelper.showError(responseModel.response?.data['message']);
       }
     } catch (e) {
       ApiChecker.checkApi(responseModel);

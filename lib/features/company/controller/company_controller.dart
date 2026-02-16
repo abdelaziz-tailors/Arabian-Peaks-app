@@ -137,29 +137,31 @@ class CompanyController with ChangeNotifier {
       }
 
       if (response.statusCode == 200) {
-        ToastHelper.showSuccess('${jsonData['message']}');
+        if(jsonData['status'].toString() == '200'){
+          ToastHelper.showSuccess('${jsonData['message']}');
 
-        if (context.mounted) {
-          showDialog(
-            context: context,
-            builder:
-                (context) => CongratulationsDialog(
-                  title: 'Congratulations!',
-                  message: 'Your account has been successfully created',
-                  buttonText: 'Get Started',
-                  buttonColor: ColorResources.primaryColor2700,
-                  textButtonColor: Colors.white,
-                  onTap: () {
-                    if (Navigator.canPop(context)) {
-                      Navigator.of(context).pop();
-                    }
-                  },
-                ),
-          );
-        }
+          if (context.mounted) {
+            showDialog(
+              context: context,
+              builder:
+                  (context) => CongratulationsDialog(
+                    title: 'Congratulations!',
+                    message: 'Your account has been successfully created',
+                    buttonText: 'Get Started',
+                    buttonColor: ColorResources.primaryColor2700,
+                    textButtonColor: Colors.white,
+                    onTap: () {
+                      if (Navigator.canPop(context)) {
+                        Navigator.of(context).pop();
+                      }
+                    },
+                  ),
+            );
+          }
 
-        userAddCompany = '${jsonData['status']}';
-        if (context.mounted) getMyCompanyProfile(context);
+          userAddCompany = '${jsonData['status']}';
+          if (context.mounted) getMyCompanyProfile(context);
+        } else {ToastHelper.showError('${jsonData['message']}');}
       } else {
         if (jsonData is Map && jsonData.containsKey('message')) {
           var errorMessage = jsonData['message'];

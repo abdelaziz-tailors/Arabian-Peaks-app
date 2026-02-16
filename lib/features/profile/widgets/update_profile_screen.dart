@@ -10,7 +10,6 @@ import '../../../shared/component/custom_text.dart';
 import '../../../shared/component/inputs/ new/ customTextFormField. dart.dart';
 import '../../../shared/widgets/id_phone_validation_screen.dart';
 
-
 class UpdateProfileScreen extends StatefulWidget {
   const UpdateProfileScreen({super.key});
 
@@ -24,7 +23,10 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   @override
   void initState() {
     super.initState();
-    final profileViewModel = Provider.of<ProfileController>(context, listen: false);
+    final profileViewModel = Provider.of<ProfileController>(
+      context,
+      listen: false,
+    );
     profileViewModel.initializeControllers();
   }
 
@@ -35,46 +37,71 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         FocusManager.instance.primaryFocus?.unfocus();
       },
       child: Scaffold(
-        appBar:  CustomAppBar(showIcon: true, title: '${getTranslated('edit_personal_info', context)}'),
-        body: Consumer<ProfileController>(builder: (context, viewModel, child) {
-          return Form(
-            key: _formKey,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: 100,
-                    child: ListView(
-                      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                      children: [
-                         ProfilePickImage(image: viewModel.myProfileModel?.data?.image,),
-                        SizedBox(height: 26),
-                        _buildTextField('${getTranslated('full_name', context)}', viewModel.fullNameController, '${getTranslated('enter_full_name', context)}', TextInputType.text, _validateRequired),
-                        SizedBox(height: 12),
-                        _buildTextField('${getTranslated('email', context)}', viewModel.emailController, '${getTranslated('enter_email', context)}', TextInputType.emailAddress, _validateEmail),
-                        SizedBox(height: 12),
-                        IDPhoneValidationScreen(controller: viewModel.phoneController,),
-
-
-                      ],
+        appBar: CustomAppBar(
+          showIcon: true,
+          title: '${getTranslated('edit_personal_info', context)}',
+        ),
+        body: Consumer<ProfileController>(
+          builder: (context, viewModel, child) {
+            return Form(
+              key: _formKey,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      flex: 100,
+                      child: ListView(
+                        keyboardDismissBehavior:
+                            ScrollViewKeyboardDismissBehavior.onDrag,
+                        children: [
+                          ProfilePickImage(
+                            image: viewModel.myProfileModel?.data?.image,
+                          ),
+                          SizedBox(height: 26),
+                          _buildTextField(
+                            '${getTranslated('full_name', context)}',
+                            viewModel.fullNameController,
+                            '${getTranslated('enter_full_name', context)}',
+                            TextInputType.text,
+                            _validateRequired,
+                          ),
+                          SizedBox(height: 12),
+                          _buildTextField(
+                            '${getTranslated('email', context)}',
+                            viewModel.emailController,
+                            '${getTranslated('enter_email', context)}',
+                            TextInputType.emailAddress,
+                            _validateEmail,
+                          ),
+                          SizedBox(height: 12),
+                          IDPhoneValidationScreen(
+                            controller: viewModel.phoneController,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const Spacer(),
-                  _buildActionButtons(viewModel),
-                  SizedBox(height: 12,),
-
-                ],
+                    const Spacer(),
+                    _buildActionButtons(viewModel),
+                    SizedBox(height: 12),
+                  ],
+                ),
               ),
-            ),
-          );
-        }),
+            );
+          },
+        ),
       ),
     );
   }
 
-  Widget _buildTextField(String label, TextEditingController controller, String? hint, TextInputType type, String? Function(String?)? validator) {
+  Widget _buildTextField(
+    String label,
+    TextEditingController controller,
+    String? hint,
+    TextInputType type,
+    String? Function(String?)? validator,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -86,7 +113,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           textInputType: type,
           validator: validator,
         ),
-
       ],
     );
   }
@@ -94,20 +120,26 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   Widget _buildActionButtons(ProfileController viewModel) {
     return Column(
       children: [
-        Consumer<ProfileController>(builder: (BuildContext context, ProfileController value, Widget? child) {
-          return CustomButton(
-            loading: value.updateProfileLoading ,
-            loadColor: Colors.white,
-            title: '${getTranslated('save', context)}',
-            textColor: Colors.white,
-            color: ColorResources.primaryColor2700,
-            onTap: () {
-              if (_formKey.currentState!.validate()) {
-                viewModel.updateProfile(context);
-              }
-            },
-          ) ;
-        },),
+        Consumer<ProfileController>(
+          builder: (
+            BuildContext context,
+            ProfileController value,
+            Widget? child,
+          ) {
+            return CustomButton(
+              loading: value.updateProfileLoading,
+              loadColor: Colors.white,
+              title: '${getTranslated('save', context)}',
+              textColor: Colors.white,
+              color: ColorResources.primaryColor2700,
+              onTap: () {
+                if (_formKey.currentState!.validate()) {
+                  viewModel.updateProfile(context);
+                }
+              },
+            );
+          },
+        ),
         SizedBox(height: 12),
         CustomButton(
           loading: viewModel.isLoading,
@@ -121,7 +153,10 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     );
   }
 
-  String? _validateRequired(String? value) => (value == null || value.isEmpty) ? 'This field is required' : null;
-  String? _validateEmail(String? value) => (value != null && RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value)) ? null : 'Enter a valid email';
-
+  String? _validateRequired(String? value) =>
+      (value == null || value.isEmpty) ? 'This field is required' : null;
+  String? _validateEmail(String? value) =>
+      (value != null && RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value))
+          ? null
+          : 'Enter a valid email';
 }

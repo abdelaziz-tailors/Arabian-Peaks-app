@@ -1,3 +1,4 @@
+import 'package:arabian_peaks_app/features/boat_details/screens/boat_details_screen.dart';
 import 'package:arabian_peaks_app/utils/colors.dart';
 import 'package:arabian_peaks_app/utils/images.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -8,7 +9,6 @@ import 'package:shimmer/shimmer.dart';
 import '../../../localization/language_constrants.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../utils/custom_themes.dart';
-import '../../../utils/flutter_toast.dart';
 import '../../reserve/screens/reserve_screen.dart';
 import '../../wishlist/controller/wishlist_controller.dart';
 import '../domain/models/recommended_boats.dart';
@@ -20,7 +20,7 @@ class RecommendedBoatsItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
+      /*onTap: () {
         recommendedBoats.port!.name != null
             ? Navigator.push(
               context,
@@ -66,6 +66,33 @@ class RecommendedBoatsItem extends StatelessWidget {
               'Port not available',
               type: ToastType.warning,
             );
+      },*/
+      onTap: () {
+        Navigator.push(
+          context,
+          PageRouteBuilder(
+            pageBuilder: (context, animation, secondaryAnimation) {
+              return BoatDetailsScreen(id: recommendedBoats.id ?? 0, isBooking: false);
+            },
+            transitionsBuilder: (
+                context,
+                animation,
+                secondaryAnimation,
+                child,
+                ) {
+              const begin = 1.2;
+              const end = 1.0;
+              const curve = Curves.fastEaseInToSlowEaseOut;
+              var tween = Tween(
+                begin: begin,
+                end: end,
+              ).chain(CurveTween(curve: curve));
+              var scaleAnimation = animation.drive(tween);
+
+              return ScaleTransition(scale: scaleAnimation, child: child);
+            },
+          ),
+        );
       },
 
       child: _buildCard(context, recommendedBoats),

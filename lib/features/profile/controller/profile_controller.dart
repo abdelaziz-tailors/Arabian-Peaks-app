@@ -1,13 +1,13 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
-
+import 'package:arabian_peaks_app/di_container.dart';
 import 'package:arabian_peaks_app/features/auth/widgets/forget_password/new_password_confirmed_successful.dart';
 import 'package:arabian_peaks_app/features/auth/widgets/otp_screen.dart';
 import 'package:arabian_peaks_app/features/profile/domain/domain/profile_repo_interface.dart';
 import 'package:arabian_peaks_app/helpers/api_checker.dart';
 import 'package:arabian_peaks_app/main.dart';
 import 'package:arabian_peaks_app/utils/app_constants.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -16,7 +16,6 @@ import '../../../utils/toast_helper.dart';
 import '../domain/models/about_us_model.dart';
 import '../domain/models/profile_model.dart';
 import '../domain/models/terms_conditions_model.dart';
-import 'package:http/http.dart' as http;
 
 class ProfileController with ChangeNotifier {
   ProfileRepositoryInterface repositoryInterface;
@@ -197,42 +196,44 @@ class ProfileController with ChangeNotifier {
     phoneController.text = myProfileModel?.data?.phone ?? "";
   }
 
-  Future<void> updateProfile(context) async {
-    final uri = Uri.parse('${AppConstants.baseUrl}v1/me/profile');
-    String token = '${prefs?.getString('token')}';
+  Future<void> updateProfile(BuildContext context) async {
+    final String token = '${prefs?.getString('token')}';
+    final String lang = '${prefs?.getString('lang')}';
+
     _updateProfileLoading = true;
     notifyListeners();
 
     try {
-      var request = http.MultipartRequest('POST', uri);
-      request.headers['Authorization'] = 'Bearer $token';
-      request.headers['lang'] = '${prefs?.getString('lang')}';
-      request.fields['phone'] = phoneController.text;
-      request.fields['fullName'] = fullNameController.text;
-      request.fields['email'] = emailController.text;
-      request.fields['_method'] = 'PUT';
-      if (imagePath != null && File(imagePath!).existsSync()) {
-        request.files.add(
-          await http.MultipartFile.fromPath('image', imagePath!),
-        );
-      }
-      var response = await request.send();
-      String responseData = await response.stream.bytesToString();
+      Dio dio = sl.get<Dio>();
 
-      dynamic jsonData;
-      try {
-        jsonData = jsonDecode(responseData);
-      } catch (e) {
-        _updateProfileLoading = false;
-        notifyListeners();
-        return;
-      }
+      FormData formData = FormData.fromMap({
+        'phone': phoneController.text,
+        'fullName': fullNameController.text,
+        'email': emailController.text,
+        '_method': 'POST',
+        if (imagePath != null && File(imagePath!).existsSync())
+          'image': await MultipartFile.fromFile(
+            imagePath!,
+            filename: imagePath!.split('/').last,
+          ),
+      });
+
+      Response response = await dio.post(
+        '${AppConstants.baseUrl}v1/me/profile',
+        data: formData,
+        options: Options(
+          headers: {'Authorization': 'Bearer $token', 'lang': lang},
+          contentType: 'multipart/form-data',
+        ),
+      );
+
+      final jsonData = response.data;
 
       if (response.statusCode == 200) {
         if (jsonData['status'] == 200) {
-          Navigator.pop(context);
+          if (context.mounted) Navigator.pop(context);
           imagePath = null;
-          getMyProfile(context);
+          if (context.mounted) await getMyProfile(context);
           ToastHelper.showSuccess(jsonData['message'] ?? 'حدث خطأ غير معروف');
         } else {
           ToastHelper.showError(jsonData['message'] ?? 'حدث خطأ غير معروف');
@@ -240,7 +241,16 @@ class ProfileController with ChangeNotifier {
       } else {
         ToastHelper.showError(jsonData['message'] ?? 'حدث خطأ غير معروف');
       }
-    } catch (_, _) {
+    } on DioException catch (e) {
+      if (e.response != null) {
+        ToastHelper.showError(
+          e.response?.data['message'] ?? 'حدث خطأ غير معروف',
+        );
+      } else {
+        ToastHelper.showError('فشل الاتصال بالخادم');
+      }
+    } catch (e) {
+      ToastHelper.showError('حدث خطأ غير متوقع');
     } finally {
       _updateProfileLoading = false;
       notifyListeners();

@@ -100,7 +100,7 @@ class GetBoatDetails {
 class Reviews {
   int? id;
   String? review;
-  int? rating;
+  String? rating;
   String? createdAt;
   Reviewer? reviewer;
 
@@ -157,7 +157,7 @@ class Port {
   String? name;
   String? arabicName;
   String? cityId;
-  int? isActive;
+  String? isActive;
   String? createdAt;
   String? updatedAt;
 

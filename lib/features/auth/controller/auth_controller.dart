@@ -36,7 +36,7 @@ class AuthController with ChangeNotifier {
   TextEditingController emailSignUp = TextEditingController();
   TextEditingController passwordSignUp = TextEditingController();
   TextEditingController pinController = TextEditingController();
-  TextEditingController ConfirmPassword = TextEditingController();
+  TextEditingController confirmPassword = TextEditingController();
   TextEditingController signupFullNameController = TextEditingController();
   TextEditingController signupEmailController = TextEditingController();
   TextEditingController signupPhoneController = TextEditingController();
@@ -149,9 +149,8 @@ class AuthController with ChangeNotifier {
             Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(builder: (context) => CompanyScreen()),
-                  (route) => false,
+              (route) => false,
             );
-
           }
           signupFullNameController.clear();
           signupPhoneController.clear();
@@ -287,7 +286,7 @@ class AuthController with ChangeNotifier {
     ApiResponse response = await authRepoInterface.updatePassword({
       "token": passwordResetToken!,
       "password": passwordUpdate.text,
-      "passwordConfirmation": ConfirmPassword.text,
+      "passwordConfirmation": confirmPassword.text,
     });
 
     if (response.response != null && response.response?.statusCode == 200) {
@@ -342,20 +341,23 @@ class AuthController with ChangeNotifier {
     notifyListeners();
 
     try {
-      // الاتصال بمستودع حذف الحساب
       ApiResponse responseModel = await authRepoInterface.deleteAccount();
 
       if (responseModel.response != null &&
           responseModel.response?.statusCode == 200) {
         prefs?.clear();
         prefs?.remove('token');
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(builder: (context) => LoginScreen()),
-          (route) => false,
-        );
-        Provider.of<HomeController>(context, listen: false).setCurrentIndex(0);
-        // التحقق من الحالة وإظهار الرسالة المناسبة
+        if (context.mounted) {
+          Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(builder: (context) => LoginScreen()),
+            (route) => false,
+          );
+          Provider.of<HomeController>(
+            context,
+            listen: false,
+          ).setCurrentIndex(0);
+        }
       } else {
         ToastHelper.showWarning(
           '${responseModel.response?.data['message']['message']}',
@@ -445,7 +447,7 @@ class AuthController with ChangeNotifier {
   }
 
   void setCountryByPhoneNumber(String phoneNumber) {
-    String cleanedPhone = phoneNumber.replaceAll(RegExp(r'[^\d]'), '');
+    String cleanedPhone = phoneNumber.replaceAll(RegExp(r'\D'), '');
 
     for (var country in countries) {
       String codeDigits = country['code']!.replaceAll('+', '');

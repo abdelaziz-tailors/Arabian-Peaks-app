@@ -3,7 +3,6 @@ import 'package:arabian_peaks_app/utils/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import '../domain/domain/notification_repo_interface.dart';
 
-
 class NotificationController with ChangeNotifier {
   final NotificationRepositoryInterface repositoryInterface;
 
@@ -12,7 +11,7 @@ class NotificationController with ChangeNotifier {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
-  NotificationModel? _notificationModel ;
+  NotificationModel? _notificationModel;
   NotificationModel? get notificationModel => _notificationModel;
 
   Future<void> fetchNotification(BuildContext context) async {
@@ -33,7 +32,7 @@ class NotificationController with ChangeNotifier {
     final response = await repositoryInterface.markAsRead();
     if (response.response != null && response.response?.statusCode == 200) {
       _isLoading = false;
-      fetchNotification(context) ;
+      if (context.mounted) fetchNotification(context);
       FlutterToast.showToast('${response.response?.data['message']}');
     } else {
       _isLoading = false;

@@ -15,20 +15,16 @@ class TermsConditionsModel {
   }
 
   Map<String, dynamic> toJson() {
-    final _data = <String, dynamic>{};
-    _data['status'] = status;
-    _data['message'] = message;
-    _data['data'] = data.toJson();
-    return _data;
+    final dataToParse = <String, dynamic>{};
+    dataToParse['status'] = status;
+    dataToParse['message'] = message;
+    dataToParse['data'] = data.toJson();
+    return dataToParse;
   }
 }
 
 class Data {
-  Data({
-    required this.id,
-    required this.title,
-    required this.description,
-  });
+  Data({required this.id, required this.title, required this.description});
   late final int id;
   late final String title;
   late final String description;
@@ -40,10 +36,10 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    final _data = <String, dynamic>{};
-    _data['id'] = id;
-    _data['title'] = title;
-    _data['description'] = description;
-    return _data;
+    final data = <String, dynamic>{};
+    data['id'] = id;
+    data['title'] = title;
+    data['description'] = description;
+    return data;
   }
 }

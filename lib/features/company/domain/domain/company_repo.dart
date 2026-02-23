@@ -1,5 +1,6 @@
 import 'package:arabian_peaks_app/utils/app_constants.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import '../../../../data/datasource/remote/dio/dio_client.dart';
 import '../../../../data/datasource/remote/exception/api_error_handler.dart';
@@ -25,7 +26,7 @@ class CompanyRepository implements CompanyRepositoryInterface {
         }
       }
     } catch (e) {
-      print("Error fetching regions: $e");
+      debugPrint("Error fetching regions: $e");
     }
   }
   @override

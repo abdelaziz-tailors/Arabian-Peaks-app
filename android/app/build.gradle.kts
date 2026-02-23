@@ -51,8 +51,8 @@ android {
 
     buildTypes {
         release {
-//            signingConfig = signingConfigs.getByName("debug")
-            signingConfig = if (keystorePropertiesFile.exists()) signingConfigs.getByName("release") else null
+            signingConfig = signingConfigs.getByName("debug")
+//            signingConfig = if (keystorePropertiesFile.exists()) signingConfigs.getByName("release") else null
         }
     }
 }

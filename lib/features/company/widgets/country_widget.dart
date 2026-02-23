@@ -20,9 +20,9 @@ class CountryWidget extends StatelessWidget {
       builder: (context, viewModel, child) {
         return viewModel.countriesModel?.data != null
             ? CountriesDropdown(
-          countries: viewModel.countriesModel!.data!,
-          country: country,
-        )
+              countries: viewModel.countriesModel!.data!,
+              country: country,
+            )
             : Container();
       },
     );
@@ -52,7 +52,7 @@ class _CountriesDropdownState extends State<CountriesDropdown> {
     // إذا فيه دولة جاهزة من البداية
     if (widget.country != null) {
       selectedCountry = widget.countries.firstWhere(
-            (element) => element.title == widget.country,
+        (element) => element.title == widget.country,
         orElse: () => Data(id: 0, title: widget.country!),
       );
     }
@@ -60,39 +60,49 @@ class _CountriesDropdownState extends State<CountriesDropdown> {
 
   void filterSearchResults(String query) {
     setState(() {
-      filteredCountries = widget.countries
-          .where((country) => country.title!.toLowerCase().contains(query.toLowerCase()))
-          .toList();
+      filteredCountries =
+          widget.countries
+              .where(
+                (country) =>
+                    country.title!.toLowerCase().contains(query.toLowerCase()),
+              )
+              .toList();
     });
   }
 
   Widget _buildHighlightedText(String text, String query) {
     if (query.isEmpty) {
-      return Text(text, style: TextStyles().getTitleStyle().copyWith(
-        color: Colors.black
-    ));
+      return Text(
+        text,
+        style: TextStyles().getTitleStyle().copyWith(color: Colors.black),
+      );
     }
 
     final matchIndex = text.toLowerCase().indexOf(query.toLowerCase());
     if (matchIndex == -1) {
-      return Text(text, style:TextStyles().getTitleStyle().copyWith(
-        color: Colors.black
-    ));
+      return Text(
+        text,
+        style: TextStyles().getTitleStyle().copyWith(color: Colors.black),
+      );
     }
 
     return RichText(
       text: TextSpan(
         children: [
-          TextSpan(text: text.substring(0, matchIndex), style: TextStyles().getTitleStyle().copyWith(
-              color: Colors.black
-          )),
+          TextSpan(
+            text: text.substring(0, matchIndex),
+            style: TextStyles().getTitleStyle().copyWith(color: Colors.black),
+          ),
           TextSpan(
             text: text.substring(matchIndex, matchIndex + query.length),
-            style: TextStyles().getTitleStyle().copyWith(color: ColorResources.primaryColor2700),
+            style: TextStyles().getTitleStyle().copyWith(
+              color: ColorResources.primaryColor2700,
+            ),
           ),
-          TextSpan(text: text.substring(matchIndex + query.length), style:TextStyles().getTitleStyle().copyWith(
-            color: Colors.black
-          )),
+          TextSpan(
+            text: text.substring(matchIndex + query.length),
+            style: TextStyles().getTitleStyle().copyWith(color: Colors.black),
+          ),
         ],
       ),
     );
@@ -115,19 +125,26 @@ class _CountriesDropdownState extends State<CountriesDropdown> {
                       const SizedBox(height: 34),
                       CustomAppBar(
                         showIcon: true,
-                        title: "${getTranslated('select_your_country', context)}",
+                        title:
+                            "${getTranslated('select_your_country', context)}",
                       ),
                       const SizedBox(height: 12),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16.0),
                         child: CustomTextFieldWidget(
-                          hintText: "${getTranslated('search_for_a_country', context)}",
+                          hintText:
+                              "${getTranslated('search_for_a_country', context)}",
                           controller: searchController,
                           onChanged: (query) {
                             setModalState(() {
-                              filteredCountries = widget.countries
-                                  .where((country) => country.title!.toLowerCase().contains(query.toLowerCase()))
-                                  .toList();
+                              filteredCountries =
+                                  widget.countries
+                                      .where(
+                                        (country) => country.title!
+                                            .toLowerCase()
+                                            .contains(query.toLowerCase()),
+                                      )
+                                      .toList();
                             });
                           },
                         ),
@@ -139,7 +156,10 @@ class _CountriesDropdownState extends State<CountriesDropdown> {
                           itemBuilder: (context, index) {
                             final country = filteredCountries[index];
                             return ListTile(
-                              title: _buildHighlightedText(country.title??'', searchController.text),
+                              title: _buildHighlightedText(
+                                country.title ?? '',
+                                searchController.text,
+                              ),
                               onTap: () {
                                 Navigator.pop(context, country);
                               },
@@ -159,7 +179,10 @@ class _CountriesDropdownState extends State<CountriesDropdown> {
           setState(() {
             selectedCountry = selected;
           });
-          Provider.of<CompanyController>(context, listen: false).countryId = '${selected.id}';
+          if(context.mounted) {
+            Provider.of<CompanyController>(context, listen: false).countryId =
+              '${selected.id}';
+          }
         }
       },
       child: Container(
@@ -170,7 +193,7 @@ class _CountriesDropdownState extends State<CountriesDropdown> {
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha:0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               offset: Offset(0, 4), // ظل من الأسفل
               blurRadius: 4,
               spreadRadius: 0,
@@ -179,13 +202,16 @@ class _CountriesDropdownState extends State<CountriesDropdown> {
         ),
         child: Row(
           children: [
-             Text(
+            Text(
               selectedCountry?.title ??
                   widget.country ??
                   '${getTranslated('select_your_country', context)}',
-              style: (selectedCountry == null && widget.country == null)
-                  ? TextStyles().getRegularStyle().copyWith(color: const Color(0xffD9D9DE))
-                  : TextStyles().getRegularStyle(),
+              style:
+                  (selectedCountry == null && widget.country == null)
+                      ? TextStyles().getRegularStyle().copyWith(
+                        color: const Color(0xffD9D9DE),
+                      )
+                      : TextStyles().getRegularStyle(),
             ),
             const Spacer(),
             SvgPicture.asset('assets/svg/arrow down.svg'),

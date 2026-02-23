@@ -16,7 +16,9 @@ class ConnectivityService {
 
   // تهيئة الاشتراك
   void initialize() {
-    _subscription = _connectivity.onConnectivityChanged.listen((ConnectivityResult result) {
+    _subscription = _connectivity.onConnectivityChanged.listen((
+      ConnectivityResult result,
+    ) {
       bool hasConnection = result != ConnectivityResult.none;
 
       if (!hasConnection && !_isDialogShown) {
@@ -33,21 +35,22 @@ class ConnectivityService {
   void _showNoConnectionScreen() {
     final context = navigatorKey.currentContext;
     if (context != null) {
-      print("No internet connection, showing the screen...");
-      Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => const InternetConnectionScreen(),
-        fullscreenDialog: true,
-      ));
+      debugPrint("No internet connection, showing the screen...");
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => const InternetConnectionScreen(),
+          fullscreenDialog: true,
+        ),
+      );
     } else {
-      print("Navigator context is null, can't show the screen.");
+      debugPrint("Navigator context is null, can't show the screen.");
     }
   }
 
-  // إغلاق شاشة الاتصال المفقود عند استعادة الاتصال
   void _popNoConnectionScreen() {
     final context = navigatorKey.currentContext;
     if (context != null && Navigator.of(context).canPop()) {
-      print("Internet restored, popping the connection screen.");
+      debugPrint("Internet restored, popping the connection screen.");
       Navigator.of(context).pop();
     }
   }

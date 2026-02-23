@@ -140,7 +140,7 @@ class _CompanyPickImageState extends State<CompanyPickImage> {
         });
       }
     } catch (e) {
-      print("خطأ في تحميل الصورة: $e");
+      debugPrint("خطأ في تحميل الصورة: $e");
     }
   }
 

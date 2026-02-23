@@ -16,8 +16,8 @@ import '../widgets/forget_password/forget_password_screen.dart';
 import '../widgets/sinup/signup_screen.dart';
 
 class LoginScreen extends StatefulWidget {
-  final bool? getStarted ;
-  const LoginScreen({super.key,this.getStarted = false});
+  final bool? getStarted;
+  const LoginScreen({super.key, this.getStarted = false});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -35,8 +35,6 @@ class _LoginScreenState extends State<LoginScreen> {
     _passwordController = TextEditingController();
   }
 
-
-
   final FocusNode _emailNode = FocusNode();
   final FocusNode _passNode = FocusNode();
   @override
@@ -46,22 +44,40 @@ class _LoginScreenState extends State<LoginScreen> {
       onTap: () {
         FocusManager.instance.primaryFocus?.unfocus();
       },
-      child: WillPopScope(
-          onWillPop: () async {
-            return await showCupertinoModalPopup(context: context, builder: (_) => const LogOutConfirmationDialogWidget()) ?? false;
-          } ,
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (bool didPop, dynamic result) async {
+          if (didPop) {
+            return;
+          }
+
+          final bool shouldLogOut =
+              await showCupertinoModalPopup(
+                context: context,
+                builder: (_) => const LogOutConfirmationDialogWidget(),
+              ) ??
+              false;
+
+          if (shouldLogOut && context.mounted) {
+            Navigator.of(context).pop();
+          }
+        },
         child: Scaffold(
           appBar: CustomAppBar(
             title: '${getTranslated("login", context)}',
             showIcon: true,
             isCenterTitle: true,
-            onBackPress: (){
-              widget.getStarted == true ? Navigator.pop(context)  :  showCupertinoModalPopup(context: context, builder: (_) => const LogOutConfirmationDialogWidget());
+            onBackPress: () {
+              widget.getStarted == true
+                  ? Navigator.pop(context)
+                  : showCupertinoModalPopup(
+                    context: context,
+                    builder: (_) => const LogOutConfirmationDialogWidget(),
+                  );
             },
-
           ),
           body: Form(
-            key: _formKeyLogin ,
+            key: _formKeyLogin,
             child: SingleChildScrollView(
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               child: Padding(
@@ -69,53 +85,63 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(
-                      height: 24,
-                    ),
+                    SizedBox(height: 24),
                     Text(
                       '${getTranslated('hi_welcome_back', context)}',
                       style: TextStyles().getRegularStyle(),
                     ),
-                    SizedBox(
-                      height: 8,
+                    SizedBox(height: 8),
+                    Text(
+                      '${getTranslated('We_ve_been_missed', context)}',
+                      style: TextStyles().getSupDescriptionStyle(),
                     ),
-                    Text('${getTranslated('We_ve_been_missed', context)}',
-                        style: TextStyles().getSupDescriptionStyle()),
                     SizedBox(height: 24),
                     CustomText('${getTranslated('email_address', context)}'),
                     SizedBox(height: 8),
                     CustomTextFieldWidget(
-                        hintText: getTranslated('email_address', context),
-                        labelText: getTranslated('email_address', context),
-                        focusNode: _emailNode,
-                        nextFocus: _passNode,
-                        isRequiredFill: true,
-                        inputType: TextInputType.emailAddress,
-                        controller: _emailController,
-                        showLabelText: true,
-                        required: true,
-                        validator: (value) =>ValidateCheck.validateEmail(value)),
+                      hintText: getTranslated('email_address', context),
+                      labelText: getTranslated('email_address', context),
+                      focusNode: _emailNode,
+                      nextFocus: _passNode,
+                      isRequiredFill: true,
+                      inputType: TextInputType.emailAddress,
+                      controller: _emailController,
+                      showLabelText: true,
+                      required: true,
+                      validator: (value) => ValidateCheck.validateEmail(value),
+                    ),
                     SizedBox(height: 12),
                     CustomText('${getTranslated('password', context)}'),
                     SizedBox(height: 8),
                     CustomTextFormFiledPassword(
-
-                        hintText: getTranslated('enter_password', context),
-                        controller: _passwordController,
-                        validator: (value) =>ValidateCheck.validatePassword(value)),
+                      hintText: getTranslated('enter_password', context),
+                      controller: _passwordController,
+                      validator:
+                          (value) => ValidateCheck.validatePassword(value),
+                    ),
                     SizedBox(height: 16),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         GestureDetector(
-                            onTap: () {
-                              Navigator.push(context, MaterialPageRoute(builder: (context) => const ForgetPassWordScreen()));
-                            },
-                            child: Text(
-                              '${getTranslated('forget_password', context)}',
-                              style: TextStyles().getTitleStyle(fontSize: 16)
-                                  .copyWith(color: ColorResources.primaryColor2700),
-                            )),
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder:
+                                    (context) => const ForgetPassWordScreen(),
+                              ),
+                            );
+                          },
+                          child: Text(
+                            '${getTranslated('forget_password', context)}',
+                            style: TextStyles()
+                                .getTitleStyle(fontSize: 16)
+                                .copyWith(
+                                  color: ColorResources.primaryColor2700,
+                                ),
+                          ),
+                        ),
                       ],
                     ),
                     SizedBox(height: 48),
@@ -126,12 +152,15 @@ class _LoginScreenState extends State<LoginScreen> {
                       title: '${getTranslated('sign_in', context)}',
                       textColor: Colors.white,
                       color: ColorResources.primaryColor2700,
-                      onTap: ()   {
+                      onTap: () {
                         FocusManager.instance.primaryFocus?.unfocus();
                         if (_formKeyLogin!.currentState!.validate()) {
-                          provider.login(context,email: _emailController!.text.toLowerCase(),password: _passwordController!.text);
+                          provider.login(
+                            context,
+                            email: _emailController!.text.toLowerCase(),
+                            password: _passwordController!.text,
+                          );
                         }
-
                       },
                     ),
                     SizedBox(height: 48),
@@ -140,21 +169,29 @@ class _LoginScreenState extends State<LoginScreen> {
                       children: [
                         Text(
                           '${getTranslated("don't_have_an_account", context)}',
-                          style:
-                          TextStyles().getSupTitleStyle(fontSize: 16),
+                          style: TextStyles().getSupTitleStyle(fontSize: 16),
                         ),
-                        SizedBox(width: 4,),
+                        SizedBox(width: 4),
                         GestureDetector(
-                            onTap: () {
-                              Navigator.push(context, MaterialPageRoute(builder: (context) => const SignUpScreen()));
-                            },
-                            child: Text(
-                              '${getTranslated('sign_up', context)}',
-                              style: TextStyles().getTitleStyle(fontSize: 16)
-                                  .copyWith(color: ColorResources.primaryColor2700),
-                            )),
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const SignUpScreen(),
+                              ),
+                            );
+                          },
+                          child: Text(
+                            '${getTranslated('sign_up', context)}',
+                            style: TextStyles()
+                                .getTitleStyle(fontSize: 16)
+                                .copyWith(
+                                  color: ColorResources.primaryColor2700,
+                                ),
+                          ),
+                        ),
                       ],
-                    )
+                    ),
                   ],
                 ),
               ),

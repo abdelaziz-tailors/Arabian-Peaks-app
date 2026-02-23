@@ -75,7 +75,7 @@ class _UpdatePasswordScreenState extends State<UpdatePasswordScreen> {
                   CustomTextFormFiledPassword(
                     borderColor: Colors.white,
                     hintText: '${getTranslated('enter_confirm_password', context)}',
-                    controller: Provider.of<AuthController>(context, listen: false).ConfirmPassword,
+                    controller: Provider.of<AuthController>(context, listen: false).confirmPassword,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return '${getTranslated('enter_confirm_password', context)}';

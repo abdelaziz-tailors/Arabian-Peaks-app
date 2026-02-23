@@ -385,9 +385,7 @@ class _BoatItemState extends State<BoatItem> {
                     widget.boat.photos!.isNotEmpty
                         ? widget.boat.photos!.first
                         : 'assets/images/placeholder.webp',
-                errorWidget:
-                    (context, url, error) =>
-                        Icon(Icons.error),
+                errorWidget: (context, url, error) => Icon(Icons.error),
                 height: 120,
                 width: 120,
                 fit: BoxFit.cover,
@@ -472,7 +470,10 @@ class _BoatItemState extends State<BoatItem> {
                                   height: 22,
                                   width: 22,
                                   Images.hearticonsvg, // Empty heart
-                                  color: Colors.black,
+                                  colorFilter: ColorFilter.mode(
+                                    Colors.black,
+                                    BlendMode.srcIn,
+                                  ),
                                 ),
                       ),
                     ],

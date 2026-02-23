@@ -184,7 +184,7 @@ class CompanyController with ChangeNotifier {
   }
 
   Future<void> updateCompany(context) async {
-    final uri = Uri.parse('${AppConstants.baseUrl}v1/me/company');
+    final uri = Uri.parse('${AppConstants.baseUrl}v1/me/company/update');
     String token = '${prefs?.getString('token')}';
 
     _isLoading = true;
@@ -200,7 +200,7 @@ class CompanyController with ChangeNotifier {
       };
 
       FormData formData = FormData.fromMap({
-        '_method': 'PUT',
+        '_method': 'POST',
         'name': companyNameController.text,
         'description': companyDescriptionController.text,
         if (countryId != null) 'countryId': countryId,

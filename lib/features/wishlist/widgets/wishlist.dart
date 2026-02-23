@@ -21,7 +21,9 @@ class Wishlist extends StatefulWidget {
     required this.reservationId,
     required this.ontap,
     required this.fav,
-    super.key, required this.data, required this.reserveTap,
+    super.key,
+    required this.data,
+    required this.reserveTap,
   });
   final Data data;
   final int reservationId;
@@ -40,7 +42,7 @@ class Wishlist extends StatefulWidget {
 }
 
 class _WishlistState extends State<Wishlist> {
-  bool _isRemoved = false; // Track if item is removed
+  final bool _isRemoved = false; // Track if item is removed
 
   @override
   Widget build(BuildContext context) {
@@ -68,18 +70,23 @@ class _WishlistState extends State<Wishlist> {
                     width: 72,
                     height: 4,
                     decoration: BoxDecoration(
-                      color:ColorResources.primaryColor600,
+                      color: ColorResources.primaryColor600,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
                 ),
                 const SizedBox(height: 8),
-                Text("${getTranslated('remove_boat_button', context)}", style: TextStyles().getRegularStyle()),
+                Text(
+                  "${getTranslated('remove_boat_button', context)}",
+                  style: TextStyles().getRegularStyle(),
+                ),
                 const SizedBox(height: 12),
                 Text(
                   "${getTranslated('remove_boat', context)}",
                   textAlign: TextAlign.center,
-                  style: TextStyles().getRegularStyle().copyWith(color: ColorResources.gray),
+                  style: TextStyles().getRegularStyle().copyWith(
+                    color: ColorResources.gray,
+                  ),
                 ),
                 const SizedBox(height: 24),
                 Row(
@@ -98,13 +105,19 @@ class _WishlistState extends State<Wishlist> {
                     Expanded(
                       child: CustomButton(
                         buttonRadius: 12,
-                        loading: Provider.of<WishlistController>(context, listen: false).isLoading,
-                        loadColor: const Color(0xffEF676B) ,
+                        loading:
+                            Provider.of<WishlistController>(
+                              context,
+                              listen: false,
+                            ).isLoading,
+                        loadColor: const Color(0xffEF676B),
                         onTap: () {
-                          Provider.of<WishlistController>(context, listen: false)
-                              .wishlistToggle(context, widget.data) ;
+                          Provider.of<WishlistController>(
+                            context,
+                            listen: false,
+                          ).wishlistToggle(context, widget.data);
                           Navigator.pop(context);
-                          },
+                        },
 
                         title: '${getTranslated('yes_remove', context)}',
                         textColor: const Color(0xffEF676B),
@@ -120,7 +133,6 @@ class _WishlistState extends State<Wishlist> {
       },
     );
   }
-
 
   /// Actual Card UI
   Widget _buildCard() {
@@ -142,8 +154,7 @@ class _WishlistState extends State<Wishlist> {
                   child: CachedNetworkImage(
                     fit: BoxFit.cover,
                     imageUrl: widget.image,
-                    errorWidget: (context, url, error) =>
-                        Icon(Icons.error),
+                    errorWidget: (context, url, error) => Icon(Icons.error),
                   ),
                 ),
               ),
@@ -154,13 +165,19 @@ class _WishlistState extends State<Wishlist> {
                   children: [
                     Text(
                       widget.title,
-                      style: TextStyles().getTitleStyle(fontSize: 16)
+                      style: TextStyles()
+                          .getTitleStyle(fontSize: 16)
                           .copyWith(color: ColorResources.primaryColor600),
                     ),
                     SizedBox(height: 8),
                     Row(
                       children: [
-                        Text(widget.subtitle, style:TextStyles().getSupDescriptionStyle(fontSize: 13)),
+                        Text(
+                          widget.subtitle,
+                          style: TextStyles().getSupDescriptionStyle(
+                            fontSize: 13,
+                          ),
+                        ),
                         SizedBox(width: 4),
                         Container(
                           height: 4,
@@ -182,7 +199,10 @@ class _WishlistState extends State<Wishlist> {
                       ],
                     ),
                     SizedBox(height: 8),
-                    Text(widget.location, style: TextStyles().getSupDescriptionStyle()),
+                    Text(
+                      widget.location,
+                      style: TextStyles().getSupDescriptionStyle(),
+                    ),
                     SizedBox(height: 8),
                     Row(
                       children: [
@@ -200,14 +220,18 @@ class _WishlistState extends State<Wishlist> {
                           onTap: () {
                             _showRemoveBoatBottomSheet(context);
                           },
-                          child: widget.fav
-                              ? SvgPicture.asset('assets/svg/fav.svg')
-                              : SvgPicture.asset(
-                            height: 24,
-                            width: 24,
-                            Images.hearticonsvg,
-                            color: Colors.black,
-                          ),
+                          child:
+                              widget.fav
+                                  ? SvgPicture.asset('assets/svg/fav.svg')
+                                  : SvgPicture.asset(
+                                    height: 24,
+                                    width: 24,
+                                    Images.hearticonsvg,
+                                    colorFilter: ColorFilter.mode(
+                                      Colors.black,
+                                      BlendMode.srcIn,
+                                    ),
+                                  ),
                         ),
                       ],
                     ),

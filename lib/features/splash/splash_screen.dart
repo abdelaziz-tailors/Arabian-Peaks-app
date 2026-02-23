@@ -94,7 +94,7 @@ class _Background extends StatelessWidget {
            Image.asset(
                height: 150,
                width: 150,
-               'assets/images/Logo-(10 1.png'),
+               'assets/images/logo.png'),
       ),
     );
   }

@@ -169,7 +169,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       child: Row(
         children: [
-          Image.asset(width: 100, height: 24, Images.appLogo),
+          Image.asset(width: 50, Images.appLogo),
           const Spacer(),
           GestureDetector(
             onTap: () {

@@ -1,5 +1,5 @@
 class Images {
-  static const String appLogo = "assets/images/Logo-(10 1.png";
+  static const String appLogo = "assets/images/logo.png";
   static const String noInternet = 'assets/images/opps_internet.png';
   static const String noData = 'assets/images/opps_internet.png';
   static const String onboarding = 'assets/images/Onboarding.jpeg';

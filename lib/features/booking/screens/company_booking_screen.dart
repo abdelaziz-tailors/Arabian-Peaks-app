@@ -7,8 +7,12 @@ import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../widgets/all_page_screen.dart';
 
 class CompanyBookingScreen extends StatefulWidget {
-  const CompanyBookingScreen({super.key,  this.showIcon=true});
-  final bool showIcon;
+  const CompanyBookingScreen({
+    super.key,
+    this.showIcon = true,
+    this.showAppBar = true,
+  });
+  final bool showIcon, showAppBar;
 
   @override
   State<CompanyBookingScreen> createState() => _CompanyBookingScreenState();
@@ -28,10 +32,14 @@ class _CompanyBookingScreenState extends State<CompanyBookingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-          showIcon: widget.showIcon,
+      appBar:
+          widget.showAppBar
+              ? CustomAppBar(
+                showIcon: widget.showIcon,
 
-          title: '${getTranslated('booking', context)}'),
+                title: '${getTranslated('booking', context)}',
+              )
+              : null,
       body: RefreshIndicator(
         backgroundColor: ColorResources.primaryColor2700,
         color: Colors.white,
@@ -60,14 +68,12 @@ class _CompanyBookingScreenState extends State<CompanyBookingScreen> {
         await Provider.of<BookingController>(
           context,
           listen: false,
-        ).fetchCompanyReservations(context, );
+        ).fetchCompanyReservations(context);
       },
       child: AllPageScreen(
         status: status,
         isCompany: true,
-
       ), // تأكد أن الشاشة تحتوي على ListView
     );
   }
-
 }

@@ -282,5 +282,6 @@
   "please_make_sure_your_internet_service_is_available_and_try_again": "يرجى التاكد من ان خدمة الانترنت يعمل و حاول مرة اخرى",
   "try_again": "حاول مرة اخرى",
   "mark_as_read": "تمييز كمقروءة",
-  "boat_capacity_is": "سعة هذا القارب"
+  "boat_capacity_is": "سعة هذا القارب",
+  "city": "المدينة"
 }

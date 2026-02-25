@@ -270,7 +270,7 @@ class _SearchScreenState extends State<SearchScreen> {
             children: [
               SvgPicture.asset(Images.locationicon),
               Text(
-                "${getTranslated('location', context)}",
+                "${getTranslated('city', context)}",
                 style: TextStyles().getSupTitleStyle(fontSize: 16),
               ),
             ],

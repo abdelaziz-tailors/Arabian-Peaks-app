@@ -1,8 +1,6 @@
 import 'package:arabian_peaks_app/features/boat_details/controller/boat_details_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:skeletonizer/skeletonizer.dart';
-
 import '../../../localization/language_constrants.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/widgets/shimmer/ shimmer_loading. dart.dart';

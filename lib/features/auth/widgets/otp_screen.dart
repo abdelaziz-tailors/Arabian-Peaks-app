@@ -244,10 +244,10 @@ class Countdown extends AnimatedWidget {
   final VoidCallback onCountdownComplete; // لإطلاق حدث عند انتهاء المؤقت
 
   const Countdown({
-    Key? key,
+    super.key,
     required this.animation,
     required this.onCountdownComplete,
-  }) : super(key: key, listenable: animation);
+  }) : super(listenable: animation);
 
   @override
   Widget build(BuildContext context) {

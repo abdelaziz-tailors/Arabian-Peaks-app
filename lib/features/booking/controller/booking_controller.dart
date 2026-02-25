@@ -148,4 +148,12 @@ class BookingController with ChangeNotifier {
     _reservationStatusIsLoading = false;
     notifyListeners();
   }
+
+  // Personal Or Company Bookings
+  int currentMainTab = 0;
+  setMainTab(int index) {
+    if (index == currentMainTab) return;
+    currentMainTab = index;
+    notifyListeners();
+  }
 }

@@ -8,10 +8,9 @@ import 'package:provider/provider.dart';
 
 import '../../../localization/language_constrants.dart';
 
-
 class RegionsScreen extends StatefulWidget {
   final TextEditingController? controller;
-  final TextEditingController? regionsId ;
+  final TextEditingController? regionsId;
   const RegionsScreen({super.key, this.controller, this.regionsId});
 
   @override
@@ -22,8 +21,15 @@ class _RegionsScreenState extends State<RegionsScreen> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() =>
-        Provider.of<CompanyController>(context, listen: false).loadRegions());
+    Future.microtask(
+      () =>
+          mounted
+              ? Provider.of<CompanyController>(
+                context,
+                listen: false,
+              ).loadRegions()
+              : null,
+    );
   }
 
   @override
@@ -33,59 +39,64 @@ class _RegionsScreenState extends State<RegionsScreen> {
     return Scaffold(
       appBar: CustomAppBar(
         showIcon: true,
-        title: '${getTranslated('location', context)}',
+        title: '${getTranslated('city', context)}',
       ),
       body: Column(
         children: [
           Padding(
             padding: EdgeInsets.all(10),
             child: CustomTextFieldWidget(
-                hintText: "${getTranslated('search_for_region', context)}",
-              onChanged: (query) => regionProvider.search(query)
+              hintText: "${getTranslated('search_for_region', context)}",
+              onChanged: (query) => regionProvider.search(query),
             ),
           ),
           Expanded(
-            child: regionProvider.regions.isEmpty
-                ? Center(child: CircularProgressIndicator())
-                : ListView.builder(
-              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-              itemCount: regionProvider.regions.length,
-              itemBuilder: (context, index) {
-                final region = regionProvider.regions[index];
-                return GestureDetector(
-                  onTap: () {
-                    regionProvider.regionTitle = region.title;
-                    regionProvider.regionId = '${region.id}';
-                    regionProvider.setRegions(widget.controller!, widget.regionsId!);
-                    Navigator.pop(context, region);
-                  },
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 16
+            child:
+                regionProvider.regions.isEmpty
+                    ? Center(child: CircularProgressIndicator())
+                    : ListView.builder(
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      itemCount: regionProvider.regions.length,
+                      itemBuilder: (context, index) {
+                        final region = regionProvider.regions[index];
+                        return GestureDetector(
+                          onTap: () {
+                            regionProvider.regionTitle = region.title;
+                            regionProvider.regionId = '${region.id}';
+                            regionProvider.setRegions(
+                              widget.controller!,
+                              widget.regionsId!,
+                            );
+                            Navigator.pop(context, region);
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 16,
+                            ),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              color: Colors.white,
+                            ),
+                            margin: EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 6,
+                            ),
+                            child: Row(
+                              children: [
+                                SvgPicture.asset('assets/svg/LocationIcon.svg'),
+                                SizedBox(width: 8),
+                                Text(
+                                  region.title,
+                                  style: TextStyles().getTitleStyle(),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
                     ),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: Colors.white,
-                    ),
-                    margin: EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 6
-                    ),
-                    child: Row(
-                      children: [
-                        SvgPicture.asset('assets/svg/LocationIcon.svg'),
-                        SizedBox(width: 8,),
-                        Text(
-                          region.title,
-                          style: TextStyles().getTitleStyle(),
-                        ),
-                      ],
-                    )
-                  ),
-                );
-              },
-            ),
           ),
         ],
       ),

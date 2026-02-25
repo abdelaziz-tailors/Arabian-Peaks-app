@@ -274,7 +274,7 @@ class Port {
 
 class Passengers {
   int? id;
-  int? reservationId;
+  String? reservationId;
   String? fullName;
   String? email;
   String? phone;

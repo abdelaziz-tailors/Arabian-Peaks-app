@@ -1,5 +1,4 @@
 import 'package:arabian_peaks_app/features/auth/controller/auth_controller.dart';
-import 'package:arabian_peaks_app/features/booking/screens/company_booking_screen.dart';
 import 'package:arabian_peaks_app/features/company/controller/company_controller.dart';
 import 'package:arabian_peaks_app/features/company/screens/company_screen.dart';
 import 'package:arabian_peaks_app/features/company/widgets/edit_company_info.dart';
@@ -21,7 +20,6 @@ import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/widgets/arrow_back_widget.dart';
 import '../../../utils/colors.dart';
 import 'package:http/http.dart' as http;
-
 import '../../department/screens/department_screen.dart';
 import '../widgets/update_profile_screen.dart';
 
@@ -107,14 +105,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
             color: Colors.white,
             onRefresh: _handleRefresh,
             child:
-                (!Provider.of<ProfileController>(
+            /*(!Provider.of<ProfileController>(
                           context,
                           listen: false,
                         ).isSwitched &&
                         Provider.of<ProfileController>(
                               context,
                               listen: false,
-                            ).myProfileModel!.data!.roleAtDepartment ==
+                            ).myProfileModel?.data?.roleAtDepartment ==
                             "head")
                     ? Column(
                       children: [
@@ -123,12 +121,48 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Expanded(child: CompanyBookingScreen(showIcon: false)),
                       ],
                     )
-                    : ListView(
-                      children: [
-                        SizedBox(height: 8),
-                        _buildSwitch(),
-                        SizedBox(height: 12),
-                        (!Provider.of<ProfileController>(
+                    :*/
+            ListView(
+              children: [
+                SizedBox(height: 8),
+                _buildSwitch(),
+                SizedBox(height: 12),
+                (!Provider.of<ProfileController>(
+                          context,
+                          listen: false,
+                        ).isSwitched &&
+                        Provider.of<ProfileController>(
+                              context,
+                              listen: false,
+                            ).myProfileModel!.data!.roleAtDepartment ==
+                            "employee")
+                    ? EmpCompanyWid(
+                      company:
+                          Provider.of<ProfileController>(
+                            context,
+                            listen: false,
+                          ).myProfileModel?.data?.department?.company,
+                    )
+                    : !Provider.of<ProfileController>(
+                      context,
+                      listen: false,
+                    ).isSwitched
+                    ? company.getMyProfileCompany?.data == null
+                        ? NoDataFoundScreen(
+                          text: '${getTranslated('no_company_found', context)}',
+
+                          desc:
+                              '${getTranslated('please_add_company_first', context)}',
+                        )
+                        : _buildCompanyProfile()
+                    : _buildProfile(),
+                SizedBox(height: 16),
+                !Provider.of<ProfileController>(
+                      context,
+                      listen: false,
+                    ).isSwitched
+                    ? company.getMyProfileCompany?.data == null
+                        ? (!Provider.of<ProfileController>(
                                   context,
                                   listen: false,
                                 ).isSwitched &&
@@ -137,74 +171,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       listen: false,
                                     ).myProfileModel!.data!.roleAtDepartment ==
                                     "employee")
-                            ? EmpCompanyWid(
-                              company:
-                                  Provider.of<ProfileController>(
-                                    context,
-                                    listen: false,
-                                  ).myProfileModel?.data?.department?.company,
+                            ? SizedBox.shrink()
+                            : CustomButton(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder:
+                                        (context) =>
+                                            CompanyScreen(isProfile: true),
+                                  ),
+                                );
+                              },
+                              title: '${getTranslated('add_company', context)}',
+
+                              color: ColorResources.primaryColor600,
+                              textColor: Colors.white,
                             )
-                            : !Provider.of<ProfileController>(
-                              context,
-                              listen: false,
-                            ).isSwitched
-                            ? company.getMyProfileCompany?.data == null
-                                ? NoDataFoundScreen(
-                                  text:
-                                      '${getTranslated('no_company_found', context)}',
-
-                                  desc:
-                                      '${getTranslated('please_add_company_first', context)}',
-                                )
-                                : _buildCompanyProfile()
-                            : _buildProfile(),
-                        SizedBox(height: 16),
-                        !Provider.of<ProfileController>(
-                              context,
-                              listen: false,
-                            ).isSwitched
-                            ? company.getMyProfileCompany?.data == null
-                                ? (!Provider.of<ProfileController>(
-                                          context,
-                                          listen: false,
-                                        ).isSwitched &&
-                                        Provider.of<ProfileController>(
-                                                  context,
-                                                  listen: false,
-                                                )
-                                                .myProfileModel!
-                                                .data!
-                                                .roleAtDepartment ==
-                                            "employee")
-                                    ? SizedBox.shrink()
-                                    : CustomButton(
-                                      onTap: () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder:
-                                                (context) => CompanyScreen(
-                                                  isProfile: true,
-                                                ),
-                                          ),
-                                        );
-                                      },
-                                      title:
-                                          '${getTranslated('add_company', context)}',
-
-                                      color: ColorResources.primaryColor600,
-                                      textColor: Colors.white,
-                                    )
-                                : _buildCompany(
-                                  company
-                                          .getMyProfileCompany
-                                          ?.data
-                                          ?.description ??
-                                      '',
-                                )
-                            : _buildTabs(),
-                      ],
-                    ),
+                        : _buildCompany(
+                          company.getMyProfileCompany?.data?.description ?? '',
+                        )
+                    : _buildTabs(),
+              ],
+            ),
           ),
         ),
       ),
@@ -676,51 +665,51 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
         ),
-        SizedBox(height: 16),
-
-        // company reservations
-        GestureDetector(
-          onTap: () {
-            Navigator.push(
-              context,
-              PageRouteBuilder(
-                pageBuilder: (context, animation, secondaryAnimation) {
-                  return CompanyBookingScreen();
-                },
-              ),
-            );
-          },
-          child: Container(
-            width: double.infinity,
-            decoration: BoxDecoration(
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.1),
-                  blurRadius: 15,
-                  spreadRadius: 0,
-                  offset: Offset(0, 4),
-                ),
-              ],
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-            child: Row(
-              children: [
-                Text(
-                  '${getTranslated('company_reservations', context)}',
-                  style: TextStyles().getSupTitleStyle(fontSize: 16),
-                ),
-                const Spacer(),
-                ArrowBackWidget(
-                  height: 24,
-                  width: 24,
-                  icon: 'assets/svg/arrow_right.svg',
-                ),
-              ],
-            ),
-          ),
-        ),
+        // SizedBox(height: 16),
+        //
+        // // company reservations
+        // GestureDetector(
+        //   onTap: () {
+        //     Navigator.push(
+        //       context,
+        //       PageRouteBuilder(
+        //         pageBuilder: (context, animation, secondaryAnimation) {
+        //           return CompanyBookingScreen();
+        //         },
+        //       ),
+        //     );
+        //   },
+        //   child: Container(
+        //     width: double.infinity,
+        //     decoration: BoxDecoration(
+        //       boxShadow: [
+        //         BoxShadow(
+        //           color: Colors.black.withValues(alpha: 0.1),
+        //           blurRadius: 15,
+        //           spreadRadius: 0,
+        //           offset: Offset(0, 4),
+        //         ),
+        //       ],
+        //       color: Colors.white,
+        //       borderRadius: BorderRadius.circular(12),
+        //     ),
+        //     padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+        //     child: Row(
+        //       children: [
+        //         Text(
+        //           '${getTranslated('company_reservations', context)}',
+        //           style: TextStyles().getSupTitleStyle(fontSize: 16),
+        //         ),
+        //         const Spacer(),
+        //         ArrowBackWidget(
+        //           height: 24,
+        //           width: 24,
+        //           icon: 'assets/svg/arrow_right.svg',
+        //         ),
+        //       ],
+        //     ),
+        //   ),
+        // ),
       ],
     );
   }

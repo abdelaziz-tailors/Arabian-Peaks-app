@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb, Tar
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError('DefaultFirebaseOptions have not been configured for web.');
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -26,20 +26,29 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyB45-tpzrE_dvhFy0S_WqsGat0zQnRn8a4',
-    appId: '1:746997422489:android:804c62e9885aaa88c0db08',
-    messagingSenderId: '746997422489',
-    projectId: 'arabian-peaks-d8bed',
-    storageBucket: 'arabian-peaks-d8bed.firebasestorage.app',
+    apiKey: 'AIzaSyCSk5jrKSrwYvK1G71s1EIPtJ8gXKRCtAE',
+    appId: '1:114623138618:android:73690d9384cc0dff7c1e03',
+    messagingSenderId: '114623138618',
+    projectId: 'arabian-peaks-73e0a',
+    storageBucket: 'arabian-peaks-73e0a.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCO97mmPfNYmzH5T6fnuv-swjQzQi9fNg8',
-    appId: '1:746997422489:ios:60cb81bdd23d93b0c0db08',
-    messagingSenderId: '746997422489',
-    projectId: 'arabian-peaks-d8bed',
-    storageBucket: 'arabian-peaks-d8bed.firebasestorage.app',
+    apiKey: 'AIzaSyDtKTlXMkbn40Vcilqwoaozvk7UICztPD0',
+    appId: '1:114623138618:ios:768e4214fcb931bc7c1e03',
+    messagingSenderId: '114623138618',
+    projectId: 'arabian-peaks-73e0a',
+    storageBucket: 'arabian-peaks-73e0a.firebasestorage.app',
     iosBundleId: 'com.arabian.peaks',
+  );
+
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyD97SA-J4dyil6qC6f20OUzzigrMDnF8HQ',
+    appId: '1:114623138618:web:e63ef85e1f1e84d27c1e03',
+    messagingSenderId: '114623138618',
+    projectId: 'arabian-peaks-73e0a',
+    authDomain: 'arabian-peaks-73e0a.firebaseapp.com',
+    storageBucket: 'arabian-peaks-73e0a.firebasestorage.app',
   );
 
 }

@@ -1,9 +1,9 @@
-import 'dart:convert';
 import 'dart:io';
+import 'package:arabian_peaks_app/di_container.dart';
 import 'package:arabian_peaks_app/features/booking/controller/booking_controller.dart';
+import 'package:dio/dio.dart';
 import 'package:intl/intl.dart';
 import 'package:arabian_peaks_app/helpers/api_checker.dart';
-import 'package:http/http.dart' as http;
 import 'package:arabian_peaks_app/utils/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -80,56 +80,61 @@ class PassengerController with ChangeNotifier {
     return responseModel;
   }
 
-  Future<void> addPassengers(context) async {
-    final uri = Uri.parse(
-      '${AppConstants.baseUrl}v1/reservations/${prefs?.getString('reservationId')}/passengers',
-    );
-    String token = prefs?.getString('token') ?? '';
+  Future<void> addPassengers(BuildContext context) async {
+    final dio = sl.get<Dio>();
+
+    final reservationId = prefs?.getString('reservationId');
+    final token = prefs?.getString('token') ?? '';
+
     _passengersLoading = true;
     notifyListeners();
 
     try {
-      var request = http.MultipartRequest('POST', uri);
-      request.headers['Authorization'] = 'Bearer $token';
-      request.headers['lang'] = '${prefs?.getString('lang')}';
-      request.fields['fullName'] = nameController.text;
-      request.fields['email'] = emailController.text;
-      request.fields['phone'] = phoneController.text;
-      request.fields['nationalId'] = nationalIdController.text;
-      request.fields['nationalIdExpireDate'] = nationalExpiryController.text;
+      FormData formData = FormData.fromMap({
+        'full_name': nameController.text,
+        'email': emailController.text,
+        'phone': phoneController.text,
+        'national_id': nationalIdController.text,
+        'national_id_expire_date': nationalExpiryController.text,
+      });
 
       if (idCardFront != null &&
           File(idCardFront!).existsSync() &&
           idCardBack != null &&
           File(idCardBack!).existsSync()) {
-        request.files.add(
-          await http.MultipartFile.fromPath('idCardFront', idCardFront!),
-        );
-        request.files.add(
-          await http.MultipartFile.fromPath('idCardBack', idCardBack!),
-        );
+        formData.files.addAll([
+          MapEntry('id_card_front', await MultipartFile.fromFile(idCardFront!)),
+          MapEntry('id_card_back', await MultipartFile.fromFile(idCardBack!)),
+        ]);
       } else {
         ToastHelper.showError('صورة الهوية غير موجودة');
         _passengersLoading = false;
+        notifyListeners();
         return;
       }
 
-      var response = await request.send();
-      String responseData = await response.stream.bytesToString();
-      dynamic jsonData;
-      try {
-        jsonData = jsonDecode(responseData);
-      } catch (e) {
-        _passengersLoading = false;
-        return;
-      }
+      final response = await dio.post(
+        '${AppConstants.baseUrl}v1/reservations/$reservationId/passengers',
+        data: formData,
+        options: Options(
+          headers: {
+            'Authorization': 'Bearer $token',
+            'lang': prefs?.getString('lang'),
+          },
+        ),
+      );
+
+      final jsonData = response.data;
 
       if (response.statusCode == 200 && jsonData['status'] == 200) {
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(builder: (context) => const PassengersDetails()),
-          (route) => false,
-        );
+        if (context.mounted) {
+          Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(builder: (_) => const PassengersDetails()),
+            (route) => false,
+          );
+        }
+
         nationalExpiryController.clear();
         nationalIdController.clear();
         nameController.clear();
@@ -138,30 +143,30 @@ class PassengerController with ChangeNotifier {
       } else {
         ToastHelper.showError(jsonData['message'] ?? 'حدث خطأ غير معروف');
       }
-    } catch (e, stackTrace) {
-      debugPrint("StackTrace: $stackTrace");
+    } on DioException catch (e) {
+      ToastHelper.showError(
+        e.response?.data['message'] ?? 'حدث خطأ أثناء الإرسال',
+      );
     } finally {
       _passengersLoading = false;
       notifyListeners();
     }
   }
 
-  Future<void> addFileToRequest({
-    required http.MultipartRequest request,
+  Future<void> addFileToFormData({
+    required FormData formData,
     required String fieldName,
     required String? pathOrUrl,
   }) async {
     if (pathOrUrl == null) return;
 
     if (pathOrUrl.startsWith('http')) {
-      // الصورة من الإنترنت → ما تضيفها في Multipart
-      // ممكن تخلي السيرفر يحتفظ بالرابط زي ما هو، أو تتجاهل الإضافة
-      debugPrint('$fieldName is a remote image, skipping upload');
+      debugPrint('$fieldName is remote image, skipping upload');
     } else {
       final file = File(pathOrUrl);
       if (file.existsSync()) {
-        request.files.add(
-          await http.MultipartFile.fromPath(fieldName, pathOrUrl),
+        formData.files.add(
+          MapEntry(fieldName, await MultipartFile.fromFile(pathOrUrl)),
         );
       } else {
         throw Exception('الملف المحلي $fieldName غير موجود');
@@ -182,84 +187,72 @@ class PassengerController with ChangeNotifier {
 
   Future<void> updatePassengers(
     BuildContext context, {
-    passengerId,
+    required passengerId,
     reservationsId,
   }) async {
-    final uri = Uri.parse('${AppConstants.baseUrl}v1/passengers/$passengerId');
+    final dio = sl.get<Dio>();
     final token = prefs?.getString('token') ?? '';
+
     _passengersLoading = true;
     notifyListeners();
 
     try {
-      final request = http.MultipartRequest('POST', uri);
+      FormData formData = FormData.fromMap({
+        'fullName': nameController.text,
+        'email': emailController.text,
+        'phone': phoneController.text,
+        'nationalId': nationalIdController.text,
+        'nationalIdExpireDate': formatDateForServer(
+          nationalExpiryController.text,
+        ),
+        '_method': 'PUT',
+      });
 
-      request.headers['Authorization'] = 'Bearer $token';
-      request.headers['Content-Type'] = 'application/json; charset=UTF-8';
-      request.headers['Accept'] = 'application/json';
-      request.headers[AppConstants.dioLang] = prefs?.getString('lang') ?? '';
-      request.fields['fullName'] = nameController.text;
-      request.fields['email'] = emailController.text;
-      request.fields['phone'] = phoneController.text;
-      request.fields['nationalId'] = nationalIdController.text;
-      request.fields['nationalIdExpireDate'] = formatDateForServer(
-        nationalExpiryController.text,
+      await addFileToFormData(
+        formData: formData,
+        fieldName: 'idCardFront',
+        pathOrUrl: idCardFront,
       );
 
-      // أضف هذا فقط إذا السيرفر يتطلب PUT
-      request.fields['_method'] = 'PUT';
+      await addFileToFormData(
+        formData: formData,
+        fieldName: 'idCardBack',
+        pathOrUrl: idCardBack,
+      );
 
-      // رفع الصور إن وجدت وكانت من ملف محلي فقط
-      try {
-        await addFileToRequest(
-          request: request,
-          fieldName: 'idCardFront',
-          pathOrUrl: idCardFront,
-        );
-        await addFileToRequest(
-          request: request,
-          fieldName: 'idCardBack',
-          pathOrUrl: idCardBack,
-        );
-      } catch (e) {
-        ToastHelper.showError(e.toString());
-        _passengersLoading = false;
-        notifyListeners();
-        return;
-      }
+      final response = await dio.post(
+        '${AppConstants.baseUrl}v1/passengers/$passengerId',
+        data: formData,
+        options: Options(
+          headers: {
+            'Authorization': 'Bearer $token',
+            'Accept': 'application/json',
+            AppConstants.dioLang: prefs?.getString('lang'),
+          },
+        ),
+      );
 
-      // إرسال الطلب
-      final response = await request.send();
-      final responseData = await response.stream.bytesToString();
-
-      dynamic jsonData;
-      try {
-        jsonData = jsonDecode(responseData);
-      } catch (e) {
-        debugPrint('فشل في تحليل JSON: $responseData');
-        _passengersLoading = false;
-        notifyListeners();
-        return;
-      }
-
-      debugPrint('RESPONSE JSON: $jsonData');
+      final jsonData = response.data;
 
       if (response.statusCode == 200 &&
           jsonData['status'] == 200 &&
           context.mounted) {
         Navigator.pop(context);
-        getPassenger(context);
+        await getPassenger(context);
+
         Provider.of<BookingController>(
           context,
           listen: false,
         ).fetchOneReservations(context, id: reservationsId);
+
         ToastHelper.showSuccess('${jsonData['message']}');
       } else {
         ToastHelper.showError(jsonData['message'] ?? 'حدث خطأ غير معروف');
       }
-    } catch (e, stackTrace) {
-      debugPrint("Exception: $e");
-      debugPrint("StackTrace: $stackTrace");
-      ToastHelper.showError('حدث خطأ أثناء التحديث');
+    } on DioException catch (e) {
+      ToastHelper.showError(
+        e.response?.data['message'] ?? 'حدث خطأ أثناء التحديث',
+      );
     } finally {
       _passengersLoading = false;
       notifyListeners();

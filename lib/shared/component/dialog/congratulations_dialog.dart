@@ -6,14 +6,13 @@ import '../../../utils/custom_text.dart';
 import '../../../utils/custom_themes.dart';
 import '../button/custom_button.dart';
 
-
 class CongratulationsDialog extends StatelessWidget {
   final String title;
   final String message;
   final String buttonText;
-  final Color? buttonColor ;
-  final Color? textButtonColor ;
-  final String?  iconButtonColor ;
+  final Color? buttonColor;
+  final Color? textButtonColor;
+  final String? iconButtonColor;
   final VoidCallback onTap;
 
   const CongratulationsDialog({
@@ -21,7 +20,10 @@ class CongratulationsDialog extends StatelessWidget {
     required this.title,
     required this.message,
     required this.buttonText,
-    required this.onTap, this.buttonColor, this.textButtonColor, this.iconButtonColor,
+    required this.onTap,
+    this.buttonColor,
+    this.textButtonColor,
+    this.iconButtonColor,
   });
 
   @override
@@ -30,16 +32,11 @@ class CongratulationsDialog extends StatelessWidget {
       backgroundColor: const Color(0xffFCFCFC),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(36.0)),
       child: Padding(
-        padding: EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 24
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SvgPicture.asset(
-              'assets/svg_icon/congratulations.svg', // Replace with your success icon path
-            ),
+            SvgPicture.asset('assets/svg/congratulations.svg'),
             const SizedBox(height: 16),
             CustomText(
               title,
@@ -58,9 +55,9 @@ class CongratulationsDialog extends StatelessWidget {
             CustomButton(
               onTap: onTap,
               title: buttonText,
-              textColor: textButtonColor??Colors.white,
-              color: buttonColor??ColorResources.primaryColor2700,
-              icon: iconButtonColor ,
+              textColor: textButtonColor ?? Colors.white,
+              color: buttonColor ?? ColorResources.primaryColor2700,
+              icon: iconButtonColor,
             ),
           ],
         ),

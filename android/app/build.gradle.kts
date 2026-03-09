@@ -15,12 +15,16 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.arabian_peaks_second.arabian_peaks_second_app"
+    namespace = "com.arabian_peaks.arabian_peaks_app"
     compileSdk = 36
     ndkVersion = "27.0.12077973"
-
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
     defaultConfig {
-        applicationId = "com.arabian_peaks_second.arabian_peaks_second_app"
+        applicationId = "com.arabian_peaks.arabian_peaks_app"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -51,8 +55,8 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("debug")
-//            signingConfig = if (keystorePropertiesFile.exists()) signingConfigs.getByName("release") else null
+//            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (keystorePropertiesFile.exists()) signingConfigs.getByName("release") else null
         }
     }
 }

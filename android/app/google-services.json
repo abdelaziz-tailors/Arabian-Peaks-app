@@ -7,9 +7,28 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:114623138618:android:c46cbdbff4ea96eb7c1e03",
+        "android_client_info": {
+          "package_name": "com.arabian_peaks.arabian_peaks_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSk5jrKSrwYvK1G71s1EIPtJ8gXKRCtAE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:114623138618:android:73690d9384cc0dff7c1e03",
         "android_client_info": {
-          "package_name": "com.arabian_peaks_second.arabian_peaks_second_app"
+          "package_name": "com.arabian_peaks.arabian_peaks_app"
         }
       },
       "oauth_client": [],

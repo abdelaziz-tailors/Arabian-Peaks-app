@@ -283,5 +283,7 @@
   "try_again": "حاول مرة اخرى",
   "mark_as_read": "تمييز كمقروءة",
   "boat_capacity_is": "سعة هذا القارب",
-  "city": "المدينة"
+  "city": "المدينة",
+  "please_update": "يرجى التحديث",
+  "update_now": "حدّث الآن"
 }

@@ -45,7 +45,7 @@ class ReviewCard extends StatelessWidget {
                 : const CircleAvatar(
                   backgroundColor: Colors.white30,
                   radius: 20,
-                  child: FaIcon(FontAwesomeIcons.userLarge, color: Colors.grey),
+                  child: FaIcon(FontAwesomeIcons.user, color: Colors.grey),
                 ),
             const SizedBox(width: 10),
             Expanded(

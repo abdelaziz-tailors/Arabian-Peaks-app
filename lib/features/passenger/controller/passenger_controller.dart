@@ -240,10 +240,12 @@ class PassengerController with ChangeNotifier {
         Navigator.pop(context);
         await getPassenger(context);
 
-        Provider.of<BookingController>(
-          context,
-          listen: false,
-        ).fetchOneReservations(context, id: reservationsId);
+        if (context.mounted) {
+          Provider.of<BookingController>(
+            context,
+            listen: false,
+          ).fetchOneReservations(context, id: reservationsId);
+        }
 
         ToastHelper.showSuccess('${jsonData['message']}');
       } else {

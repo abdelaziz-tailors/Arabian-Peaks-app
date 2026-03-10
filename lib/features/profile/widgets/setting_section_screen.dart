@@ -13,7 +13,7 @@ import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/widgets/arrow_back_widget.dart';
 import '../../../utils/app_constants.dart';
 import '../../home/widgets/bottom_nav_bar.dart';
-import 'Custom_profile_option.dart';
+import 'custom_profile_option.dart';
 import 'change_password.dart';
 import 'delete_account_screen.dart';
 

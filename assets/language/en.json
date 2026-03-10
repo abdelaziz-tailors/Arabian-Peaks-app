@@ -281,5 +281,7 @@
   "try_again": "Try Again",
   "mark_as_read": "Mark as Read",
   "boat_capacity_is": "Boat capacity is",
-  "city": "City"
+  "city": "City",
+  "please_update": "Please Update",
+  "update_now": "Update Now"
 }

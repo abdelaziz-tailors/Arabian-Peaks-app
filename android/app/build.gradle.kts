@@ -5,7 +5,7 @@ plugins {
     id("com.android.application")
     id("kotlin-android")
     id("dev.flutter.flutter-gradle-plugin")
-    id("com.google.gms.google-services") version "4.3.15"
+    id("com.google.gms.google-services") version "4.4.2"
 }
 
 val keystoreProperties = Properties()
@@ -63,6 +63,10 @@ android {
         jniLibs {
             useLegacyPackaging = false
         }
+    }
+
+    androidResources {
+        noCompress += listOf("so")
     }
 }
 

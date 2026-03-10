@@ -1,3 +1,3 @@
 class FixedVariables {
-  static bool isProduction = false;
+  static bool isProduction = true;
 }

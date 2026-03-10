@@ -18,11 +18,7 @@ android {
     namespace = "com.arabian_peaks.arabian_peaks_app"
     compileSdk = 36
     ndkVersion = "27.0.12077973"
-    packaging {
-        jniLibs {
-            useLegacyPackaging = false
-        }
-    }
+
     defaultConfig {
         applicationId = "com.arabian_peaks.arabian_peaks_app"
         minSdk = flutter.minSdkVersion
@@ -30,6 +26,9 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         multiDexEnabled = true
+        ndk {
+            abiFilters += listOf("arm64-v8a", "x86_64")
+        }
     }
 
     compileOptions {
@@ -57,6 +56,12 @@ android {
         release {
 //            signingConfig = signingConfigs.getByName("debug")
             signingConfig = if (keystorePropertiesFile.exists()) signingConfigs.getByName("release") else null
+        }
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
         }
     }
 }

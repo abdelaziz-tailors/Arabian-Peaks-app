@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:arabian_peaks_app/main.dart';
 import 'package:arabian_peaks_app/utils/fixed_variables.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_alice/alice.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
@@ -46,7 +47,7 @@ class DioClient {
     dio!.interceptors.add(
       PrettyDioLogger(requestHeader: true, requestBody: true),
     );
-    if (!FixedVariables.isProduction) {
+    if (!FixedVariables.isProduction && !kDebugMode) {
       dio!.interceptors.add(alice.getDioInterceptor());
     }
   }

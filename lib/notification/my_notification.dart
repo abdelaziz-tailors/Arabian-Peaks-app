@@ -5,6 +5,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import '../../firebase_options.dart';
 import '../../main.dart';
 
 class MyNotification {
@@ -90,6 +91,8 @@ Future<void> showCustomNotification() async {
 
 // Background handler must be a top-level function
 Future<void> myBackgroundMessageHandler(RemoteMessage message) async {
-  await Firebase.initializeApp();
+  if (Firebase.apps.isEmpty) {
+    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  }
   await MyNotification.showNotification(message, flutterLocalNotificationsPlugin, false);
 }

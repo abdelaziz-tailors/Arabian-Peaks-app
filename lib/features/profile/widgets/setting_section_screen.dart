@@ -10,6 +10,7 @@ import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/widgets/arrow_back_widget.dart';
+import '../../home/widgets/bottom_nav_bar.dart';
 import 'custom_profile_option.dart';
 import 'change_password.dart';
 import 'delete_account_screen.dart';
@@ -363,7 +364,14 @@ class _SettingSectionScreenState extends State<SettingSectionScreen>
                   selectedIndex == 0
                       ? LocaleCubit.get(context).toArabic()
                       : LocaleCubit.get(context).toEnglish();
-                  Navigator.of(context).pop();
+                  Navigator.pushAndRemoveUntil(
+                    context,
+
+                    MaterialPageRoute(
+                      builder: (context) => const BottomNavBar(),
+                    ),
+                    (route) => false,
+                  );
                 });
               },
 

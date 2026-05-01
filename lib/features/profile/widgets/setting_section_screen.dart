@@ -1,18 +1,15 @@
+import 'package:arabian_peaks_app/app/main.dart';
+import 'package:arabian_peaks_app/core/helpers/localization/locale_cubit.dart';
 import 'package:arabian_peaks_app/helpers/functions/permissions.dart';
-import 'package:arabian_peaks_app/main.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
-import 'package:arabian_peaks_app/utils/custom_themes.dart';
-import 'package:arabian_peaks_app/utils/images.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:provider/provider.dart';
-import '../../../localization/controllers/localization_controller.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/widgets/arrow_back_widget.dart';
-import '../../../utils/app_constants.dart';
-import '../../home/widgets/bottom_nav_bar.dart';
 import 'custom_profile_option.dart';
 import 'change_password.dart';
 import 'delete_account_screen.dart';
@@ -27,15 +24,12 @@ class SettingSectionScreen extends StatefulWidget {
 class _SettingSectionScreenState extends State<SettingSectionScreen>
     with WidgetsBindingObserver {
   bool _isNotificationsPermissionGranted = false;
-  String selectedLanguage = "${getTranslated('english_uk', Get.context!)}";
   int selectedIndex = 0;
-  bool en = false;
-  bool ar = false;
 
   @override
   void initState() {
-    prefs?.getString('lang') == 'ar' ? selectedIndex = 0 : selectedIndex = 1;
     super.initState();
+    Get.context!.isArabic ? selectedIndex = 0 : selectedIndex = 1;
     WidgetsBinding.instance.addObserver(this);
     _checkPermission();
   }
@@ -58,10 +52,7 @@ class _SettingSectionScreenState extends State<SettingSectionScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        showIcon: true,
-        title: '${getTranslated('settings', context)}',
-      ),
+      appBar: CustomAppBar(showIcon: true, title: context.strings.settings),
       body: Column(
         spacing: 20,
         children: [
@@ -86,7 +77,7 @@ class _SettingSectionScreenState extends State<SettingSectionScreen>
                   );
                 },
                 image: Images.mangepasswordicon,
-                title: '${getTranslated('mange_password', context)}',
+                title: context.strings.mange_password,
               ),
             ),
           ),
@@ -109,7 +100,7 @@ class _SettingSectionScreenState extends State<SettingSectionScreen>
                       children: [
                         SvgPicture.asset(Images.smallnotificationicon),
                         Text(
-                          "${getTranslated('notification', context)}",
+                          context.strings.notification,
                           style: TextStyles().getSupTitleStyle().copyWith(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
@@ -229,7 +220,7 @@ class _SettingSectionScreenState extends State<SettingSectionScreen>
                       },
                     ),
                 image: Images.applanguageicon,
-                title: '${getTranslated('app_language', context)}',
+                title: context.strings.app_language,
               ),
             ),
           ),
@@ -268,7 +259,7 @@ class _SettingSectionScreenState extends State<SettingSectionScreen>
                           children: [
                             SvgPicture.asset(Images.deleteaccounticon),
                             Text(
-                              "${getTranslated('delete_account', context)}",
+                              context.strings.delete_account,
                               style: TextStyles().getSupTitleStyle().copyWith(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
@@ -336,7 +327,7 @@ class _SettingSectionScreenState extends State<SettingSectionScreen>
 
           Center(
             child: Text(
-              "${getTranslated('select_language', context)}",
+              context.strings.select_language,
               style: TextStyles().getTitleStyle(fontSize: 16),
             ),
           ),
@@ -345,63 +336,38 @@ class _SettingSectionScreenState extends State<SettingSectionScreen>
           // Language Selection
           _buildLanguageOption(
             setSheetState,
-            "${getTranslated('arabic_ksa', context)}",
+            "العربية",
             Images.saudiArabiaIcon,
             index: 0,
           ),
           SizedBox(height: 10),
           _buildLanguageOption(
             setSheetState,
-            "${getTranslated('english_us', context)}",
+            "English",
             Images.unitedStatesIcon,
             index: 1,
           ),
-          SizedBox(height: 10),
-          _buildLanguageOption(
-            setSheetState,
-            "${getTranslated('english_uk', context)}",
-            Images.englandIcon,
-            index: 2,
-          ),
+          // SizedBox(height: 10),
+          // _buildLanguageOption(
+          //   setSheetState,
+          //   "${context.strings.english_uk}",
+          //   Images.englandIcon,
+          //   index: 2,
+          // ),
           const Spacer(),
 
           Center(
             child: CustomButton(
               onTap: () {
                 setState(() {
-                  var lang =
-                      selectedIndex == 0
-                          ? 'ar'
-                          : selectedIndex == 1
-                          ? 'en'
-                          : 'en';
-                  Provider.of<LocalizationController>(
-                    context,
-                    listen: false,
-                  ).setLanguage(
-                    Locale(
-                      AppConstants.languages[selectedIndex].languageCode!,
-                      AppConstants.languages[selectedIndex].countryCode,
-                    ),
-                    lang,
-                  );
-                  prefs?.setString('lang', lang);
-                  Provider.of<LocalizationController>(
-                    context,
-                    listen: false,
-                  ).updateHeader(lang);
-                  Navigator.pushAndRemoveUntil(
-                    context,
-
-                    MaterialPageRoute(
-                      builder: (context) => const BottomNavBar(),
-                    ),
-                    (route) => false,
-                  );
+                  selectedIndex == 0
+                      ? LocaleCubit.get(context).toArabic()
+                      : LocaleCubit.get(context).toEnglish();
+                  Navigator.of(context).pop();
                 });
               },
 
-              title: '${getTranslated('confirm', context)}',
+              title: context.strings.confirm,
               color: ColorResources.primaryColor700,
               textColor: ColorResources.white,
               width: double.infinity,
@@ -421,7 +387,6 @@ class _SettingSectionScreenState extends State<SettingSectionScreen>
     return GestureDetector(
       onTap: () {
         setSheetState(() {
-          selectedLanguage = label;
           selectedIndex = index;
         });
       },

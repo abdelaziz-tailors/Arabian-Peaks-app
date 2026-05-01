@@ -1,18 +1,18 @@
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/features/company/controller/company_controller.dart';
 import 'package:arabian_peaks_app/features/home/controller/home_controller.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../helpers/validator.dart';
-import '../../../localization/language_constrants.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/component/custom_text.dart';
 import '../../../shared/component/dialog/log_out_confirmation_dialog_widget.dart';
 import '../../../shared/component/inputs/ new/ customTextFormField. dart.dart';
-import '../../../utils/custom_themes.dart';
-import '../../../utils/toast_helper.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
+import '../../../core/helpers/utils/toast_helper.dart';
 import '../../department/screens/department_screen.dart';
 import '../../home/widgets/bottom_nav_bar.dart';
 import '../widgets/company_pick_image.dart';
@@ -49,7 +49,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
             widget.isProfile == true ? Navigator.pop(context) :  showCupertinoModalPopup(context: context, builder: (_) => const LogOutConfirmationDialogWidget());
           },
           showIcon: true,
-          title: '${getTranslated('company_registration', context)}',
+          title: context.strings.company_registration,
         ),
         body: Consumer<CompanyController>(
           builder: (BuildContext context, CompanyController view, Widget? child) {
@@ -67,12 +67,12 @@ class _CompanyScreenState extends State<CompanyScreen> {
                         SizedBox(
                           height: 12,
                         ),
-                        Text("${getTranslated('add_your_company', context)}", style: TextStyles().getRegularStyle()),
+                        Text(context.strings.add_your_company, style: TextStyles().getRegularStyle()),
                         // SizedBox(
                         //   height: 8,
                         // ),
                         // Text(
-                        //     '${getTranslated('lorem_text', context)}',
+                        //     context.strings.lorem_text,
                         //     style: TextStyles().getSupDescriptionStyle().copyWith(
                         //         fontWeight: FontWeight.w100,
                         //         fontSize: 16,
@@ -84,27 +84,27 @@ class _CompanyScreenState extends State<CompanyScreen> {
                         ),
                         const CompanyPickImage(),
                         SizedBox(height: 26),
-                         CustomText('${getTranslated('company_name', context)}'),
+                         CustomText(context.strings.company_name),
                         SizedBox(height: 8),
                         CustomTextFormFiled(
                           borderColor: Colors.white,
                           height: 12,
                           controller: view.companyNameController,
-                          hintText: '${getTranslated('enter_company_name', context)}',
+                          hintText: context.strings.enter_company_name,
                           textInputType: TextInputType.text,
                           readOnly:  view.userAddCompany!=null ? true : false,
                           validator: Validator.validateUsername,
                         ),
                         SizedBox(height: 12),
-                         CustomText('${getTranslated('country', context)}'),
+                         CustomText(context.strings.country),
                         SizedBox(height: 8),
                         const CountryWidget(),
                         SizedBox(height: 12),
-                         CustomText('${getTranslated('description', context)}'),
+                         CustomText(context.strings.description),
                         SizedBox(height: 8),
                         CustomTextFormFiled(
                           controller: view.companyDescriptionController,
-                          hintText: "${getTranslated('enter_description', context)}",
+                          hintText: context.strings.enter_description,
                           maxLines: 3,
                           borderColor: Colors.white,
                           readOnly:  view.userAddCompany!=null ? true : false,
@@ -123,7 +123,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
                           child: Row(
                             children: [
                               Text(
-                                '${getTranslated('add_departments', context)}',
+                                context.strings.add_departments,
                                 style: TextStyles().getSupTitleStyle(fontSize: 16),
                               ),
                               const Spacer(),
@@ -147,7 +147,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
                         SizedBox(height: 32),
                         // Save Button
                         view.userAddCompany!=null ?  CustomButton(
-                          title: '${getTranslated('go_home', context)}',
+                          title: context.strings.go_home,
                           textColor: Colors.white,
                           color: ColorResources.primaryColor2700,
                           onTap: () {
@@ -158,7 +158,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
                         ) :  CustomButton(
                           loading: view.isLoading,
                           loadColor: Colors.white,
-                          title: '${getTranslated('save', context)}',
+                          title: context.strings.save,
                           textColor: Colors.white,
                           color: ColorResources.primaryColor2700,
                           onTap: () {
@@ -171,7 +171,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
                        widget.isProfile == true ? Container() : Visibility(
                           visible: view.userAddCompany!=null ? false  : true ,
                           child: CustomButton(
-                            title: '${getTranslated('skip_now', context)}',
+                            title: context.strings.skip_now,
                             textColor: ColorResources.primaryColor2700,
                             color: ColorResources.white,
                             onTap: () {

@@ -46,12 +46,13 @@ dependencies:
   change_app_package_name: ^1.5.0
   pretty_dio_logger: ^1.4.0
   http: ^1.6.0
-  intl: ^0.20.2
+  intl:
   flutter_alice: ^2.0.1
   overlay_support: ^2.1.0
   firebase_remote_config: ^5.5.0
   package_info_plus: ^9.0.0
   gap: ^3.0.1
+  flutter_bloc: ^9.1.1
 
 dev_dependencies:
   flutter_test:
@@ -63,11 +64,11 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  generate: true
 
   assets:
     - assets/images/
     - assets/svg/
-    - assets/language/
     - assets/fonts/
   fonts:
     - family: Alexandria

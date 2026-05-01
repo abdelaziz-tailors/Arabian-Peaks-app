@@ -1,7 +1,7 @@
-import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../../../../utils/custom_themes.dart';
+import '../../../../core/helpers/utils/custom_themes.dart';
 import '../../svg_icon.dart';
 
 extension EmailValidator on String {

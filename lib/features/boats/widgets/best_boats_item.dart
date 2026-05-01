@@ -1,16 +1,16 @@
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/features/wishlist/controller/wishlist_controller.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
-import 'package:arabian_peaks_app/utils/flutter_toast.dart';
-import 'package:arabian_peaks_app/utils/images.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/flutter_toast.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/images.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../../../localization/language_constrants.dart';
 import '../../../shared/component/button/custom_button.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import '../../boat_details/screens/boat_details_screen.dart';
 import '../../reserve/screens/reserve_screen.dart';
 import '../domain/models/best_boats_model.dart';
@@ -53,7 +53,7 @@ class BestBoatsItem extends StatelessWidget {
     );
   }
 
-  Widget _buildCard(context, BestBoats bestBoats) {
+  Widget _buildCard(BuildContext context, BestBoats bestBoats) {
     return Card(
       child: Container(
         width: 265,
@@ -114,7 +114,7 @@ class BestBoatsItem extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '${bestBoats.passengersCapacity ?? ''} ${getTranslated('passenger', context)}',
+                  '${bestBoats.passengersCapacity ?? ''} ${context.strings.passenger}',
                   style: TextStyles().getTitleStyle().copyWith(
                     fontWeight: FontWeight.w300,
                   ),
@@ -190,7 +190,7 @@ class BestBoatsItem extends StatelessWidget {
                           );
                     },
 
-                    title: '${getTranslated("reserve_now", context)}',
+                    title: context.strings.reserve_now,
                     color: ColorResources.primaryColor2700,
                   ),
                 ),

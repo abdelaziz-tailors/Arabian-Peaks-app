@@ -1,12 +1,12 @@
 import 'package:arabian_peaks_app/features/profile/controller/profile_controller.dart';
-import 'package:arabian_peaks_app/utils/images.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 
 class TermsAndConditionsScreen extends StatefulWidget {
   const TermsAndConditionsScreen({super.key});
@@ -29,7 +29,7 @@ class _TermsAndConditionsScreenState extends State<TermsAndConditionsScreen> {
     return Scaffold(
         appBar:  CustomAppBar(
           showIcon: true,
-          title: '${getTranslated('terms_conditions', context)}',
+          title: context.strings.terms_conditions,
         ),
         body: Consumer<ProfileController>(builder: (context, viewModel, child) {
           return ListView(

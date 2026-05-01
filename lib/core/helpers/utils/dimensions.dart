@@ -1,8 +1,5 @@
-
-
-import 'package:arabian_peaks_app/main.dart';
-
-import '../helpers/responsive_helper.dart';
+import 'package:arabian_peaks_app/helpers/responsive_helper.dart';
+import 'package:arabian_peaks_app/app/main.dart';
 
 class Dimensions {
   static  double fontSizeExtraSmall = ResponsiveHelper.isTab(Get.context)? 14 : 10.0;

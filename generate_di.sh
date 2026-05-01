@@ -23,7 +23,7 @@ import '../data/datasource/remote/dio/dio_client.dart';
 import '../themes/controllers/theme_controller.dart';
 import 'data/datasource/remote/dio/logging_interceptor.dart';
 import 'helpers/network_info.dart';
-import 'localization/controllers/localization_controller.dart';
+import 'core/helpers/core/helpers/localization/controllers/localization_controller.dart';
 import 'utils/app_constants.dart';
 
 final sl = GetIt.instance;

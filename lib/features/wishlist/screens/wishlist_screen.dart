@@ -1,12 +1,12 @@
 import 'package:arabian_peaks_app/features/wishlist/controller/wishlist_controller.dart';
 import 'package:arabian_peaks_app/features/wishlist/widgets/wishlist.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/widgets/no_data_found_screen.dart';
 import '../../boat_details/screens/boat_details_screen.dart';
@@ -32,7 +32,7 @@ class _WishlistScreenState extends State<WishlistScreen> {
   Widget build(BuildContext context) {
     final load = context.watch<WishlistController>().isLoading;
     return Scaffold(
-      appBar: CustomAppBar(title: '${getTranslated('wishlist', context)}'),
+      appBar: CustomAppBar(title: context.strings.wishlist),
       body: RefreshIndicator(
         backgroundColor: ColorResources.primaryColor2700,
         color: Colors.white,
@@ -176,9 +176,9 @@ class _WishlistScreenState extends State<WishlistScreen> {
                               : Center(
                                 child: NoDataFoundScreen(
                                   text:
-                                      '${getTranslated('no_favorites', context)}',
+                                      context.strings.no_favorites,
                                   desc:
-                                      '${getTranslated('no_favorites_message', context)}',
+                                      context.strings.no_favorites_message,
                                   icon: 'assets/svg/wishlist_empty.svg',
                                 ),
                               )

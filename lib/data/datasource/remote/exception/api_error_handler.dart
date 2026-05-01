@@ -1,14 +1,14 @@
 import 'dart:developer';
 
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/features/auth/screens/login_screen.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../../localization/language_constrants.dart';
-import '../../../../main.dart';
+import '../../../../app/main.dart';
 import '../../../../shared/widgets/show_custom_snakbar_widget.dart';
-import '../../../../utils/app_constants.dart';
+import '../../../../core/helpers/utils/app_constants.dart';
 import '../../../models/error_response.dart';
 
 class ApiErrorHandler {
@@ -46,20 +46,20 @@ class ApiErrorHandler {
 
       switch (error.type) {
         case DioExceptionType.connectionError:
-          errorDescription = getTranslated('no_internet_connection', Get.context!) ?? "No internet connection";
+          errorDescription = Get.context!.strings.no_internet_connection;
           break;
 
         case DioExceptionType.connectionTimeout:
         case DioExceptionType.sendTimeout:
         case DioExceptionType.receiveTimeout:
-          errorDescription = getTranslated('connection_time_out', Get.context!) ?? "Connection timeout";
+          errorDescription = Get.context!.strings.connection_time_out;
           break;
 
         case DioExceptionType.badResponse:
           break;
 
         default:
-          errorDescription = getTranslated('unknown_error', Get.context!) ?? "Unknown error";
+          errorDescription = Get.context!.strings.unknown_error;
           break;
       }
     } else {
@@ -86,7 +86,7 @@ class ApiErrorHandler {
         Navigator.pushAndRemoveUntil(
           Get.context!,
           MaterialPageRoute(builder: (_) => const LoginScreen()),
-              (route) => false,
+          (route) => false,
         );
       } else {
         log("❌ context is null. Cannot navigate to LoginScreen.");

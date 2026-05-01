@@ -1,7 +1,7 @@
 import 'package:arabian_peaks_app/features/auth/controller/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:arabian_peaks_app/utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 

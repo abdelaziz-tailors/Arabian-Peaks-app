@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:arabian_peaks_app/main.dart';
-import 'package:arabian_peaks_app/utils/app_constants.dart';
+import 'package:arabian_peaks_app/app/main.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/app_constants.dart';
 import 'package:dio/dio.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -18,7 +18,7 @@ import 'auth_repo_interface.dart';
   AuthRepository({this.sharedPreferences, required this.dioClient});
   @override
   Future<void> saveUserToken(String token) async {
-    dioClient!.updateHeader(token, null);
+    dioClient!.updateHeader(token);
     try {
       await sharedPreferences!.setString(AppConstants.userLoginToken, token);
     } catch (e) {
@@ -26,8 +26,8 @@ import 'auth_repo_interface.dart';
     }
   }
   @override
-  String getUserToken() {
-    return sharedPreferences!.getString(AppConstants.userLoginToken) ?? "";
+  String? getUserToken() {
+    return sharedPreferences!.getString(AppConstants.userLoginToken);
   }
 
   @override

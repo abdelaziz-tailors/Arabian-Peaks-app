@@ -28,7 +28,7 @@ if [ ! -f "$LOCALIZATION_CONTROLLER" ]; then
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../data/datasource/remote/dio/dio_client.dart';
-import '../../utils/app_constants.dart';
+import '../../core/helpers/utils/app_constants.dart';
 
 class LocalizationController extends ChangeNotifier {
   final SharedPreferences? sharedPreferences;

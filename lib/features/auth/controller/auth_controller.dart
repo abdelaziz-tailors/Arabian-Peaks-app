@@ -8,9 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../data/models/api_response.dart';
-import '../../../main.dart';
+import '../../../app/main.dart';
 import '../../../shared/widgets/show_custom_snakbar_widget.dart';
-import '../../../utils/toast_helper.dart';
+import '../../../core/helpers/utils/toast_helper.dart';
 import '../../company/screens/company_screen.dart';
 import '../domain/domain/auth_repo_interface.dart';
 import '../widgets/forget_password/new_password_confirmed_successful.dart';
@@ -68,7 +68,7 @@ class AuthController with ChangeNotifier {
   String selectedCode = "+20"; // Default: Egypt
   String selectedCountry = "Egypt"; // Default country name
 
-  String getUserToken() {
+  String? getUserToken() {
     return authRepoInterface.getUserToken();
   }
 

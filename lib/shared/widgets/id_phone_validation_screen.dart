@@ -1,9 +1,9 @@
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/features/auth/controller/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import '../../localization/language_constrants.dart';
-import '../../utils/custom_text.dart';
+import '../../core/helpers/utils/custom_text.dart';
 import '../component/inputs/ new/ customTextFormField. dart.dart';
 import 'country/country_picker_dropdown.dart';
 
@@ -93,7 +93,7 @@ class _IDPhoneValidationScreenState extends State<IDPhoneValidationScreen> {
 
   String? validatePhone(String? value) {
     if (value == null || value.isEmpty) {
-      return '${getTranslated('enter_phone_number', context)}';
+      return context.strings.enter_phone_number;
     }
 
     final controller = Provider.of<AuthController>(context, listen: false);
@@ -113,7 +113,7 @@ class _IDPhoneValidationScreenState extends State<IDPhoneValidationScreen> {
             RegExp(r'^0[1-9]\d*$').hasMatch(cleanedValue))) {
       return null;
     } else {
-      return '${getTranslated('phone_number_must_be_exactly', context)} $requiredLength ${getTranslated('digits', context)} ${getTranslated('or_with_zero', context)} ${requiredLength + 1} ${getTranslated('digits', context)}';
+      return '${context.strings.phone_number_must_be_exactly} $requiredLength ${context.strings.digits} ${context.strings.or_with_zero} ${requiredLength + 1} ${context.strings.digits}';
     }
   }
 
@@ -124,7 +124,7 @@ class _IDPhoneValidationScreenState extends State<IDPhoneValidationScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CustomText('${getTranslated('phone_number', context)}'),
+          CustomText(context.strings.phone_number),
           const SizedBox(height: 8),
           Consumer<AuthController>(
             builder: (context, controller, child) {
@@ -138,7 +138,7 @@ class _IDPhoneValidationScreenState extends State<IDPhoneValidationScreen> {
                     child: CustomTextFormFiled(
                       key: ValueKey(controller.selectedCode),
                       hintText:
-                      '${getTranslated('enter_phone_number', context)} (e.g., ${controller.selectedCode == "+20" ? "1012345678 or 01012345678" : "123456789"})',
+                      '${context.strings.enter_phone_number} (e.g., ${controller.selectedCode == "+20" ? "1012345678 or 01012345678" : "123456789"})',
                       validator: validatePhone,
                       controller: widget.controller ?? controller.signupPhoneController,
                       textInputType: TextInputType.phone,

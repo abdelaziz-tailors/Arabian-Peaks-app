@@ -2,9 +2,9 @@ import 'package:arabian_peaks_app/features/reserve/controller/reserve_controller
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../localization/language_constrants.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import '../../company/screens/regions_screen.dart';
 
 
@@ -35,7 +35,7 @@ class LocationDropDown extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: Text(
-          controller.selectedCountry ?? '${getTranslated('location', context)}',
+          controller.selectedCountry ?? context.strings.location,
           style: TextStyles().getSupTitleStyle().copyWith(
             color: controller.selectedCountry == null ? ColorResources.hintText : ColorResources.black,
           ),

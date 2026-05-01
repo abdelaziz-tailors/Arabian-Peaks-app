@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../../localization/language_constrants.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_text.dart';
-import '../../../utils/custom_themes.dart';
+
+import '../../../core/helpers/utils/extensions.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_text.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import '../../component/button/custom_button.dart';
 import 'date_time_provider.dart';
 
@@ -25,19 +26,19 @@ class DateTimePickerScreen extends StatelessWidget {
   void _showDateTimePicker(BuildContext context, bool isCheckIn) {
     DateTime now = DateTime.now();
     DateTime selectedDateTime = now;
-    DateTime minDate = isCheckIn
-        ? now
-        : (Provider.of<DateTimeProvider>(context, listen: false).checkIn ?? now);
 
-    DateTime initialDateTime = isCheckIn
-        ? (Provider.of<DateTimeProvider>(context, listen: false).checkIn != null &&
-        Provider.of<DateTimeProvider>(context, listen: false).checkIn!.isAfter(now)
-        ? Provider.of<DateTimeProvider>(context, listen: false).checkIn!
-        : now)
-        : (Provider.of<DateTimeProvider>(context, listen: false).checkOut != null &&
-        Provider.of<DateTimeProvider>(context, listen: false).checkOut!.isAfter(minDate)
-        ? Provider.of<DateTimeProvider>(context, listen: false).checkOut!
-        : minDate);
+    final provider = Provider.of<DateTimeProvider>(context, listen: false);
+
+    DateTime minDate = isCheckIn ? now : (provider.checkIn ?? now);
+
+    DateTime initialDateTime =
+        isCheckIn
+            ? (provider.checkIn != null && provider.checkIn!.isAfter(now)
+                ? provider.checkIn!
+                : now)
+            : (provider.checkOut != null && provider.checkOut!.isAfter(minDate)
+                ? provider.checkOut!
+                : minDate);
 
     showModalBottomSheet(
       context: context,
@@ -58,12 +59,13 @@ class DateTimePickerScreen extends StatelessWidget {
                   },
                 ),
               ),
+
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
                     child: CustomButton(
-                      title: getTranslated('cancel', context),
+                      title: context.strings.cancel,
                       onTap: () => Navigator.pop(context),
                       textColor: ColorResources.white,
                     ),
@@ -71,28 +73,36 @@ class DateTimePickerScreen extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: CustomButton(
-                      title: getTranslated('confirm', context),
+                      title: context.strings.confirm,
                       onTap: () {
+                        final provider = Provider.of<DateTimeProvider>(
+                          context,
+                          listen: false,
+                        );
+
                         if (isCheckIn) {
-                          Provider.of<DateTimeProvider>(context, listen: false)
-                              .updateCheckIn(selectedDateTime);
-                          checkInController.text = DateFormat("yyyy-MM-dd hh:mm a")
-                              .format(selectedDateTime);
+                          provider.updateCheckIn(selectedDateTime);
+                          checkInController.text = DateFormat(
+                            "yyyy-MM-dd hh:mm a",
+                          ).format(selectedDateTime);
                         } else {
-                          if (selectedDateTime.isBefore(
-                              Provider.of<DateTimeProvider>(context, listen: false)
-                                  .checkIn!)) {
+                          if (selectedDateTime.isBefore(provider.checkIn!)) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                  content: Text("Check-Out cannot be before Check-In")),
+                              SnackBar(
+                                content: Text(
+                                  context.strings.check_out_before_check_in,
+                                ),
+                              ),
                             );
                             return;
                           }
-                          Provider.of<DateTimeProvider>(context, listen: false)
-                              .updateCheckOut(selectedDateTime);
-                          checkOutController.text = DateFormat("yyyy-MM-dd hh:mm a")
-                              .format(selectedDateTime);
+
+                          provider.updateCheckOut(selectedDateTime);
+                          checkOutController.text = DateFormat(
+                            "yyyy-MM-dd hh:mm a",
+                          ).format(selectedDateTime);
                         }
+
                         Navigator.pop(context);
                       },
                       color: ColorResources.white,
@@ -121,7 +131,10 @@ class DateTimePickerScreen extends StatelessWidget {
                   child: GestureDetector(
                     onTap: () => _showDateTimePicker(context, true),
                     child: _buildDateTimeField(
-                        context, '${getTranslated('check_in', context)}', provider.checkIn),
+                      context,
+                      context.strings.check_in,
+                      provider.checkIn,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -129,20 +142,31 @@ class DateTimePickerScreen extends StatelessWidget {
                   child: GestureDetector(
                     onTap: () => _showDateTimePicker(context, false),
                     child: _buildDateTimeField(
-                        context, '${getTranslated('check_out', context)}', provider.checkOut),
+                      context,
+                      context.strings.check_out,
+                      provider.checkOut,
+                    ),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 12),
-            _buildInfoField('${getTranslated('hours', context)}', provider.hoursDifference),
+            _buildInfoField(
+              context,
+              context.strings.hours,
+              provider.hoursDifference,
+            ),
           ],
         );
       },
     );
   }
 
-  Widget _buildDateTimeField(BuildContext context, String label, DateTime? dateTime) {
+  Widget _buildDateTimeField(
+    BuildContext context,
+    String label,
+    DateTime? dateTime,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -156,20 +180,22 @@ class DateTimePickerScreen extends StatelessWidget {
             color: Colors.white,
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha:0.1),
+                color: Colors.black.withValues(alpha: 0.1),
                 offset: const Offset(0, 4),
                 blurRadius: 24,
-                spreadRadius: 0,
               ),
             ],
           ),
           child: Row(
             children: [
               Text(
-                '${dateTime == null ? getTranslated('select_date', context) : DateFormat('dd-MM-yyyy').format(dateTime)}',
-                style: TextStyles()
-                    .getTitleStyle()
-                    .copyWith(color: dateTime != null ? Colors.black : ColorResources.hintText),
+                dateTime == null
+                    ? context.strings.select_date
+                    : DateFormat('dd-MM-yyyy').format(dateTime),
+                style: TextStyles().getTitleStyle().copyWith(
+                  color:
+                      dateTime != null ? Colors.black : ColorResources.hintText,
+                ),
               ),
               const Spacer(),
               SvgPicture.asset('assets/svg/calendar.svg'),
@@ -180,7 +206,7 @@ class DateTimePickerScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoField(String label, String value) {
+  Widget _buildInfoField(BuildContext context, String label, String value) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -194,18 +220,17 @@ class DateTimePickerScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha:0.1),
+                color: Colors.black.withValues(alpha: 0.1),
                 offset: const Offset(0, 4),
                 blurRadius: 24,
-                spreadRadius: 0,
               ),
             ],
           ),
           child: Text(
             value,
-            style: TextStyles()
-                .getTitleStyle()
-                .copyWith(color: value != '0' ? Colors.black : ColorResources.hintText),
+            style: TextStyles().getTitleStyle().copyWith(
+              color: value != '0' ? Colors.black : ColorResources.hintText,
+            ),
           ),
         ),
       ],

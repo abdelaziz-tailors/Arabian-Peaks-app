@@ -12,7 +12,7 @@ if [ ! -d "lib" ]; then
 fi
 
 # 📂 تحديد مسار الملف الصحيح
-FILE_PATH="lib/utils/app_constants.dart"
+FILE_PATH="lib/core/helpers/utils/app_constants.dart"
 
 # 📂 إنشاء المجلدات إذا لم تكن موجودة
 mkdir -p lib/utils
@@ -21,7 +21,7 @@ mkdir -p lib/utils
 if [ ! -f "$FILE_PATH" ]; then
   echo -e "${RED}⚠️ File not found! Creating a new app_constants.dart...${NC}"
   cat <<EOT > "$FILE_PATH"
-import '../localization/models/language_model.dart';
+import '../core/helpers/localization/models/language_model.dart';
 
 class AppConstants {
   static const String baseUrl = "https://api.example.com";

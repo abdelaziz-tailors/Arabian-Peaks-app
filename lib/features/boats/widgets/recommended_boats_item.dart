@@ -1,14 +1,14 @@
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/features/boat_details/screens/boat_details_screen.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
-import 'package:arabian_peaks_app/utils/images.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/images.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../../localization/language_constrants.dart';
 import '../../../shared/component/button/custom_button.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import '../../reserve/screens/reserve_screen.dart';
 import '../../wishlist/controller/wishlist_controller.dart';
 import '../domain/models/recommended_boats.dart';
@@ -72,14 +72,17 @@ class RecommendedBoatsItem extends StatelessWidget {
           context,
           PageRouteBuilder(
             pageBuilder: (context, animation, secondaryAnimation) {
-              return BoatDetailsScreen(id: recommendedBoats.id ?? 0, isBooking: false);
+              return BoatDetailsScreen(
+                id: recommendedBoats.id ?? 0,
+                isBooking: false,
+              );
             },
             transitionsBuilder: (
-                context,
-                animation,
-                secondaryAnimation,
-                child,
-                ) {
+              context,
+              animation,
+              secondaryAnimation,
+              child,
+            ) {
               const begin = 1.2;
               const end = 1.0;
               const curve = Curves.fastEaseInToSlowEaseOut;
@@ -99,7 +102,7 @@ class RecommendedBoatsItem extends StatelessWidget {
     );
   }
 
-  Widget _buildCard(context, RecommendedBoats recommendedBoats) {
+  Widget _buildCard(BuildContext context, RecommendedBoats recommendedBoats) {
     return Card(
       child: Container(
         padding: EdgeInsets.all(8),
@@ -165,7 +168,7 @@ class RecommendedBoatsItem extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '${recommendedBoats.passengersCapacity ?? ''} ${getTranslated('passenger', context)}',
+                      '${recommendedBoats.passengersCapacity ?? ''} ${context.strings.passenger}',
                       style: TextStyles().getTitleStyle().copyWith(
                         fontWeight: FontWeight.w300,
                       ),
@@ -244,7 +247,7 @@ class RecommendedBoatsItem extends StatelessWidget {
                               ),
                             );
                           },
-                          title: '${getTranslated("reserve", context)}',
+                          title: context.strings.reserve,
                           color: ColorResources.primaryColor2700,
                         ),
                       ),

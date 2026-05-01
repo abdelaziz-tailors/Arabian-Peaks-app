@@ -1,7 +1,7 @@
 import 'package:arabian_peaks_app/features/department/controller/department_controller.dart';
 import 'package:arabian_peaks_app/features/department/widgets/add_new_department.dart';
-import 'package:arabian_peaks_app/localization/language_constrants.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -10,7 +10,7 @@ import 'package:shimmer/shimmer.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/widgets/animated_list_view_widget.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import '../widgets/department_card.dart';
 import '../widgets/department_not_found_widget.dart';
 
@@ -37,7 +37,7 @@ class _DepartmentsScreenState extends State<DepartmentsScreen> {
     return Scaffold(
       appBar:  CustomAppBar(
         showIcon: true,
-        title: "${getTranslated('departments', context)}",
+        title: context.strings.departments,
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -72,7 +72,7 @@ class _DepartmentsScreenState extends State<DepartmentsScreen> {
                           ));
                     },
                   )
-                      :   DepartmentNotFound(title: '${getTranslated('no_departments', context)}',) :
+                      :   DepartmentNotFound(title: context.strings.no_departments,) :
                   const SizedBox()
                   ,
 
@@ -113,7 +113,7 @@ class _DepartmentsScreenState extends State<DepartmentsScreen> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 const Icon(Icons.add, color: ColorResources.primaryColor2700),
-                                Text("${getTranslated('add_new_department', context)}",
+                                Text(context.strings.add_new_department,
                                     style: TextStyles().getTitleStyle().copyWith(
                                         color: ColorResources.primaryColor2700
                                     )),
@@ -125,7 +125,7 @@ class _DepartmentsScreenState extends State<DepartmentsScreen> {
                     ),
                     SizedBox(height: 16),
                     CustomButton(
-                      title: '${getTranslated('cancel', context)}',
+                      title: context.strings.cancel,
                       textColor: Colors.white,
                       color: ColorResources.primaryColor2700,
                       onTap: () {

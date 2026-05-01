@@ -1,10 +1,10 @@
-import 'package:arabian_peaks_app/main.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
-import 'package:arabian_peaks_app/utils/images.dart';
+import 'package:arabian_peaks_app/app/main.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/images.dart';
 import 'package:flutter/material.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/button/custom_button.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import 'get_started_screen.dart';
 
 
@@ -60,19 +60,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             },
             children:  [
               OnboardingPage(
-                title: '${getTranslated('onboarding_1_title', context)}',
-                subtitle:'${getTranslated('onboarding_1_subtitle', context)}',
-                caption: '${getTranslated('onboarding_1_caption', context)}',
+                title: context.strings.onboarding_1_title,
+                subtitle:context.strings.onboarding_1_subtitle,
+                caption: context.strings.onboarding_1_caption,
               ),
               OnboardingPage(
-                title: '${getTranslated('onboarding_2_title', context)}',
-                subtitle:'${getTranslated('onboarding_2_subtitle', context)}',
-                caption: '${getTranslated('onboarding_1_caption', context)}',
+                title: context.strings.onboarding_2_title,
+                subtitle:context.strings.onboarding_2_subtitle,
+                caption: context.strings.onboarding_1_caption,
               ),
               OnboardingPage(
-                title: '${getTranslated('onboarding_3_title', context)}',
-                subtitle:'${getTranslated('onboarding_3_subtitle', context)}',
-                caption: '${getTranslated('onboarding_1_caption', context)}',
+                title: context.strings.onboarding_3_title,
+                subtitle:context.strings.onboarding_3_subtitle,
+                caption: context.strings.onboarding_1_caption,
               ),
 
 
@@ -100,7 +100,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       onTap: (){
                         _currentPage == 2 ? _finishOnboarding() : _goToNextPage();
                   },
-                    title: '${getTranslated('get_stated', context)}',
+                    title: context.strings.get_stated,
                     textColor: Colors.white,
                     color: ColorResources.primaryColor,
                   )

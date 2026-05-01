@@ -4,13 +4,13 @@ import 'package:arabian_peaks_app/features/booking/controller/booking_controller
 import 'package:dio/dio.dart';
 import 'package:intl/intl.dart';
 import 'package:arabian_peaks_app/helpers/api_checker.dart';
-import 'package:arabian_peaks_app/utils/app_constants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../data/models/api_response.dart';
-import '../../../main.dart';
-import '../../../utils/flutter_toast.dart';
-import '../../../utils/toast_helper.dart';
+import '../../../app/main.dart';
+import '../../../core/helpers/utils/flutter_toast.dart';
+import '../../../core/helpers/utils/toast_helper.dart';
 import '../domain/domain/passenger_repo_interface.dart';
 import '../domain/models/passenger_details_model.dart';
 import '../screens/passanger_details.dart';

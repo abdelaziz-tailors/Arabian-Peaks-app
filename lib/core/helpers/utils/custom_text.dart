@@ -1,4 +1,4 @@
-import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'custom_themes.dart';
 

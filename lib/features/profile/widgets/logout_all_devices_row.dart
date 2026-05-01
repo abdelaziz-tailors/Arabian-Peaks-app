@@ -1,8 +1,8 @@
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import '../controller/profile_controller.dart';
 
 class LogoutAllDevicesRow extends StatefulWidget {
@@ -45,7 +45,7 @@ class _LogoutAllDevicesRowState extends State<LogoutAllDevicesRow> {
         SizedBox(width: 12,),
         Flexible(
           child: Text(
-            getTranslated('logout_all_devices', context) ?? 'Log out all devices',
+            context.strings.logout_all_devices,
             style: TextStyles().getRegularStyle().copyWith(
               fontSize: 14,
               fontWeight: FontWeight.w500,

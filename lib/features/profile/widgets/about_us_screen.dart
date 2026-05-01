@@ -1,13 +1,13 @@
 import 'package:arabian_peaks_app/features/profile/controller/profile_controller.dart';
-import 'package:arabian_peaks_app/utils/images.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/widgets/social_media_button.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 
 class AboutUsScreen extends StatefulWidget {
   const AboutUsScreen({super.key});
@@ -31,7 +31,7 @@ class _AboutUsScreenState extends State<AboutUsScreen> {
     return Scaffold(
       appBar:  CustomAppBar(
         showIcon: true,
-        title: "${getTranslated('about_us', context)}",
+        title: context.strings.about_us,
       ),
       body: Consumer<ProfileController>(builder: (context, viewModel, child) {
         return ListView(

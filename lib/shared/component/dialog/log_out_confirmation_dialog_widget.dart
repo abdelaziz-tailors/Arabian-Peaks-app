@@ -1,11 +1,11 @@
-import 'package:arabian_peaks_app/utils/custom_themes.dart';
-import 'package:arabian_peaks_app/utils/images.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../localization/language_constrants.dart';
-import '../../../utils/dimensions.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import '../../../core/helpers/utils/dimensions.dart';
 import '../button/custom_button.dart';
 
 class LogOutConfirmationDialogWidget extends StatelessWidget {
@@ -43,7 +43,7 @@ class LogOutConfirmationDialogWidget extends StatelessWidget {
                       0,
                     ),
                     child: Text(
-                      '${getTranslated('exit_app_prompt', context)}',
+                      context.strings.exit_app_prompt,
                       style: TextStyles().getSupDescriptionStyle().copyWith(
                         fontSize: Dimensions.fontSizeDefault,
                       ),
@@ -66,7 +66,7 @@ class LogOutConfirmationDialogWidget extends StatelessWidget {
                             Expanded(
                               child: CustomButton(
                                 buttonRadius: 8,
-                                title: '${getTranslated('yes', context)}',
+                                title: context.strings.yes,
                                 color: Theme.of(context).colorScheme.error,
                                 textColor: Colors.white,
                                 onTap: () {
@@ -78,7 +78,7 @@ class LogOutConfirmationDialogWidget extends StatelessWidget {
                             Expanded(
                               child: CustomButton(
                                 buttonRadius: 8,
-                                title: '${getTranslated('no', context)}',
+                                title: context.strings.no,
                                 textColor: Colors.white,
                                 color: Theme.of(
                                   context,

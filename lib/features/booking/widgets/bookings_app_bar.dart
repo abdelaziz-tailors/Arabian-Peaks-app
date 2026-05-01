@@ -1,9 +1,9 @@
 import 'package:arabian_peaks_app/features/booking/controller/booking_controller.dart';
 import 'package:arabian_peaks_app/features/profile/controller/profile_controller.dart';
-import 'package:arabian_peaks_app/localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/shared/component/appbars/custom_app_bar.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
-import 'package:arabian_peaks_app/utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -51,7 +51,7 @@ class BookingsAppBar extends StatelessWidget implements PreferredSizeWidget {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   Text(
-                                    '${getTranslated('personal', context)}',
+                                    context.strings.personal,
 
                                     style: TextStyles()
                                         .getSupTitleStyle()
@@ -89,7 +89,7 @@ class BookingsAppBar extends StatelessWidget implements PreferredSizeWidget {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   Text(
-                                    '${getTranslated('company', context)}',
+                                    context.strings.company,
                                     style: TextStyles()
                                         .getSupTitleStyle()
                                         .copyWith(
@@ -123,7 +123,7 @@ class BookingsAppBar extends StatelessWidget implements PreferredSizeWidget {
                 );
               },
             )
-            : CustomAppBar(title: '${getTranslated('booking', context)}');
+            : CustomAppBar(title: context.strings.booking);
       },
     );
   }

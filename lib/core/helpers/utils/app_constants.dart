@@ -1,4 +1,4 @@
-import '../localization/models/language_model.dart';
+
 
 class AppConstants {
   static const String appName = "Arabian Peaks";
@@ -9,10 +9,6 @@ class AppConstants {
   static const String lang = 'lang';
   static const String dioLang = 'Accept-Language';
   static const String languageCode = 'language_code';
-  static List<LanguageModel> languages = [
-    LanguageModel(languageName: 'Arabic', countryCode: 'SA', languageCode: 'ar'),
-    LanguageModel( languageName: 'English', countryCode: 'US', languageCode: 'en'),
-  ];
 // ----------------------------- Auth ---------------------------------------  //
   static const String tokenUri = "v1/update-fcm-token";
   static const String kLoginURL = "v1/login";

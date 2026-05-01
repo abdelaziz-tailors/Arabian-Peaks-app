@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../widgets/reserve_form.dart';
 
@@ -35,7 +35,7 @@ class ReserveScreen extends StatelessWidget {
     return Scaffold(
       appBar: CustomAppBar(
         showIcon: true,
-        title: "${getTranslated('reserve_form', context)}",
+        title: context.strings.reserve_form,
       ),
       body: ReserveForm(
         isUpdate: isUpdate,

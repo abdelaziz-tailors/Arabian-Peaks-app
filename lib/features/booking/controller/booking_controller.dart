@@ -1,7 +1,7 @@
 import 'package:arabian_peaks_app/features/booking/domain/domain/booking_repo_interface.dart';
 import 'package:flutter/material.dart';
 import '../../../data/models/api_response.dart';
-import '../../../utils/toast_helper.dart';
+import '../../../core/helpers/utils/toast_helper.dart';
 import '../../passenger/domain/models/passenger_details_model.dart';
 import '../domain/models/booking_reservation_details_model.dart';
 import '../domain/models/booking_reservation_model.dart';

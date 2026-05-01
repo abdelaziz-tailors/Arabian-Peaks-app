@@ -1,4 +1,4 @@
-import 'package:arabian_peaks_app/utils/app_constants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/app_constants.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';

@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:arabian_peaks_app/utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,9 +7,9 @@ import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:dotted_border/dotted_border.dart';
-import '../../../localization/language_constrants.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/images.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/images.dart';
 import '../controller/passenger_controller.dart';
 
 class CustomUploadIdFront extends StatefulWidget {
@@ -228,7 +228,7 @@ class _CustomUploadIdFrontState extends State<CustomUploadIdFront> {
           ),
           Center(
             child: Text(
-              '${getTranslated('attach_image', context)}',
+              context.strings.attach_image,
               style: TextStyles().getTitleStyle().copyWith(fontSize: 18),
             ),
           ),
@@ -253,7 +253,7 @@ class _CustomUploadIdFrontState extends State<CustomUploadIdFront> {
                       ),
                     ),
                     Text(
-                      '${getTranslated('gallery', context)}',
+                      context.strings.gallery,
                       style: TextStyles().getSupDescriptionStyle(fontSize: 16),
                     ),
                   ],
@@ -274,7 +274,7 @@ class _CustomUploadIdFrontState extends State<CustomUploadIdFront> {
                       ),
                     ),
                     Text(
-                      '${getTranslated('camera', context)}',
+                      context.strings.camera,
                       style: TextStyles().getSupDescriptionStyle(),
                     ),
                   ],

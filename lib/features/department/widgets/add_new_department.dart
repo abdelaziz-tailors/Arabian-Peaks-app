@@ -3,13 +3,13 @@ import 'package:arabian_peaks_app/features/department/controller/department_cont
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../helpers/validator.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/component/custom_text.dart';
 import '../../../shared/component/inputs/ new/ customTextFormField. dart.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 
 class AddNewDepartment extends StatefulWidget {
   const AddNewDepartment({super.key});
@@ -36,7 +36,7 @@ class _AddNewDepartmentState extends State<AddNewDepartment> {
       child: Scaffold(
         appBar:  CustomAppBar(
           showIcon: true,
-          title: '${getTranslated('add_department', context)}',
+          title: context.strings.add_department,
         ),
         body: Form(
           key: _formKey,
@@ -56,30 +56,30 @@ class _AddNewDepartmentState extends State<AddNewDepartment> {
                           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                           children: [
                             Text(
-                              '${getTranslated('add_department', context)}',
+                              context.strings.add_department,
                               style: TextStyles().getRegularStyle(),
                             ),
                             // SizedBox(height: 8),
                             // Text(
-                            //   '${getTranslated('lorem_text', context)}',
+                            //   context.strings.lorem_text,
                             //   style: TextStyles().getSupDescriptionStyle(),
                             // ),
                             SizedBox(height: 24.0),
-                             CustomText('${getTranslated('department_name', context)}'),
+                             CustomText(context.strings.department_name),
                             SizedBox(height: 8),
                             CustomTextFormFiled(
-                              hintText: '${getTranslated('ex_customer_service', context)}',
+                              hintText: context.strings.ex_customer_service,
                               controller: value.departmentNameController,
                               borderColor: Colors.white,
                               validator: Validator.validateDepartmentName,
                             ),
                             SizedBox(height: 12),
-                             CustomText('${getTranslated('department_description', context)}'),
+                             CustomText(context.strings.department_description),
                             SizedBox(height: 8),
                             CustomTextFormFiled(
                               controller: value.departmentDescriptionController,
                               hintText:
-                              '${getTranslated('write_description', context)}',
+                              context.strings.write_description,
                               maxLines: 4,
                               borderColor: Colors.white,
 
@@ -99,14 +99,14 @@ class _AddNewDepartmentState extends State<AddNewDepartment> {
                              value.addNewDepartment(context);
                            }
                           },
-                          title: '${getTranslated('save', context)}',
+                          title: context.strings.save,
                         ),
                         SizedBox(height: 16),
                         CustomButton(
                           onTap: () {
                            Navigator.pop(context);
                           },
-                          title: '${getTranslated('cancel', context)}',
+                          title: context.strings.cancel,
                           textColor: ColorResources.primaryColor2700,
                           color: Colors.white,
                         ),

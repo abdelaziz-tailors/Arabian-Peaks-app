@@ -1,9 +1,9 @@
 import 'package:arabian_peaks_app/features/profile/controller/profile_controller.dart';
 import 'package:arabian_peaks_app/features/profile/widgets/profile_pick_image.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/component/custom_text.dart';
@@ -39,7 +39,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       child: Scaffold(
         appBar: CustomAppBar(
           showIcon: true,
-          title: '${getTranslated('edit_personal_info', context)}',
+          title: context.strings.edit_personal_info,
         ),
         body: Consumer<ProfileController>(
           builder: (context, viewModel, child) {
@@ -61,17 +61,17 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                           ),
                           SizedBox(height: 26),
                           _buildTextField(
-                            '${getTranslated('full_name', context)}',
+                            context.strings.full_name,
                             viewModel.fullNameController,
-                            '${getTranslated('enter_full_name', context)}',
+                            context.strings.enter_full_name,
                             TextInputType.text,
                             _validateRequired,
                           ),
                           SizedBox(height: 12),
                           _buildTextField(
-                            '${getTranslated('email', context)}',
+                            context.strings.email,
                             viewModel.emailController,
-                            '${getTranslated('enter_email', context)}',
+                            context.strings.enter_email,
                             TextInputType.emailAddress,
                             _validateEmail,
                           ),
@@ -129,7 +129,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             return CustomButton(
               loading: value.updateProfileLoading,
               loadColor: Colors.white,
-              title: '${getTranslated('save', context)}',
+              title: context.strings.save,
               textColor: Colors.white,
               color: ColorResources.primaryColor2700,
               onTap: () {
@@ -143,7 +143,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         SizedBox(height: 12),
         CustomButton(
           loading: viewModel.isLoading,
-          title: '${getTranslated('cancel', context)}',
+          title: context.strings.cancel,
           textColor: ColorResources.primaryColor2700,
           color: ColorResources.white,
           onTap: () => Navigator.pop(context),

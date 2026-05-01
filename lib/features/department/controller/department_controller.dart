@@ -1,7 +1,7 @@
 import 'package:arabian_peaks_app/helpers/api_checker.dart';
 import 'package:flutter/material.dart';
 import '../../../data/models/api_response.dart';
-import '../../../utils/toast_helper.dart';
+import '../../../core/helpers/utils/toast_helper.dart';
 import '../domain/domain/department_repo_interface.dart';
 import '../domain/models/all_department_model.dart';
 import '../domain/models/get_departments_model.dart';

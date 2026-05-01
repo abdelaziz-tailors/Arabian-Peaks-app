@@ -1,4 +1,4 @@
-import 'package:arabian_peaks_app/utils/app_constants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/app_constants.dart';
 import 'package:dio/dio.dart';
 import '../../../../data/datasource/remote/dio/dio_client.dart';
 import '../../../../data/datasource/remote/exception/api_error_handler.dart';

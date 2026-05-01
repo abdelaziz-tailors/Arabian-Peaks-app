@@ -6,10 +6,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_themes.dart';
-import '../../../utils/images.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
+import '../../../core/helpers/utils/images.dart';
 import '../controller/passenger_controller.dart';
 
 class CustomUploadIdBack extends StatefulWidget {
@@ -229,7 +229,7 @@ class _CustomUploadIdBackState extends State<CustomUploadIdBack> {
           ),
           Center(
             child: Text(
-              "${getTranslated('attach_image', context)}",
+              context.strings.attach_image,
               style: TextStyles().getTitleStyle().copyWith(fontSize: 18),
             ),
           ),
@@ -254,7 +254,7 @@ class _CustomUploadIdBackState extends State<CustomUploadIdBack> {
                       ),
                     ),
                     Text(
-                      "${getTranslated('gallery', context)}",
+                      context.strings.gallery,
                       style: TextStyles().getSupDescriptionStyle(),
                     ),
                   ],
@@ -275,7 +275,7 @@ class _CustomUploadIdBackState extends State<CustomUploadIdBack> {
                       ),
                     ),
                     Text(
-                      '${getTranslated('camera', context)}',
+                      context.strings.camera,
                       style: TextStyles().getSupDescriptionStyle(),
                     ),
                   ],

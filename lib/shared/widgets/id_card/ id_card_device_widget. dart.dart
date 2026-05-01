@@ -1,15 +1,15 @@
 import 'package:arabian_peaks_app/features/passenger/controller/passenger_controller.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
-import 'package:arabian_peaks_app/utils/images.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import '../../../features/passenger/widgets/custom_upload_id_back.dart';
 import '../../../features/passenger/widgets/custom_upload_id_front.dart';
-import '../../../localization/language_constrants.dart';
-import '../../../main.dart';
-import '../../../utils/custom_themes.dart';
-import '../../../utils/flutter_toast.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import '../../../app/main.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
+import '../../../core/helpers/utils/flutter_toast.dart';
 import '../../component/appbars/custom_app_bar.dart';
 import '../../component/button/custom_button.dart';
 
@@ -31,7 +31,7 @@ class IdCardWidget extends StatelessWidget {
     return Scaffold(
       appBar:  CustomAppBar(
         showIcon: true,
-        title: appBarTitle??'${getTranslated('id_card', context)}',
+        title: appBarTitle??context.strings.id_card,
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16),
@@ -39,11 +39,11 @@ class IdCardWidget extends StatelessWidget {
           children: [
             SvgPicture.asset(Images.idImage),
             SizedBox(height: 20),
-            _buildText('${getTranslated('id_card', context)}',
+            _buildText(context.strings.id_card,
                 TextStyles().getSupTitleStyle(fontSize: 20), Colors.black),
             SizedBox(height: 20),
             _buildText(
-                '${getTranslated('document_photo_front_side', context)}',
+                context.strings.document_photo_front_side,
                 TextStyles()
                     .getSupTitleStyle(fontSize: 16)
                     .copyWith(fontWeight: FontWeight.w300),
@@ -53,15 +53,15 @@ class IdCardWidget extends StatelessWidget {
             CustomUploadIdFront(
               buttonText: passengersViewModel.idCardFront ==
                   null
-                  ? "${getTranslated('upload', context)}"
-                  : "${getTranslated('reupload', context)}",
+                  ? context.strings.upload
+                  : context.strings.reupload,
               idFront: idFront,
               idFrontNet: idFrontNet,
             ),
             SizedBox(height: 30),
 
             _buildText(
-                "${getTranslated('document_photo_back_side', context)}",
+                context.strings.document_photo_back_side,
                 TextStyles()
                     .getSupTitleStyle(fontSize: 16)
                     .copyWith(fontWeight: FontWeight.w300),
@@ -70,8 +70,8 @@ class IdCardWidget extends StatelessWidget {
             CustomUploadIdBack(
               buttonText: passengersViewModel.idCardBack ==
                   null
-                  ? "${getTranslated('upload', context)}"
-                  : "${getTranslated('reupload', context)}",
+                  ? context.strings.upload
+                  : context.strings.reupload,
               idBack: idBack,
               idBackNet: idBackNet,
             ),
@@ -79,9 +79,9 @@ class IdCardWidget extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 35),
               child: CustomButton(
                 onTap: () {
-                  isImageSelected ? Get.navigator?.pop() : FlutterToast.showToast('${getTranslated('please_upload_both_images', context)}',type: ToastType.warning);
+                  isImageSelected ? Get.navigator?.pop() : FlutterToast.showToast(context.strings.please_upload_both_images,type: ToastType.warning);
                 },
-                title: '${getTranslated('send', context)}',
+                title: context.strings.send,
                 color:
                 isImageSelected ? ColorResources.primaryColor600 : Colors.grey,
                 textColor: ColorResources.white,

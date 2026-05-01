@@ -1,5 +1,5 @@
 import 'package:arabian_peaks_app/core/widgets/custom_network_image.dart';
-import 'package:arabian_peaks_app/utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:flutter/material.dart';
 import '../domain/models/profile_model.dart';
 

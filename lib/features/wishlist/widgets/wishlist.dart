@@ -1,12 +1,12 @@
 import 'package:arabian_peaks_app/features/wishlist/controller/wishlist_controller.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
-import 'package:arabian_peaks_app/utils/custom_themes.dart';
-import 'package:arabian_peaks_app/utils/images.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/images.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../domain/models/wishlist_model.dart';
 
@@ -77,12 +77,12 @@ class _WishlistState extends State<Wishlist> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  "${getTranslated('remove_boat_button', context)}",
+                  context.strings.remove_boat_button,
                   style: TextStyles().getRegularStyle(),
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  "${getTranslated('remove_boat', context)}",
+                  context.strings.remove_boat,
                   textAlign: TextAlign.center,
                   style: TextStyles().getRegularStyle().copyWith(
                     color: ColorResources.gray,
@@ -97,7 +97,7 @@ class _WishlistState extends State<Wishlist> {
                         onTap: () {
                           Navigator.pop(context);
                         },
-                        title: '${getTranslated('cancel', context)}',
+                        title: context.strings.cancel,
                         color: ColorResources.primaryColor600,
                       ),
                     ),
@@ -119,7 +119,7 @@ class _WishlistState extends State<Wishlist> {
                           Navigator.pop(context);
                         },
 
-                        title: '${getTranslated('yes_remove', context)}',
+                        title: context.strings.yes_remove,
                         textColor: const Color(0xffEF676B),
                         color: Colors.white,
                       ),
@@ -192,7 +192,7 @@ class _WishlistState extends State<Wishlist> {
                           width: 80,
                           child: Text(
                             overflow: TextOverflow.ellipsis,
-                            '${widget.noOfPassenger} ${getTranslated('passenger', context)}',
+                            '${widget.noOfPassenger} ${context.strings.passenger}',
                             style: TextStyles().getSupDescriptionStyle(),
                           ),
                         ),
@@ -209,7 +209,7 @@ class _WishlistState extends State<Wishlist> {
                         Expanded(
                           child: CustomButton(
                             onTap: widget.reserveTap,
-                            title: '${getTranslated('reserve_now', context)}',
+                            title: context.strings.reserve_now,
                             color: ColorResources.primaryColor600,
                             height: 48,
                             buttonRadius: 12,

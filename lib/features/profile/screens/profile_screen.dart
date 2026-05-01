@@ -3,22 +3,22 @@ import 'package:arabian_peaks_app/features/company/controller/company_controller
 import 'package:arabian_peaks_app/features/company/screens/company_screen.dart';
 import 'package:arabian_peaks_app/features/company/widgets/edit_company_info.dart';
 import 'package:arabian_peaks_app/features/profile/controller/profile_controller.dart';
-import 'package:arabian_peaks_app/features/profile/widgets/About_us_screen.dart';
+import 'package:arabian_peaks_app/features/profile/widgets/about_us_screen.dart';
 import 'package:arabian_peaks_app/features/profile/widgets/contact_us_screen.dart';
 import 'package:arabian_peaks_app/features/profile/widgets/emp_company_wid.dart';
 import 'package:arabian_peaks_app/features/profile/widgets/setting_section_screen.dart';
 import 'package:arabian_peaks_app/features/profile/widgets/terms_screen.dart';
 import 'package:arabian_peaks_app/shared/widgets/no_data_found_screen.dart';
-import 'package:arabian_peaks_app/utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/widgets/arrow_back_widget.dart';
-import '../../../utils/colors.dart';
+import '../../../core/helpers/utils/colors.dart';
 import 'package:http/http.dart' as http;
 import '../../department/screens/department_screen.dart';
 import '../widgets/update_profile_screen.dart';
@@ -149,10 +149,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ).isSwitched
                     ? company.getMyProfileCompany?.data == null
                         ? NoDataFoundScreen(
-                          text: '${getTranslated('no_company_found', context)}',
+                          text: context.strings.no_company_found,
 
                           desc:
-                              '${getTranslated('please_add_company_first', context)}',
+                              context.strings.please_add_company_first,
                         )
                         : _buildCompanyProfile()
                     : _buildProfile(),
@@ -183,7 +183,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   ),
                                 );
                               },
-                              title: '${getTranslated('add_company', context)}',
+                              title: context.strings.add_company,
 
                               color: ColorResources.primaryColor600,
                               textColor: Colors.white,
@@ -235,7 +235,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
-                      '${getTranslated('personal', context)}',
+                      context.strings.personal,
 
                       style: TextStyles().getSupTitleStyle().copyWith(
                         color:
@@ -284,7 +284,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
-                      '${getTranslated('company', context)}',
+                      context.strings.company,
 
                       style: TextStyles().getSupTitleStyle().copyWith(
                         color:
@@ -383,7 +383,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       SvgPicture.asset('assets/svg/profile_edit.svg'),
                       SizedBox(width: 8),
                       Text(
-                        '${getTranslated('edit_personal_info', context)}',
+                        context.strings.edit_personal_info,
 
                         style: TextStyles().getRegularStyle().copyWith(
                           color: ColorResources.primaryColor600,
@@ -402,12 +402,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _buildTabs() {
     List titles = [
-      // '${getTranslated('finance', context)}',
-      '${getTranslated('settings', context)}',
-      '${getTranslated('about_us', context)}',
-      '${getTranslated('contact_us', context)}',
-      '${getTranslated('terms_conditions', context)}',
-      '${getTranslated('logout', context)}',
+      // context.strings.finance,
+      context.strings.settings,
+      context.strings.about_us,
+      context.strings.contact_us,
+      context.strings.terms_conditions,
+      context.strings.logout,
     ];
     List icons = [
       // 'assets/svg/Finance.svg',
@@ -575,7 +575,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       SvgPicture.asset('assets/svg/edit.svg'),
                       SizedBox(width: 8),
                       Text(
-                        '${getTranslated('edit_company_info', context)}',
+                        context.strings.edit_company_info,
                         style: TextStyles().getRegularStyle().copyWith(
                           color: ColorResources.primaryColor600,
                         ),
@@ -613,7 +613,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '${getTranslated('bio', context)}',
+                context.strings.bio,
                 style: TextStyles().getSupTitleStyle(fontSize: 16),
               ),
               SizedBox(height: 8),
@@ -652,7 +652,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Row(
               children: [
                 Text(
-                  '${getTranslated('departments', context)}',
+                  context.strings.departments,
                   style: TextStyles().getSupTitleStyle(fontSize: 16),
                 ),
                 const Spacer(),
@@ -697,7 +697,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         //     child: Row(
         //       children: [
         //         Text(
-        //           '${getTranslated('company_reservations', context)}',
+        //           context.strings.company_reservations,
         //           style: TextStyles().getSupTitleStyle(fontSize: 16),
         //         ),
         //         const Spacer(),
@@ -754,14 +754,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           const SizedBox(height: 12),
           Text(
-            "${getTranslated('logout', context)}",
+            context.strings.logout,
             style: TextStyles().getSupTitleStyle(fontSize: 16),
           ),
           const SizedBox(height: 12),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-              "${getTranslated('logout_confirmation', context)}",
+              context.strings.logout_confirmation,
               style: TextStyles().getSupTitleStyle().copyWith(
                 fontSize: 16,
                 fontWeight: FontWeight.w300,
@@ -775,7 +775,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Expanded(
                 child: CustomButton(
                   onTap: () => Navigator.pop(context),
-                  title: "${getTranslated('cancel', context)}",
+                  title: context.strings.cancel,
                   fontSize: 14,
                   color: ColorResources.primaryColor600,
                 ),
@@ -793,7 +793,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   loading: context.watch<AuthController>().logoutLoading,
                   textColor: const Color(0xffEF676B),
 
-                  title: "${getTranslated('yes_logout', context)}",
+                  title: context.strings.yes_logout,
                   fontSize: 14,
                   color: Colors.white,
                 ),

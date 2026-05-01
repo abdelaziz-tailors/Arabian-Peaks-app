@@ -1,4 +1,4 @@
-import 'package:arabian_peaks_app/utils/app_constants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/app_constants.dart';
 import 'package:dio/dio.dart';
 import '../../../../data/datasource/remote/dio/dio_client.dart';
 import '../../../../data/datasource/remote/exception/api_error_handler.dart';
@@ -10,15 +10,14 @@ class BoatsRepository implements BoatsRepositoryInterface {
   BoatsRepository({required this.dioClient});
 
   @override
-    Future<ApiResponse> fetchData() async {
-      try {
-        Response response = await dioClient!.get('');
-        return ApiResponse.withSuccess(response);
-      } catch (e) {
-        return ApiResponse.withError(ApiErrorHandler.getMessage(e));
-      }
+  Future<ApiResponse> fetchData() async {
+    try {
+      Response response = await dioClient!.get('');
+      return ApiResponse.withSuccess(response);
+    } catch (e) {
+      return ApiResponse.withError(ApiErrorHandler.getMessage(e));
     }
-
+  }
 
   @override
   Future<ApiResponse> getAllBoats() async {
@@ -29,6 +28,8 @@ class BoatsRepository implements BoatsRepositoryInterface {
       return ApiResponse.withError(ApiErrorHandler.getMessage(e));
     }
   }
+
+  @override
   Future<ApiResponse> getBestBoats() async {
     try {
       final response = await dioClient!.get(AppConstants.kBestBoats);
@@ -38,6 +39,7 @@ class BoatsRepository implements BoatsRepositoryInterface {
     }
   }
 
+  @override
   Future<ApiResponse> getRecommendedBoats() async {
     try {
       final response = await dioClient!.get(AppConstants.kRecommendedBoats);
@@ -46,8 +48,6 @@ class BoatsRepository implements BoatsRepositoryInterface {
       return ApiResponse.withError(ApiErrorHandler.getMessage(e));
     }
   }
-
-
 
   @override
   Future add(value) {

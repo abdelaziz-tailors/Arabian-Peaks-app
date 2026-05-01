@@ -1,3 +1,5 @@
+import 'package:arabian_peaks_app/core/helpers/localization/locale_cubit.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/app_constants.dart';
 import 'package:arabian_peaks_app/features/auth/controller/auth_controller.dart';
 import 'package:arabian_peaks_app/features/auth/domain/domain/auth_repo.dart';
 import 'package:arabian_peaks_app/features/auth/domain/domain/auth_repo_interface.dart';
@@ -64,7 +66,7 @@ import 'features/profile/domain/domain/profile_repo.dart';
 import 'features/profile/domain/services/profile_service.dart';
 import 'features/profile/domain/services/profile_service_interface.dart';
 import 'features/reserve/controller/reserve_controller.dart';
-import 'features/reserve/domain/repo/reserve_repo_interface.dart' ;
+import 'features/reserve/domain/repo/reserve_repo_interface.dart';
 import 'features/reserve/domain/services/reserve_service.dart';
 import 'features/reserve/domain/services/reserve_service_interface.dart';
 import 'features/search/controller/search_controller.dart';
@@ -77,10 +79,8 @@ import 'features/wishlist/domain/domain/wishlist_repo_interface.dart';
 import 'features/wishlist/domain/domain/wishlist_repo.dart';
 import 'features/wishlist/domain/services/wishlist_service.dart';
 import 'features/wishlist/domain/services/wishlist_service_interface.dart';
-import 'localization/controllers/localization_controller.dart';
-import 'utils/app_constants.dart';
 
-final  sl = GetIt.instance;
+final sl = GetIt.instance;
 
 Future<void> init() async {
   // ✅ Core
@@ -93,7 +93,7 @@ Future<void> init() async {
 
   // ✅ Dio Client
   sl.registerLazySingleton(
-        () => DioClient(
+    () => DioClient(
       AppConstants.baseUrl,
       sl(),
       loggingInterceptor: sl(),
@@ -103,69 +103,131 @@ Future<void> init() async {
 
   // ✅ Controllers
   sl.registerFactory(() => ThemeController(sharedPreferences: sl()));
-  sl.registerFactory(() => LocalizationController(dioClient: sl()));
   sl.registerFactory(() => DateTimeProvider());
 
   // ✅ Auth
-  sl.registerLazySingleton<AuthRepositoryInterface>(() => AuthRepository(dioClient: sl(),sharedPreferences: sl()));
-  sl.registerLazySingleton<AuthServicesInterface>(() => AuthServices(authRepositoryInterface: sl()));
-  sl.registerFactory(() => AuthController(authRepoInterface: sl(), sharedPreferences: sl()));
+  sl.registerLazySingleton<AuthRepositoryInterface>(
+    () => AuthRepository(dioClient: sl(), sharedPreferences: sl()),
+  );
+  sl.registerLazySingleton<AuthServicesInterface>(
+    () => AuthServices(authRepositoryInterface: sl()),
+  );
+  sl.registerFactory(
+    () => AuthController(authRepoInterface: sl(), sharedPreferences: sl()),
+  );
 
   // ✅ Home
-  sl.registerLazySingleton<HomeRepositoryInterface>(() => HomeRepository(dioClient: sl()));
-  sl.registerLazySingleton<HomeServicesInterface>(() => HomeServices(homeRepositoryInterface: sl()));
+  sl.registerLazySingleton<HomeRepositoryInterface>(
+    () => HomeRepository(dioClient: sl()),
+  );
+  sl.registerLazySingleton<HomeServicesInterface>(
+    () => HomeServices(homeRepositoryInterface: sl()),
+  );
   sl.registerFactory(() => HomeController(homeRepoInterface: sl()));
 
   // ✅ Boats
-  sl.registerLazySingleton<BoatsRepositoryInterface>(() => BoatsRepository(dioClient: sl()));
-  sl.registerLazySingleton<BoatsServiceInterface>(() => BoatsService(boatsRepositoryInterface: sl()));
+  sl.registerLazySingleton<BoatsRepositoryInterface>(
+    () => BoatsRepository(dioClient: sl()),
+  );
+  sl.registerLazySingleton<BoatsServiceInterface>(
+    () => BoatsService(boatsRepositoryInterface: sl()),
+  );
   sl.registerFactory(() => BoatsController(boatsRepositoryInterface: sl()));
 
   // ✅ Search
-  sl.registerLazySingleton<SearchRepositoryInterface>(() => SearchRepository(dioClient: sl()));
-  sl.registerLazySingleton<SearchServiceInterface>(() => SearchService(repository: sl()));
-  sl.registerFactory(() => SearchResultsController(searchRepositoryInterface: sl()));
+  sl.registerLazySingleton<SearchRepositoryInterface>(
+    () => SearchRepository(dioClient: sl()),
+  );
+  sl.registerLazySingleton<SearchServiceInterface>(
+    () => SearchService(repository: sl()),
+  );
+  sl.registerFactory(
+    () => SearchResultsController(searchRepositoryInterface: sl()),
+  );
   // ✅ Company
-  sl.registerLazySingleton<CompanyRepositoryInterface>(() => CompanyRepository(dioClient: sl()));
-  sl.registerLazySingleton<CompanyServiceInterface>(() => CompanyService(repository: sl()));
+  sl.registerLazySingleton<CompanyRepositoryInterface>(
+    () => CompanyRepository(dioClient: sl()),
+  );
+  sl.registerLazySingleton<CompanyServiceInterface>(
+    () => CompanyService(repository: sl()),
+  );
   sl.registerFactory(() => CompanyController(companyRepositoryInterface: sl()));
   // ✅ Department
-  sl.registerLazySingleton<DepartmentRepositoryInterface>(() => DepartmentRepository(dioClient: sl()));
-  sl.registerLazySingleton<DepartmentServiceInterface>(() => DepartmentService(repository: sl()));
+  sl.registerLazySingleton<DepartmentRepositoryInterface>(
+    () => DepartmentRepository(dioClient: sl()),
+  );
+  sl.registerLazySingleton<DepartmentServiceInterface>(
+    () => DepartmentService(repository: sl()),
+  );
   sl.registerFactory(() => DepartmentController(repositoryInterface: sl()));
   // ✅ Employee
-  sl.registerLazySingleton<EmployeesRepositoryInterface>(() => EmployeesRepository(dioClient: sl()));
-  sl.registerLazySingleton<EmployeesServiceInterface>(() => EmployeesService(repository: sl()));
+  sl.registerLazySingleton<EmployeesRepositoryInterface>(
+    () => EmployeesRepository(dioClient: sl()),
+  );
+  sl.registerLazySingleton<EmployeesServiceInterface>(
+    () => EmployeesService(repository: sl()),
+  );
   sl.registerFactory(() => EmployeesController(repositoryInterface: sl()));
   // ✅ Wishlist
-  sl.registerLazySingleton<WishlistRepositoryInterface>(() => WishlistRepository(dioClient: sl()));
-  sl.registerLazySingleton<WishlistServiceInterface>(() => WishlistService(repository: sl()));
-  sl.registerFactory(() => WishlistController(wishlistRepositoryInterface: sl()));
+  sl.registerLazySingleton<WishlistRepositoryInterface>(
+    () => WishlistRepository(dioClient: sl()),
+  );
+  sl.registerLazySingleton<WishlistServiceInterface>(
+    () => WishlistService(repository: sl()),
+  );
+  sl.registerFactory(
+    () => WishlistController(wishlistRepositoryInterface: sl()),
+  );
 
   // ✅  BoatsDetails
-  sl.registerLazySingleton<BoatDetailsRepositoryInterface>(() => BoatDetailsRepository(dioClient: sl()));
-  sl.registerLazySingleton<BoatDetailsServiceInterface>(() => BoatDetailsService(repository: sl()));
+  sl.registerLazySingleton<BoatDetailsRepositoryInterface>(
+    () => BoatDetailsRepository(dioClient: sl()),
+  );
+  sl.registerLazySingleton<BoatDetailsServiceInterface>(
+    () => BoatDetailsService(repository: sl()),
+  );
   sl.registerFactory(() => BoatDetailsController(repositoryInterface: sl()));
 
   // ✅ Reserve
-  sl.registerLazySingleton<ReserveRepositoryInterface>(() => ReserveRepository(dioClient: sl()));
-  sl.registerLazySingleton<ReserveServiceInterface>(() => ReserveService(repository: sl()));
+  sl.registerLazySingleton<ReserveRepositoryInterface>(
+    () => ReserveRepository(dioClient: sl()),
+  );
+  sl.registerLazySingleton<ReserveServiceInterface>(
+    () => ReserveService(repository: sl()),
+  );
   sl.registerFactory(() => ReserveController(repositoryInterface: sl()));
   // ✅ Booking
-  sl.registerLazySingleton<BookingRepositoryInterface>(() => BookingRepository(dioClient: sl()));
-  sl.registerLazySingleton<BookingServiceInterface>(() => BookingService(repository: sl()));
+  sl.registerLazySingleton<BookingRepositoryInterface>(
+    () => BookingRepository(dioClient: sl()),
+  );
+  sl.registerLazySingleton<BookingServiceInterface>(
+    () => BookingService(repository: sl()),
+  );
   sl.registerFactory(() => BookingController(repositoryInterface: sl()));
   // ✅ Passenger
-  sl.registerLazySingleton<PassengerRepositoryInterface>(() => PassengerRepository(dioClient: sl()));
-  sl.registerLazySingleton<PassengerServiceInterface>(() => PassengerService(repository: sl()));
+  sl.registerLazySingleton<PassengerRepositoryInterface>(
+    () => PassengerRepository(dioClient: sl()),
+  );
+  sl.registerLazySingleton<PassengerServiceInterface>(
+    () => PassengerService(repository: sl()),
+  );
   sl.registerFactory(() => PassengerController(repositoryInterface: sl()));
   // ✅ Profile
-  sl.registerLazySingleton<ProfileRepositoryInterface>(() => ProfileRepository(dioClient: sl()));
-  sl.registerLazySingleton<ProfileServiceInterface>(() => ProfileService(repository: sl()));
+  sl.registerLazySingleton<ProfileRepositoryInterface>(
+    () => ProfileRepository(dioClient: sl()),
+  );
+  sl.registerLazySingleton<ProfileServiceInterface>(
+    () => ProfileService(repository: sl()),
+  );
   sl.registerFactory(() => ProfileController(repositoryInterface: sl()));
 
   // ✅ Notification
-  sl.registerLazySingleton<NotificationRepositoryInterface>(() => NotificationRepository(dioClient: sl()));
-  sl.registerLazySingleton<NotificationServiceInterface>(() => NotificationService(repository: sl()));
+  sl.registerLazySingleton<NotificationRepositoryInterface>(
+    () => NotificationRepository(dioClient: sl()),
+  );
+  sl.registerLazySingleton<NotificationServiceInterface>(
+    () => NotificationService(repository: sl()),
+  );
   sl.registerFactory(() => NotificationController(repositoryInterface: sl()));
+  sl.registerFactory<LocaleCubit>(() => LocaleCubit());
 }

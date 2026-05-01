@@ -1,3 +1,4 @@
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/features/auth/controller/auth_controller.dart';
 import 'package:arabian_peaks_app/features/company/controller/company_controller.dart';
 import 'package:arabian_peaks_app/shared/component/appbars/custom_app_bar.dart';
@@ -5,9 +6,8 @@ import 'package:arabian_peaks_app/shared/component/inputs/custom_textfield_widge
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import '../../auth/domain/models/countries_model.dart';
 
 class CountryWidget extends StatelessWidget {
@@ -126,14 +126,14 @@ class _CountriesDropdownState extends State<CountriesDropdown> {
                       CustomAppBar(
                         showIcon: true,
                         title:
-                            "${getTranslated('select_your_country', context)}",
+                            context.strings.select_your_country,
                       ),
                       const SizedBox(height: 12),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16.0),
                         child: CustomTextFieldWidget(
                           hintText:
-                              "${getTranslated('search_for_a_country', context)}",
+                              context.strings.search_for_a_country,
                           controller: searchController,
                           onChanged: (query) {
                             setModalState(() {
@@ -205,7 +205,7 @@ class _CountriesDropdownState extends State<CountriesDropdown> {
             Text(
               selectedCountry?.title ??
                   widget.country ??
-                  '${getTranslated('select_your_country', context)}',
+                  context.strings.select_your_country,
               style:
                   (selectedCountry == null && widget.country == null)
                       ? TextStyles().getRegularStyle().copyWith(

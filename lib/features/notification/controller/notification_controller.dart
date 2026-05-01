@@ -1,5 +1,5 @@
 import 'package:arabian_peaks_app/features/notification/domain/models/model.dart';
-import 'package:arabian_peaks_app/utils/flutter_toast.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import '../domain/domain/notification_repo_interface.dart';
 

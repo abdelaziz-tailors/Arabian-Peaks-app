@@ -3,9 +3,9 @@ import 'package:arabian_peaks_app/features/passenger/widgets/update_passenger.da
 import 'package:arabian_peaks_app/shared/widgets/id_card/id_card_passenger.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_themes.dart';
-import '../../../utils/images.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
+import '../../../core/helpers/utils/images.dart';
 
 class PassengersItemReservations extends StatelessWidget {
   final Passengers passenger;

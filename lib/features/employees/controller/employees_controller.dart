@@ -3,13 +3,13 @@ import 'dart:io';
 
 import 'package:arabian_peaks_app/features/department/controller/department_controller.dart';
 import 'package:arabian_peaks_app/helpers/api_checker.dart';
-import 'package:arabian_peaks_app/utils/app_constants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import '../../../data/models/api_response.dart';
-import '../../../main.dart';
-import '../../../utils/toast_helper.dart';
+import '../../../app/main.dart';
+import '../../../core/helpers/utils/toast_helper.dart';
 import '../domain/domain/employees_repo_interface.dart';
 import '../domain/models/employee_in_department_model.dart';
 import 'package:http/http.dart' as http;

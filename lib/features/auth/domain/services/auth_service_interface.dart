@@ -2,7 +2,7 @@ import '../../../../data/models/api_response.dart';
 
 abstract class AuthServicesInterface {
   Future<ApiResponse> getData();
-  String getUserToken();
+  String? getUserToken();
   Future<void> saveUserToken(String token);
   Future<dynamic> updateToken();
   Future<ApiResponse> deleteAccount();

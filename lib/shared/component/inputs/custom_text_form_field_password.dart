@@ -1,7 +1,7 @@
-import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/material.dart';
-import '../../../utils/custom_themes.dart';
-import '../../../localization/language_constrants.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 
 class CustomTextFormFiledPassword extends StatefulWidget {
   final Widget? widget;
@@ -98,12 +98,10 @@ class _CustomTextFormFiledPasswordState
             widget.validator ??
             (value) {
               if (value == null || value.isEmpty) {
-                return getTranslated('password_is_required', context) ??
-                    'يرجى إدخال كلمة المرور';
+                return context.strings.password_is_required;
               }
               if (value.length < 8) {
-                return getTranslated('password_too_short', context) ??
-                    'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
+                return context.strings.password_too_short;
               }
               return null; // Validation passed
             },

@@ -1,18 +1,18 @@
 import 'package:arabian_peaks_app/features/company/screens/regions_screen.dart';
 import 'package:arabian_peaks_app/features/search/controller/search_controller.dart';
 import 'package:arabian_peaks_app/shared/component/inputs/custom_textfield_widget.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
-import 'package:arabian_peaks_app/utils/images.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/images.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/widgets/no_data_found_screen.dart'
     show NoDataFoundScreen;
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import '../../boats/domain/models/all_boat_model.dart';
 import '../../boats/screens/all_boat.dart';
 import '../../company/controller/company_controller.dart';
@@ -61,7 +61,7 @@ class _SearchScreenState extends State<SearchScreen> {
       child: Scaffold(
         appBar: CustomAppBar(
           showIcon: true,
-          title: '${getTranslated('search', context)}',
+          title: context.strings.search,
           onBackPress: () {
             Navigator.pop(context);
             searchViewModel.fetchSearchResults(context);
@@ -88,7 +88,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         borderColor: Colors.transparent,
                         controller: searchController,
                         inputType: TextInputType.text,
-                        hintText: getTranslated('search', context),
+                        hintText: context.strings.search,
                         inputAction: TextInputAction.search,
                         onChanged: (value) {
                           searchViewModel.fetchSearchResults(
@@ -157,7 +157,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   child: Row(
                     children: [
                       Text(
-                        '${getTranslated('results_for', context)} ‘${searchController.text}’',
+                        '${context.strings.results_for} ‘${searchController.text}’',
                         style: TextStyles().getTitleStyle(fontSize: 16),
                       ),
                       Spacer(),
@@ -184,8 +184,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           : searchViewModel.allBoatModel!.data!.isEmpty
                           ? SingleChildScrollView(
                             child: NoDataFoundScreen(
-                              text:
-                                  '${getTranslated('no_data_found', context)}',
+                              text: context.strings.no_data_found,
                               desc: '',
                             ),
                           )
@@ -201,7 +200,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   Widget _buildFilterUI(
     ScrollController controller,
-    SearchResultsController viewmodel,
+    SearchResultsController viewModel,
   ) {
     return Padding(
       padding: const EdgeInsets.all(16.0),
@@ -226,7 +225,7 @@ class _SearchScreenState extends State<SearchScreen> {
               const Spacer(),
               Center(
                 child: Text(
-                  "${getTranslated('search_filter', context)}",
+                  context.strings.search_filter,
                   style: TextStyles().getRegularStyle(),
                 ),
               ),
@@ -253,14 +252,14 @@ class _SearchScreenState extends State<SearchScreen> {
             children: [
               SvgPicture.asset(Images.capcityicon),
               Text(
-                "${getTranslated('capacity', context)}",
+                context.strings.capacity,
                 style: TextStyles().getSupTitleStyle(fontSize: 16),
               ),
             ],
           ),
           SizedBox(height: 8),
           CustomTextFieldWidget(
-            hintText: '${getTranslated('ex', context)}',
+            hintText: context.strings.ex,
             controller: capacityController,
             borderColor: Colors.transparent,
           ),
@@ -270,14 +269,14 @@ class _SearchScreenState extends State<SearchScreen> {
             children: [
               SvgPicture.asset(Images.locationicon),
               Text(
-                "${getTranslated('city', context)}",
+                context.strings.city,
                 style: TextStyles().getSupTitleStyle(fontSize: 16),
               ),
             ],
           ),
           SizedBox(height: 8),
           CustomTextFieldWidget(
-            hintText: '${getTranslated('ex', context)}',
+            hintText: context.strings.ex,
             controller: locationController,
             borderColor: Colors.transparent,
             readOnly: true,
@@ -305,7 +304,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     locationController.clear();
                     // تطبيق الفلتر
                   },
-                  title: '${getTranslated('clear_all', context)}',
+                  title: context.strings.clear_all,
                   color: Colors.white,
                   textColor: ColorResources.primaryColor2700,
                 ),
@@ -314,7 +313,7 @@ class _SearchScreenState extends State<SearchScreen> {
               Expanded(
                 child: CustomButton(
                   onTap: () {
-                    viewmodel.fetchSearchResults(
+                    viewModel.fetchSearchResults(
                       context,
                       name: searchController.text,
                       location:
@@ -326,7 +325,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     );
                     Navigator.pop(context);
                   },
-                  title: '${getTranslated('apply', context)}',
+                  title: context.strings.apply,
                   textColor: Colors.white,
                   color: ColorResources.primaryColor2700,
                 ),
@@ -428,7 +427,7 @@ class _BoatItemState extends State<BoatItem> {
                       Flexible(
                         child: Text(
                           overflow: TextOverflow.ellipsis,
-                          '${widget.boat.passengersCapacity ?? ''} ${getTranslated("passenger", context)}',
+                          '${widget.boat.passengersCapacity ?? ''} ${context.strings.passenger}',
                           style: TextStyles().getTitleStyle().copyWith(
                             fontWeight: FontWeight.w300,
                           ),
@@ -453,7 +452,7 @@ class _BoatItemState extends State<BoatItem> {
                         child: CustomButton(
                           onTap: () {},
                           fontSize: 15,
-                          title: '${getTranslated("reserve_now", context)}',
+                          title: context.strings.reserve_now,
                           color: ColorResources.primaryColor2700,
                           buttonRadius: 12,
                         ),

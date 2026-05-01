@@ -8,7 +8,7 @@ class AuthServices implements AuthServicesInterface {
   AuthServices({required this.authRepositoryInterface});
 
   @override
-  String getUserToken() {
+  String? getUserToken() {
     return authRepositoryInterface.getUserToken();
   }
   @override

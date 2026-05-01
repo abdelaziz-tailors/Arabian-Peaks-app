@@ -4,7 +4,7 @@ import '../../../../interfaces/repo_interface.dart';
 
 abstract class AuthRepositoryInterface implements RepositoryInterface {
   Future<ApiResponse> getData();
-  String getUserToken();
+  String? getUserToken();
   Future<void> saveUserToken(String token);
   Future<ApiResponse> updateToken();
   Future<ApiResponse> deleteAccount();

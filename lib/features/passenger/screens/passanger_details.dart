@@ -1,13 +1,13 @@
-import 'package:arabian_peaks_app/utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/component/dialog/congratulations_dialog.dart';
-import '../../../utils/colors.dart';
+import '../../../core/helpers/utils/colors.dart';
 import '../../home/widgets/bottom_nav_bar.dart';
 import '../controller/passenger_controller.dart';
 import '../widgets/passenger_card.dart';
@@ -36,7 +36,7 @@ class _PassengersDetailsState extends State<PassengersDetails> {
           Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const BottomNavBar()), (route) => false , );
 
         },
-        title: '${getTranslated('passengers_details', context)}',
+        title: context.strings.passengers_details,
         showIcon: true,
       ),
       body: SingleChildScrollView(
@@ -82,7 +82,7 @@ class _PassengersDetailsState extends State<PassengersDetails> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 const Icon(Icons.add, color: Colors.blue),
-                                Text('${getTranslated('add_new_passenger', context)}',
+                                Text(context.strings.add_new_passenger,
                                     style: TextStyles().getTitleStyle().copyWith(
                                         color: ColorResources.primaryColor2700)),
                               ],
@@ -94,17 +94,17 @@ class _PassengersDetailsState extends State<PassengersDetails> {
                   ),
                   SizedBox(height: 16),
                   CustomButton(
-                    title: '${getTranslated('submit', context)}',
+                    title: context.strings.submit,
                     textColor: Colors.white,
                     color: ColorResources.primaryColor2700,
                     onTap: () {
                       showDialog(
                         context: context,
                         builder: (context) => CongratulationsDialog(
-                          title:'${getTranslated('thank_you', context)}',
+                          title:context.strings.thank_you,
                           message:
-                          '${getTranslated('thanks_for_reserving_message', context)}',
-                          buttonText:'${getTranslated('go_to_home', context)}',
+                          context.strings.thanks_for_reserving_message,
+                          buttonText:context.strings.go_to_home,
                           iconButtonColor: 'assets/svg/home-3.svg',
                           buttonColor: Colors.white,
                           textButtonColor: ColorResources.primaryColor2700,

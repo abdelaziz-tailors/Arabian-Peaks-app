@@ -1,8 +1,8 @@
-import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../../shared/component/button/custom_button.dart';
 import '../../../../shared/component/custom_text.dart';
@@ -33,7 +33,7 @@ class _UpdatePasswordScreenState extends State<UpdatePasswordScreen> {
           onBackPress: (){
             Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const LoginScreen()), (route) => false);
           },
-          title: "${getTranslated('reset_password', context)}",
+          title: context.strings.reset_password,
         ),
         body: SingleChildScrollView(
           child: Padding(
@@ -45,43 +45,43 @@ class _UpdatePasswordScreenState extends State<UpdatePasswordScreen> {
                 children: [
                   SizedBox(height: 24),
                   CustomText(
-                      '${getTranslated('hi', context)}',
+                      context.strings.hi,
                       fontWeight: FontWeight.w600,
                   ),
                   const SizedBox(height: 8),
                   CustomText(
-                    '${getTranslated('new_password_instruction', context)}',
+                    context.strings.new_password_instruction,
                   ),
                   SizedBox(height: 16),
-                   CustomText('${getTranslated('new_password', context)}'),
+                   CustomText(context.strings.new_password),
                   SizedBox(height: 8),
                   CustomTextFormFiledPassword(
                     borderColor: Colors.white,
-                    hintText: '${getTranslated('enter_new_password', context)}',
+                    hintText: context.strings.enter_new_password,
                     controller: Provider.of<AuthController>(context, listen: false).passwordUpdate,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return '${getTranslated('enter_password', context)}';
+                        return context.strings.enter_password;
                       }
                       if (value.length < 8) {
-                        return '${getTranslated('password_min_length', context)}';
+                        return context.strings.password_min_length;
                       }
                       return null;
                     },
                   ),
                   SizedBox(height: 12),
-                   CustomText('${getTranslated('confirm_new_password', context)}'),
+                   CustomText(context.strings.confirm_new_password),
                   SizedBox(height: 8),
                   CustomTextFormFiledPassword(
                     borderColor: Colors.white,
-                    hintText: '${getTranslated('enter_confirm_password', context)}',
+                    hintText: context.strings.enter_confirm_password,
                     controller: Provider.of<AuthController>(context, listen: false).confirmPassword,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return '${getTranslated('enter_confirm_password', context)}';
+                        return context.strings.enter_confirm_password;
                       }
                       if (value != Provider.of<AuthController>(context, listen: false).passwordUpdate.text) {
-                        return '${getTranslated('password_mismatch', context)}';
+                        return context.strings.password_mismatch;
                       }
                       return null;
                     },
@@ -97,7 +97,7 @@ class _UpdatePasswordScreenState extends State<UpdatePasswordScreen> {
                     },
                     color: ColorResources.primaryColor2700,
                     borderColor: ColorResources.white,
-                    title: '${getTranslated('submit', context)}',
+                    title: context.strings.submit,
                     textColor: ColorResources.white,
                   ),
                 ],

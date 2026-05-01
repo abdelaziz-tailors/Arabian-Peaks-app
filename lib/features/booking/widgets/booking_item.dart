@@ -1,11 +1,11 @@
-import 'package:arabian_peaks_app/main.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import 'package:arabian_peaks_app/app/main.dart';
 import 'package:arabian_peaks_app/shared/component/button/custom_button.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../../localization/language_constrants.dart';
-import '../../../utils/custom_themes.dart';
 import 'booking_reservations_details.dart';
 import 'package:intl/intl.dart';
 
@@ -35,7 +35,7 @@ class BookingItem extends StatefulWidget {
   final String startDate;
   final String endDate;
 
-  final location;
+  final dynamic location;
 
   @override
   State<BookingItem> createState() => _BookingItemState();
@@ -132,7 +132,7 @@ class _BookingItemState extends State<BookingItem> {
                               ),
                               child: Center(
                                 child: Text(
-                                  '${statusToString(widget.status)}',
+                                  statusToString(widget.status, context),
                                   style: TextStyles().getSupTitleStyle(),
                                 ),
                               ),
@@ -241,7 +241,7 @@ class _BookingItemState extends State<BookingItem> {
                               ),
                             ),
                             Text(
-                              "${getTranslated('passengers', context)} : ${widget.passengers}",
+                              "${context.strings.passengers} : ${widget.passengers}",
                               style: TextStyles()
                                   .getSupDescriptionStyle()
                                   .copyWith(
@@ -265,7 +265,7 @@ class _BookingItemState extends State<BookingItem> {
                           Row(
                             children: [
                               Text(
-                                '${getTranslated('accepted', context)}  ',
+                                '${context.strings.accepted}  ',
                                 style: TextStyles()
                                     .getSupDescriptionStyle()
                                     .copyWith(
@@ -286,7 +286,7 @@ class _BookingItemState extends State<BookingItem> {
                           Row(
                             children: [
                               Text(
-                                '${getTranslated('rejected', context)}  ',
+                                '${context.strings.rejected}  ',
                                 style: TextStyles()
                                     .getSupDescriptionStyle()
                                     .copyWith(
@@ -329,20 +329,20 @@ class _BookingItemState extends State<BookingItem> {
       case 'completed':
         return ColorResources.completed;
       default:
-        return const Color(0xffFBFCC5).withValues(alpha:0.5); // Default color
+        return const Color(0xffFBFCC5).withValues(alpha: 0.5); // Default color
     }
   }
 
-  String? statusToString(String status) {
+  String statusToString(String status, BuildContext context) {
     switch (status) {
       case "pending":
-        return getTranslated('pending', Get.context!);
-      case 'confirmed':
-        return getTranslated('confirmed', Get.context!);
-      case 'cancelled':
-        return getTranslated('canceled', Get.context!);
-      case 'completed':
-        return getTranslated('completed', Get.context!);
+        return context.strings.pending;
+      case "confirmed":
+        return context.strings.confirmed;
+      case "cancelled":
+        return context.strings.canceled;
+      case "completed":
+        return context.strings.completed;
       default:
         return status;
     }
@@ -378,7 +378,7 @@ class CompanyBookingItem extends StatefulWidget {
   final String startDate;
   final String endDate;
 
-  final location;
+  final dynamic location;
   final bool isLoading;
 
   final void Function()? acceptOnTap;
@@ -461,8 +461,7 @@ class _CompanyBookingItemState extends State<CompanyBookingItem> {
                 padding: EdgeInsetsDirectional.only(start: 8),
                 child: Column(
                   children: [
-                    if (
-                        widget.status != 'waiting_head_approve')
+                    if (widget.status != 'waiting_head_approve')
                       Padding(
                         padding: EdgeInsetsDirectional.only(end: 8, top: 8),
                         child: Row(
@@ -592,7 +591,7 @@ class _CompanyBookingItemState extends State<CompanyBookingItem> {
                               ),
                             ),
                             Text(
-                              "${getTranslated('passengers', context)} : ${widget.passengers}",
+                              "${context.strings.passengers} : ${widget.passengers}",
                               style: TextStyles()
                                   .getSupDescriptionStyle()
                                   .copyWith(
@@ -620,8 +619,7 @@ class _CompanyBookingItemState extends State<CompanyBookingItem> {
                                     child: CustomButton(
                                       onTap: widget.acceptOnTap ?? () {},
 
-                                      title:
-                                          '${getTranslated("accept", context)}',
+                                      title: context.strings.accept,
                                       color: ColorResources.primaryColor2700,
                                     ),
                                   ),
@@ -630,8 +628,7 @@ class _CompanyBookingItemState extends State<CompanyBookingItem> {
                                     child: CustomButton(
                                       onTap: widget.rejectOnTap ?? () {},
 
-                                      title:
-                                          '${getTranslated("cancel", context)}',
+                                      title: context.strings.cancel,
                                       color: ColorResources.canceledTextColor,
                                     ),
                                   ),
@@ -661,20 +658,20 @@ class _CompanyBookingItemState extends State<CompanyBookingItem> {
       case 'completed':
         return ColorResources.completed;
       default:
-        return const Color(0xffFBFCC5).withValues(alpha:0.5); // Default color
+        return const Color(0xffFBFCC5).withValues(alpha: 0.5); // Default color
     }
   }
 
   String? statusToString(String status) {
     switch (status) {
       case "pending":
-        return getTranslated('pending', Get.context!);
+        return Get.context!.strings.pending;
       case 'confirmed':
-        return getTranslated('confirmed', Get.context!);
+        return Get.context!.strings.confirmed;
       case 'cancelled':
-        return getTranslated('canceled', Get.context!);
+        return Get.context!.strings.canceled;
       case 'completed':
-        return getTranslated('completed', Get.context!);
+        return Get.context!.strings.completed;
       default:
         return status;
     }

@@ -1,9 +1,9 @@
 import 'dart:async';
-import 'package:arabian_peaks_app/utils/internet_connection_screen.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/internet_connection_screen.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 
-import '../main.dart';
+import '../app/main.dart';
 
 class ConnectivityService {
   static final ConnectivityService _instance = ConnectivityService._internal();

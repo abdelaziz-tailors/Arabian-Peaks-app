@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../localization/language_constrants.dart';
-import '../../../utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import 'feature_grid_widget.dart';
 import 'show_more_test_widget.dart';
 
@@ -16,7 +16,7 @@ class AboutContent extends StatelessWidget {
         children: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.0),
-            child: Text('${getTranslated('description', context)}',
+            child: Text(context.strings.description,
                 style: TextStyles().getTitleStyle().copyWith(
                   fontWeight: FontWeight.w400,
                   fontSize: 16
@@ -37,7 +37,7 @@ class AboutContent extends StatelessWidget {
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.0),
-            child: Text('${getTranslated('specifications', context)}',
+            child: Text(context.strings.specifications,
                 style:TextStyles().getTitleStyle().copyWith(
                     fontWeight: FontWeight.w400,
                     fontSize: 16

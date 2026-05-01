@@ -2,7 +2,7 @@ import 'package:arabian_peaks_app/features/booking/controller/booking_controller
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/widgets/no_data_found_screen.dart';
 import 'booking_item.dart';
 
@@ -59,7 +59,7 @@ class _AllPageScreenState extends State<AllPageScreen> {
           builder: (context, viewModel, child) {
             return viewModel.bookingReservationModel!.data!.isEmpty
                 ? NoDataFoundScreen(
-                  text: '${getTranslated('no_Booking_found', context)}',
+                  text: context.strings.no_Booking_found,
                   desc: '',
                 )
                 : Padding(

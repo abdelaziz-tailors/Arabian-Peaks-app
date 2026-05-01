@@ -1,9 +1,9 @@
 import 'package:arabian_peaks_app/features/company/controller/company_controller.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../helpers/validator.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/component/custom_text.dart';
@@ -48,7 +48,7 @@ class _EditCompanyProfileScreenState extends State<EditCompanyProfileScreen> {
       child: Scaffold(
         appBar: CustomAppBar(
           showIcon: true,
-          title: '${getTranslated('edit_company_info', context)}',
+          title: context.strings.edit_company_info,
         ),
         body: Consumer<CompanyController>(
           builder: (
@@ -71,29 +71,29 @@ class _EditCompanyProfileScreenState extends State<EditCompanyProfileScreen> {
                         SizedBox(height: 12),
                         CompanyPickImage(image: widget.image),
                         SizedBox(height: 26),
-                        CustomText('${getTranslated('company_name', context)}'),
+                        CustomText(context.strings.company_name),
                         SizedBox(height: 8),
                         CustomTextFormFiled(
                           borderColor: Colors.white,
                           height: 12,
                           controller: view.companyNameController,
                           hintText:
-                              '${getTranslated('enter_company_name', context)}',
+                              context.strings.enter_company_name,
                           textInputType: TextInputType.text,
 
                           validator: Validator.validateUsername,
                         ),
                         SizedBox(height: 12),
-                        CustomText('${getTranslated('country', context)}'),
+                        CustomText(context.strings.country),
                         SizedBox(height: 8),
                         CountryWidget(country: widget.country),
                         SizedBox(height: 12),
-                        CustomText('${getTranslated('description', context)}'),
+                        CustomText(context.strings.description),
                         SizedBox(height: 8),
                         CustomTextFormFiled(
                           controller: view.companyDescriptionController,
                           hintText:
-                              '${getTranslated('enter_description', context)}',
+                              context.strings.enter_description,
                           maxLines: 3,
                           borderColor: Colors.white,
                           readOnly: view.userAddCompany != null ? true : false,
@@ -103,7 +103,7 @@ class _EditCompanyProfileScreenState extends State<EditCompanyProfileScreen> {
                         CustomButton(
                           loading: view.isLoading,
                           loadColor: Colors.white,
-                          title: '${getTranslated('save', context)}',
+                          title: context.strings.save,
                           textColor: Colors.white,
                           color: ColorResources.primaryColor2700,
                           onTap: () {

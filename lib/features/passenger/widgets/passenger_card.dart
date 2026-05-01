@@ -1,11 +1,11 @@
 import 'package:arabian_peaks_app/features/passenger/widgets/passengers_itam.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/widgets/no_data_found_screen.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import '../controller/passenger_controller.dart';
 
 
@@ -21,7 +21,7 @@ class PassengerCard extends StatelessWidget {
         if (passengers.isEmpty) {
           return  Center(
             child: NoDataFoundScreen(
-              text: '${getTranslated('no_passengers', context)}',
+              text: context.strings.no_passengers,
               desc: '',
             ),
           );
@@ -99,13 +99,13 @@ class PassengerCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              Text('${getTranslated('remove_passenger', context)}', style: TextStyles().getSupTitleStyle(fontSize: 16)),
+              Text(context.strings.remove_passenger, style: TextStyles().getSupTitleStyle(fontSize: 16)),
               const SizedBox(height: 12),
               Padding(
                 padding: EdgeInsets.symmetric(
                     horizontal: 20
                 ),
-                child: Text('${getTranslated('remove_passenger_confirmation', context)}', style: TextStyles().getSupTitleStyle().copyWith(
+                child: Text(context.strings.remove_passenger_confirmation, style: TextStyles().getSupTitleStyle().copyWith(
                   fontSize: 16,
                   fontWeight: FontWeight.w300
                 )),
@@ -121,7 +121,7 @@ class PassengerCard extends StatelessWidget {
                         onTap: (){
                           Navigator.pop(context);
                         },
-                        title: '${getTranslated('cancel', context)}',
+                        title: context.strings.cancel,
                         color: ColorResources.primaryColor2700,
                       ),
                     ),
@@ -132,7 +132,7 @@ class PassengerCard extends StatelessWidget {
                           onTap: (){
                             value.deletePassenger(context, id: passengerId);
                           },
-                          title: '${getTranslated('yes_remove', context)}',
+                          title: context.strings.yes_remove,
                           textColor: const Color(0xffEF676B),
                           color: Colors.white,
                           loadColor:const Color(0xffEF676B) ,

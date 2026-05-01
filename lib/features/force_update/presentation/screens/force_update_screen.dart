@@ -1,5 +1,5 @@
 import 'package:arabian_peaks_app/core/widgets/custom_image.dart';
-import 'package:arabian_peaks_app/localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/shared/component/button/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -20,7 +20,7 @@ class ForceUpdateScreen extends StatelessWidget {
             const CustomImage(imagePath: 'assets/images/force_update.png'),
             const Gap(40),
             Text(
-              getTranslated('please_update', context)!,
+              context.strings.please_update,
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
             ),
             const Gap(16),
@@ -37,7 +37,7 @@ class ForceUpdateScreen extends StatelessWidget {
                   }
                 }
               },
-              title: getTranslated('update_now', context)!,
+              title: context.strings.update_now,
             ),
           ],
         ),

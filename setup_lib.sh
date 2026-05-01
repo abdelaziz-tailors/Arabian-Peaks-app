@@ -21,7 +21,7 @@ mkdir -p lib/data/datasource/remote/{dio,exception}
 mkdir -p lib/shared/widgets
 # 📄 إنشاء الملفات الأساسية داخل lib/
 touch lib/di_container.dart
-touch lib/utils/{size_utils.dart,app_constants.dart,strings.dart,colors.dart,images.dart,custom_themes.dart}
+touch lib/core/helpers/utils/{size_utils.dart,app_constants.dart,strings.dart,colors.dart,images.dart,custom_themes.dart}
 touch lib/notification/controllers/notification_controller.dart
 touch lib/notification/my_notification.dart
 touch lib/themes/

@@ -1,9 +1,9 @@
-import 'package:arabian_peaks_app/main.dart';
+import 'package:arabian_peaks_app/app/main.dart';
 import 'package:arabian_peaks_app/shared/widgets/arrow_back_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/component/custom_text.dart';
@@ -11,9 +11,9 @@ import '../../../shared/component/inputs/ new/ customTextFormField. dart.dart';
 import '../../../shared/widgets/id_card/ id_card_device_widget. dart.dart';
 import '../../../shared/widgets/id_card/custom_id_card_number_field.dart';
 import '../../../shared/widgets/id_phone_validation_screen.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_themes.dart';
-import '../../../utils/images.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
+import '../../../core/helpers/utils/images.dart';
 import '../controller/passenger_controller.dart';
 
 class UpdatePassenger extends StatefulWidget {
@@ -60,7 +60,7 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
       child: Scaffold(
         appBar: CustomAppBar(
           showIcon: true,
-          title: '${getTranslated('passengers_details', context)}',
+          title: context.strings.passengers_details,
         ),
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
@@ -72,14 +72,14 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildHeader(),
-                  _buildTextField('${getTranslated('passenger_name', context)}', viewmodel.nameController, '${getTranslated('enter_passenger_name', context)}',TextInputType.name),
-                  _buildTextField('${getTranslated('email_address', context)}', viewmodel.emailController, '${getTranslated('enter_passenger_email', context)}',TextInputType.emailAddress),
+                  _buildTextField(context.strings.passenger_name, viewmodel.nameController, context.strings.enter_passenger_name,TextInputType.name),
+                  _buildTextField(context.strings.email_address, viewmodel.emailController, context.strings.enter_passenger_email,TextInputType.emailAddress),
                   IDPhoneValidationScreen(controller: viewmodel.phoneController,),
                   CustomIdCardNumberField(
                     controller: viewmodel.nationalIdController,
                   ),
                   const SizedBox(height: 12,),
-                  _buildDateField('${getTranslated('expire_date', context)}', viewmodel.nationalExpiryController,initialDate: DateTime.parse(widget.exDate)),
+                  _buildDateField(context.strings.expire_date, viewmodel.nationalExpiryController,initialDate: DateTime.parse(widget.exDate)),
                   const SizedBox(height: 12,),
 
                   _buildIdCardSection(),
@@ -99,10 +99,10 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 12,),
-        Text('${getTranslated('hi', context)}', style: TextStyles().getRegularStyle()),
+        Text(context.strings.hi, style: TextStyles().getRegularStyle()),
         const SizedBox(height: 12,),
         Text(
-          '${getTranslated('required_fields_fill', context)}',
+          context.strings.required_fields_fill,
           style: TextStyles().getTitleStyle().copyWith(
               fontSize: 16, fontWeight: FontWeight.w300),
         ),
@@ -122,7 +122,7 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
           CustomTextFormFiled(
             borderColor: Colors.white,
             textInputType: textInputType,
-            validator: validator?? (value) => value == null || value.isEmpty ? '${getTranslated('please_enter', context)} $label' : null,
+            validator: validator?? (value) => value == null || value.isEmpty ? '${context.strings.please_enter} $label' : null,
             height: 14,
             hintText: hint,
             controller: controller,
@@ -138,7 +138,7 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
         SizedBox(height: 12,),
         CustomButton(
           loading: context.watch<PassengerController>().passengersLoading,
-          title: '${getTranslated('save', context)}',
+          title: context.strings.save,
           textColor: Colors.white,
           color: ColorResources.primaryColor2700,
           onTap: () {
@@ -150,7 +150,7 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
         SizedBox(height: 12,),
 
         CustomButton(
-          title: '${getTranslated('cancel', context)}',
+          title: context.strings.cancel,
           textColor: ColorResources.primaryColor2700,
           color: ColorResources.white,
           onTap: () {
@@ -187,7 +187,7 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
           borderColor: Colors.white,
           validator: (value) {
             if (value == null || value.isEmpty) {
-              return '${getTranslated('please_select', context)} $label';
+              return '${context.strings.please_select} $label';
             }
             return null;
           },
@@ -212,7 +212,7 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
           builder: (context) =>  IdCardWidget(
             idFrontNet: widget.idFront,
             idBackNet: widget.idBack,
-            appBarTitle: '${getTranslated('add_passenger', context)}',
+            appBarTitle: context.strings.add_passenger,
           ),
         ),
       ),
@@ -227,7 +227,7 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
             Padding(
               padding:  EdgeInsetsDirectional.only(start: 8.0),
               child: Text(
-                '${getTranslated('id_card', context)}',
+                context.strings.id_card,
                 style: TextStyles().getSupTitleStyle(fontSize: 16),
               ),
             ),

@@ -1,9 +1,9 @@
-import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../helpers/validator.dart';
-import '../../../../localization/language_constrants.dart';
 import '../../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../../shared/component/button/custom_button.dart';
 import '../../../../shared/component/custom_text.dart';
@@ -31,7 +31,7 @@ class _ForgetPassWordScreenState extends State<ForgetPassWordScreen> {
       child: Scaffold(
         appBar: CustomAppBar(
           showIcon: true,
-         title: '${getTranslated('forget_password_title', context)}',
+         title: context.strings.forget_password_title,
         ),
         body: Form(
           key: _formKey,
@@ -44,24 +44,24 @@ class _ForgetPassWordScreenState extends State<ForgetPassWordScreen> {
                   height: 24,
                 ),
                 CustomText(
-                  '${getTranslated('hi', context)}',
+                  context.strings.hi,
                   color: const Color(0xff2E2E34),
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(height: 12),
                 CustomText(
-                    '${getTranslated('forget_password_instruction', context)}',
+                    context.strings.forget_password_instruction,
 
                 ),
                 SizedBox(height: 16),
-                 CustomText('${getTranslated('email_address', context)}'),
+                 CustomText(context.strings.email_address),
                 SizedBox(height: 8),
                 Consumer<AuthController>(
                   builder: (context, viewModel, child) {
                     return CustomTextFormFiled(
                       validator: Validator.validateEmail,
                       borderColor: Colors.white,
-                      hintText: '${getTranslated('enter_email', context)}',
+                      hintText: context.strings.enter_email,
                       controller: viewModel.usernameController,
                       // hint: "البريد الالكتروني",
                       textInputType: TextInputType.emailAddress,
@@ -77,7 +77,7 @@ class _ForgetPassWordScreenState extends State<ForgetPassWordScreen> {
                           viewModel.forgetPassword(context);
                         }
                       },
-                      title: '${getTranslated('continue', context)}',
+                      title: context.strings.continue_word,
                       color: ColorResources.primaryColor2700,
                       loading: viewModel.isLoading,
                       loadColor: Colors.white,

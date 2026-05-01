@@ -1,7 +1,7 @@
 import 'package:arabian_peaks_app/helpers/api_checker.dart';
 import 'package:flutter/material.dart';
-import '../../../main.dart';
-import '../../../utils/flutter_toast.dart';
+import '../../../app/main.dart';
+import '../../../core/helpers/utils/flutter_toast.dart';
 import '../../passenger/screens/add_passengers_screen.dart';
 import '../domain/models/regions_model.dart';
 import '../domain/repo/reserve_repo_interface.dart';

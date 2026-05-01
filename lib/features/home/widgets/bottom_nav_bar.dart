@@ -1,17 +1,17 @@
 import 'package:arabian_peaks_app/features/home/controller/home_controller.dart';
 import 'package:arabian_peaks_app/features/profile/controller/profile_controller.dart';
-import 'package:arabian_peaks_app/main.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/app/main.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.dart';
 
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/dialog/log_out_confirmation_dialog_widget.dart';
-import '../../../utils/custom_themes.dart';
-import '../../../utils/images.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
+import '../../../core/helpers/utils/images.dart';
 import '../../search/screens/search_screen.dart';
 
 class BottomNavBar extends StatelessWidget {
@@ -20,10 +20,10 @@ class BottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<String> labels = [
-      "${getTranslated('home', context)}",
-      "${getTranslated('booking', context)}",
-      "${getTranslated('wishlist', context)}",
-      "${getTranslated('profile', context)}",
+      (context.strings.home),
+      (context.strings.booking),
+      (context.strings.wishlist),
+      (context.strings.profile),
     ];
     return Consumer<HomeController>(
       builder: (context, navigationProvider, child) {

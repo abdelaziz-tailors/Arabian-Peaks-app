@@ -1,6 +1,9 @@
 import "dart:io";
-
 import "package:arabian_peaks_app/app_loader.dart";
+import "package:arabian_peaks_app/core/helpers/localization/gen_l10n/app_localizations.dart";
+import "package:arabian_peaks_app/core/helpers/localization/l10n.dart";
+import "package:arabian_peaks_app/core/helpers/localization/locale_cubit.dart";
+import "package:arabian_peaks_app/core/helpers/utils/app_constants.dart";
 import "package:arabian_peaks_app/features/auth/controller/auth_controller.dart";
 import "package:arabian_peaks_app/features/boat_details/controller/boat_details_controller.dart";
 import "package:arabian_peaks_app/features/boats/controller/boats_controller.dart";
@@ -20,6 +23,7 @@ import "package:firebase_core/firebase_core.dart";
 import "package:firebase_messaging/firebase_messaging.dart";
 import "package:firebase_remote_config/firebase_remote_config.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_local_notifications/flutter_local_notifications.dart";
 import "package:flutter_localizations/flutter_localizations.dart";
 import 'package:hive_flutter/hive_flutter.dart';
@@ -28,18 +32,13 @@ import "package:package_info_plus/package_info_plus.dart";
 import "package:permission_handler/permission_handler.dart";
 import "package:provider/provider.dart";
 import "package:shared_preferences/shared_preferences.dart";
-
-import "di_container.dart" as di;
-import "features/company/domain/models/region_model.dart";
-import "features/search/controller/search_controller.dart";
-import "features/wishlist/controller/wishlist_controller.dart";
-import "firebase_options.dart";
-import "localization/app_localization.dart";
-import "localization/controllers/localization_controller.dart";
-import "notification/my_notification.dart";
-import "themes/controllers/theme_controller.dart";
-import "themes/light_theme.dart";
-import "utils/app_constants.dart";
+import "../di_container.dart" as di;
+import "../features/company/domain/models/region_model.dart";
+import "../features/search/controller/search_controller.dart";
+import "../features/wishlist/controller/wishlist_controller.dart";
+import "../notification/my_notification.dart";
+import "../themes/controllers/theme_controller.dart";
+import "../themes/light_theme.dart";
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
@@ -146,9 +145,6 @@ Future<void> main() async {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (context) => di.sl<ThemeController>()),
-        ChangeNotifierProvider(
-          create: (context) => di.sl<LocalizationController>(),
-        ),
         ChangeNotifierProvider(create: (context) => di.sl<AuthController>()),
         ChangeNotifierProvider(create: (context) => di.sl<ProfileController>()),
         ChangeNotifierProvider(create: (context) => di.sl<HomeController>()),
@@ -196,55 +192,50 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     checkInternetConnection(context);
 
-    final langCode =
-        Provider.of<LocalizationController>(
-          context,
-          listen: false,
-        ).locale.languageCode;
-
-    List<Locale> locals = [];
-    for (var language in AppConstants.languages) {
-      locals.add(Locale(language.languageCode!, language.countryCode));
-    }
-
     return Consumer<ThemeController>(
       builder: (context, themeController, _) {
-        return OverlaySupport(
-          child: MaterialApp(
-            title: AppConstants.appName,
-            navigatorKey: navigatorKey,
-            debugShowCheckedModeBanner: false,
-            theme: light(langCode),
-            locale: Provider.of<LocalizationController>(context).locale,
-            localizationsDelegates: [
-              AppLocalization.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-              FallbackLocalizationDelegate(),
-            ],
-            supportedLocales: locals,
+        return BlocProvider(
+          create: (_) => di.sl<LocaleCubit>(),
+          child: BlocBuilder<LocaleCubit, Locale>(
+            builder: (_, locale) {
+              return OverlaySupport(
+                child: MaterialApp(
+                  supportedLocales: L10n.all,
+                  title: AppConstants.appName,
+                  navigatorKey: navigatorKey,
+                  debugShowCheckedModeBanner: false,
+                  theme: light(locale.languageCode),
+                  locale: locale,
+                  localizationsDelegates: const [
+                    AppLocalizations.delegate,
+                    GlobalMaterialLocalizations.delegate,
+                    GlobalWidgetsLocalizations.delegate,
+                    GlobalCupertinoLocalizations.delegate,
+                  ],
+                  builder: (context, child) {
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      if (forceUpdate) {
+                        navigatorKey.currentState?.pushReplacement(
+                          MaterialPageRoute(
+                            builder:
+                                (_) => ForceUpdateScreen(storeUrl: storeUrl),
+                          ),
+                        );
+                      }
+                    });
 
-            builder: (context, child) {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (forceUpdate) {
-                  navigatorKey.currentState?.pushReplacement(
-                    MaterialPageRoute(
-                      builder: (_) => ForceUpdateScreen(storeUrl: storeUrl),
-                    ),
-                  );
-                }
-              });
+                    return MediaQuery(
+                      data: MediaQuery.of(
+                        context,
+                      ).copyWith(textScaler: TextScaler.noScaling),
+                      child: child!,
+                    );
+                  },
 
-              return MediaQuery(
-                data: MediaQuery.of(
-                  context,
-                ).copyWith(textScaler: TextScaler.noScaling),
-                child: child!,
+                  home: AppLoader(),
+                ),
               );
             },
-
-            home: AppLoader(),
           ),
         );
       },
@@ -264,15 +255,4 @@ class MyHttpOverrides extends HttpOverrides {
       ..badCertificateCallback =
           (X509Certificate cert, String host, int port) => true;
   }
-}
-
-class FallbackLocalizationDelegate
-    extends LocalizationsDelegate<MaterialLocalizations> {
-  @override
-  bool isSupported(Locale locale) => true;
-  @override
-  Future<MaterialLocalizations> load(Locale locale) async =>
-      const DefaultMaterialLocalizations();
-  @override
-  bool shouldReload(old) => false;
 }

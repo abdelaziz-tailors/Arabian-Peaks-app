@@ -1,9 +1,9 @@
-import 'package:arabian_peaks_app/main.dart';
-import 'package:arabian_peaks_app/utils/toast_helper.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import 'package:arabian_peaks_app/app/main.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/toast_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../helpers/validator.dart';
-import '../../../localization/language_constrants.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/component/custom_text.dart';
@@ -12,9 +12,9 @@ import '../../../shared/widgets/arrow_back_widget.dart';
 import '../../../shared/widgets/id_card/ id_card_device_widget. dart.dart';
 import '../../../shared/widgets/id_card/custom_id_card_number_field.dart';
 import '../../../shared/widgets/id_phone_validation_screen.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_themes.dart';
-import '../../../utils/images.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
+import '../../../core/helpers/utils/images.dart';
 import '../controller/passenger_controller.dart';
 
 class AddPassengerScreen extends StatefulWidget {
@@ -55,7 +55,7 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
         onPopInvokedWithResult: (didPop, result) {
           if (!didPop) {
             ToastHelper.showWarning(
-              getTranslated('add_passenger_first', context) ?? '',
+              context.strings.add_passenger_first,
             );
           }
         },
@@ -65,7 +65,7 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
               Navigator.pop(context);
             },
             showIcon: widget.newPassenger != null ? true : false,
-            title: '${getTranslated('add_passenger', context)}',
+            title: context.strings.add_passenger,
           ),
           body: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
@@ -80,17 +80,17 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
                     _buildHeader(),
                     const SizedBox(height: 16),
                     _buildTextField(
-                      '${getTranslated('passenger_name', context)}',
+                      context.strings.passenger_name,
                       viewModel.nameController,
-                      '${getTranslated('enter_passenger_name', context)}',
+                      context.strings.enter_passenger_name,
                       TextInputType.name,
                       validator: Validator.validateUsername,
                     ),
                     const SizedBox(height: 12),
                     _buildTextField(
-                      '${getTranslated('email_address', context)}',
+                      context.strings.email_address,
                       viewModel.emailController,
-                      '${getTranslated('enter_passenger_email', context)}',
+                      context.strings.enter_passenger_email,
                       TextInputType.emailAddress,
                       validator: Validator.validateEmail,
                     ),
@@ -103,7 +103,7 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
                     const SizedBox(height: 12),
 
                     _buildDateField(
-                      '${getTranslated('expire_date', context)}',
+                      context.strings.expire_date,
                       viewModel.nationalExpiryController,
                     ),
                     const SizedBox(height: 12),
@@ -125,12 +125,12 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
       children: [
         const SizedBox(height: 12),
         Text(
-          '${getTranslated('hi', context)}',
+          context.strings.hi,
           style: TextStyles().getRegularStyle(),
         ),
         const SizedBox(height: 12),
         Text(
-          '${getTranslated('required_fields_fill', context)}',
+          context.strings.required_fields_fill,
           style: TextStyles().getTitleStyle().copyWith(
             fontSize: 16,
             fontWeight: FontWeight.w300,
@@ -159,7 +159,7 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
               validator ??
               (value) =>
                   value == null || value.isEmpty
-                      ? '${getTranslated('please_enter', context)} $label'
+                      ? '${context.strings.please_enter} $label'
                       : null,
           height: 14,
           hintText: hint,
@@ -174,7 +174,7 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
       padding: EdgeInsets.symmetric(horizontal: 8, vertical: 24),
       child: CustomButton(
         loading: context.watch<PassengerController>().passengersLoading,
-        title: '${getTranslated('add_passenger', context)}',
+        title: context.strings.add_passenger,
         textColor: Colors.white,
         color: ColorResources.primaryColor2700,
         onTap: () {
@@ -193,7 +193,7 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
             MaterialPageRoute(
               builder:
                   (context) => IdCardWidget(
-                    appBarTitle: '${getTranslated('add_passenger', context)}',
+                    appBarTitle: context.strings.add_passenger,
                   ),
             ),
           ),
@@ -208,7 +208,7 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
             Padding(
               padding: EdgeInsetsDirectional.only(start: 8.0),
               child: Text(
-                '${getTranslated('id_card', context)}',
+                context.strings.id_card,
                 style: TextStyles().getSupTitleStyle(fontSize: 16),
               ),
             ),
@@ -260,7 +260,7 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
           borderColor: Colors.white,
           validator: (value) {
             if (value == null || value.isEmpty) {
-              return '${getTranslated('please_select', context)} $label';
+              return '${context.strings.please_select} $label';
             }
             return null;
           },

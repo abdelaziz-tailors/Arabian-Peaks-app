@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/widgets/animated_list_view_widget.dart';
 import '../../../shared/widgets/my_image_widget.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import '../../department/widgets/department_not_found_widget.dart';
 import '../domain/models/employee_in_department_model.dart';
 
@@ -124,7 +124,7 @@ class _EmployeeCardWidgetState extends State<EmployeeCardWidget> {
                   )
               ) ;
             },):
-           DepartmentNotFound(title: '${getTranslated('no_employees', context)}',),
+           DepartmentNotFound(title: context.strings.no_employees,),
         )
     );
   }
@@ -181,7 +181,7 @@ class _EmployeeCardWidgetState extends State<EmployeeCardWidget> {
                 ),
               ),
               const SizedBox(height: 12),
-              Text('${getTranslated('remove_employee', context)}', style: TextStyles().getSupTitleStyle(fontSize: 16),),
+              Text(context.strings.remove_employee, style: TextStyles().getSupTitleStyle(fontSize: 16),),
               const SizedBox(height: 12),
               Padding(
                 padding: EdgeInsets.symmetric(
@@ -189,7 +189,7 @@ class _EmployeeCardWidgetState extends State<EmployeeCardWidget> {
                 ),
                 child: Text(
                   textAlign: TextAlign.center,
-                    '${getTranslated('remove_employee_message', context)}', style: TextStyles().getSupDescriptionStyle()),
+                    context.strings.remove_employee_message, style: TextStyles().getSupDescriptionStyle()),
               ),
               const SizedBox(height: 12),
               Padding(
@@ -202,7 +202,7 @@ class _EmployeeCardWidgetState extends State<EmployeeCardWidget> {
                        onTap: (){
                          Navigator.pop(context);
                        },
-                       title: '${getTranslated('cancel', context)}',
+                       title: context.strings.cancel,
                        color: ColorResources.primaryColor2700,
                      ),
                    ),
@@ -213,7 +213,7 @@ class _EmployeeCardWidgetState extends State<EmployeeCardWidget> {
                           onTap: (){
                             value.deleteEmployee(context, employeeId: employeeId, departmentID: departmentID);
                           },
-                          title: '${getTranslated('yes_remove', context)}',
+                          title: context.strings.yes_remove,
                           textColor: const Color(0xffEF676B),
                           color: Colors.white,
                           loadColor:  const Color(0xffEF676B),

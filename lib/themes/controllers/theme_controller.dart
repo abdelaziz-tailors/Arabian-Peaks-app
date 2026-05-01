@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../utils/app_constants.dart';
+import '../../core/helpers/utils/app_constants.dart';
 
 class ThemeController with ChangeNotifier {
   final SharedPreferences? sharedPreferences;

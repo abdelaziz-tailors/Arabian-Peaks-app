@@ -2,9 +2,9 @@ import 'package:arabian_peaks_app/features/passenger/widgets/update_passenger.da
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import '../../../shared/widgets/id_card/id_card_passenger.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_themes.dart';
-import '../../../utils/images.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
+import '../../../core/helpers/utils/images.dart';
 import '../domain/models/passenger_details_model.dart';
 
 

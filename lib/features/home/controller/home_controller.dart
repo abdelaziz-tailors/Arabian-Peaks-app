@@ -1,6 +1,6 @@
 import 'package:arabian_peaks_app/features/booking/screens/booking_screen.dart';
 import 'package:arabian_peaks_app/features/profile/screens/profile_screen.dart';
-import 'package:arabian_peaks_app/utils/images.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/images.dart';
 import  'package:flutter/material.dart';
 
 import '../../wishlist/screens/wishlist_screen.dart';

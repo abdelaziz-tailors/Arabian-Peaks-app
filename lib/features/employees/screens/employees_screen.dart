@@ -1,7 +1,7 @@
 import 'package:arabian_peaks_app/features/employees/controller/employees_controller.dart';
-import 'package:arabian_peaks_app/localization/language_constrants.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
-import 'package:arabian_peaks_app/utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -16,7 +16,7 @@ class EmployeesScreen extends StatelessWidget {
     return Scaffold(
       appBar: CustomAppBar(
         showIcon: true,
-        title: getTranslated('employees', context),
+        title: context.strings.employees,
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(
@@ -57,7 +57,7 @@ class EmployeesScreen extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const Icon(Icons.add, color: Colors.blue),
-                            Text("${getTranslated('add_new_employee', context)}",
+                            Text(context.strings.add_new_employee,
                                 style: TextStyles().getRegularStyle().copyWith(
                                     color: ColorResources.primaryColor2700)),
                           ],
@@ -68,7 +68,7 @@ class EmployeesScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 16),
                 CustomButton(
-                  title: '${getTranslated('cancel', context)}',
+                  title: context.strings.cancel,
                   textColor: Colors.white,
                   color: ColorResources.primaryColor2700,
                   onTap: () {

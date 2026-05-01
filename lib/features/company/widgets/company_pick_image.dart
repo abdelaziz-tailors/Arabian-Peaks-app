@@ -1,13 +1,13 @@
 import 'dart:io';
 import 'package:arabian_peaks_app/features/company/controller/company_controller.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
-import '../../../utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import 'package:http/http.dart' as http;
 class CompanyPickImage extends StatefulWidget {
   final String? image ;
@@ -68,7 +68,7 @@ class _CompanyPickImageState extends State<CompanyPickImage> {
                 ),
               ),
               const SizedBox(height: 12),
-              Text('${getTranslated('attach_image', context)}', style: TextStyles().getRegularStyle()),
+              Text(context.strings.attach_image, style: TextStyles().getRegularStyle()),
 
               const SizedBox(height: 12),
               Row(
@@ -92,7 +92,7 @@ class _CompanyPickImageState extends State<CompanyPickImage> {
                       ),
                       SizedBox(height: 8,),
                       Text(
-                        '${getTranslated('gallery', context)}',
+                        context.strings.gallery,
                         style: TextStyles().getRegularStyle(),
                       )
                     ],
@@ -117,7 +117,7 @@ class _CompanyPickImageState extends State<CompanyPickImage> {
                       ),
                       SizedBox(height: 8,),
                       Text(
-                        '${getTranslated('camera', context)}',
+                        context.strings.camera,
                         style: TextStyles().getRegularStyle(),
                       )
                     ],

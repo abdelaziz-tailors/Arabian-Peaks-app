@@ -5,10 +5,10 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/widgets/arrow_back_widget.dart';
-import '../../../utils/custom_themes.dart';
-import '../../../utils/images.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
+import '../../../core/helpers/utils/images.dart';
 
 class SliderViewWidget extends StatefulWidget {
   final List<String> images;
@@ -132,7 +132,7 @@ class _SliderViewWidgetState extends State<SliderViewWidget> {
           Navigator.pop(context);
         }, Colors.black),
         Text(
-          '${getTranslated('details', context)}',
+          context.strings.details,
           style: TextStyles().getTitleStyle().colorWhite(),
         ),
         _buildIconButton(

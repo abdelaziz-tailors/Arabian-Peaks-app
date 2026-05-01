@@ -1,10 +1,10 @@
 import 'package:arabian_peaks_app/features/profile/controller/profile_controller.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
-import 'package:arabian_peaks_app/utils/images.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/component/custom_text.dart';
@@ -20,7 +20,7 @@ class ContactUsScreen extends StatelessWidget {
     return Scaffold(
       appBar:  CustomAppBar(
         showIcon: true,
-        title: '${getTranslated('contact_us', context)}',
+        title: context.strings.contact_us,
       ),
       body: Consumer<ProfileController>(
         builder: (context, value, child) {
@@ -36,41 +36,41 @@ class ContactUsScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildLabel('${getTranslated('full_name', context)}'),
+                    _buildLabel(context.strings.full_name),
                     _buildInputField(
                       icon: Images.smallusericon,
                       controller: value.fullNameController,
-                      hintText: '${getTranslated('enter_full_name', context)}',
-                      validator: (val) => val!.isEmpty ? '${getTranslated('full_name_is_required', context)}' : null,
+                      hintText: context.strings.enter_full_name,
+                      validator: (val) => val!.isEmpty ? context.strings.full_name_is_required : null,
                     ),
-                    _buildLabel('${getTranslated('email', context)}'),
+                    _buildLabel(context.strings.email),
                     _buildInputField(
                       keyboardType: TextInputType.emailAddress,
                       icon: Images.smallmessageicon,
                       controller: value.emailController,
-                      hintText: '${getTranslated('enter_email', context)}',
+                      hintText: context.strings.enter_email,
                       validator: (val) {
-                        if (val!.isEmpty) return '${getTranslated('email_is_required', context)}';
+                        if (val!.isEmpty) return context.strings.email_is_required;
                         return null;
                       },
                     ),
 
                     IDPhoneValidationScreen(controller: value.phoneController,),
 
-                    _buildLabel('${getTranslated('message', context)}'),
+                    _buildLabel(context.strings.message),
                     CustomTextFormFiled(
                       borderColor: Colors.transparent,
-                      hintText: '${getTranslated('enter_message', context)}',
+                      hintText: context.strings.enter_message,
                       controller: value.messageController,
                       maxLines: 4,
-                      validator: (val) => val!.isEmpty ? '${getTranslated('message_is_required', context)}' : null,
+                      validator: (val) => val!.isEmpty ? context.strings.message_is_required : null,
                     ),
                     SizedBox(height: 16),
                     CustomButton(
                       loading: value.isLoading,
                       loadColor: Colors.white,
                       color: ColorResources.primaryColor600,
-                      title: '${getTranslated('send', context)}',
+                      title: context.strings.send,
                       onTap: () {
                         if (formKey.currentState!.validate()) {
                           value.contactUsSendMessage(context);

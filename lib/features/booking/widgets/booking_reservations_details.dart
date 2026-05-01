@@ -4,13 +4,13 @@ import 'package:arabian_peaks_app/features/booking/widgets/rate_boat_screen.dart
 import 'package:arabian_peaks_app/features/booking/widgets/slider_view_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
-import '../../../main.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import '../../../app/main.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/widgets/shimmer/ shimmer_loading. dart.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_themes.dart';
-import '../../../utils/flutter_toast.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
+import '../../../core/helpers/utils/flutter_toast.dart';
 import 'package:intl/intl.dart';
 
 import '../../passenger/controller/passenger_controller.dart';
@@ -156,14 +156,14 @@ class _BookingReservationsDetailsState
                                 ),
                                 SizedBox(height: 8),
                                 Text(
-                                  '${getTranslated('passengers', context)} : ${booking.passengersCount ?? '0'}',
+                                  '${context.strings.passengers} : ${booking.passengersCount ?? '0'}',
                                   style: TextStyles().getSupDescriptionStyle(),
                                 ),
                                 SizedBox(height: 8),
                                 Row(
                                   children: [
                                     Text(
-                                      '${getTranslated('accepted', context)}',
+                                      context.strings.accepted,
                                       style:
                                           TextStyles().getSupDescriptionStyle(),
                                     ),
@@ -179,7 +179,7 @@ class _BookingReservationsDetailsState
                                     ),
                                     const Spacer(),
                                     Text(
-                                      '${getTranslated('rejected', context)}',
+                                      context.strings.rejected,
                                       style:
                                           TextStyles().getSupDescriptionStyle(),
                                     ),
@@ -257,7 +257,9 @@ class _BookingReservationsDetailsState
                         color: ColorResources.white,
                         textColor: ColorResources.primaryColor2700,
                         title:
-                            '${widget.status == 'completed' ? getTranslated('rate_boat', context) : getTranslated('cancel', context)}',
+                            widget.status == 'completed'
+                                ? context.strings.rate_boat
+                                : context.strings.cancel,
                       ),
                     ),
                     SizedBox(width: 8),
@@ -399,9 +401,9 @@ class _BookingReservationsDetailsState
                         textColor: ColorResources.white,
                         color: ColorResources.primaryColor2700,
                         title:
-                            '${widget.status == 'completed' ? getTranslated('re_'
-                                'booking', context) : getTranslated('edit_'
-                                'reservation', context)}',
+                            widget.status == 'completed'
+                                ? context.strings.re_booking
+                                : context.strings.edit_reservation,
                       ),
                     ),
                   ],
@@ -430,15 +432,19 @@ class _BookingReservationsDetailsState
   }
 
   String? statusToString(String status) {
+    final context = Get.context;
+
+    if (context == null) return status;
+
     switch (status) {
       case "pending":
-        return getTranslated('pending', Get.context!);
-      case 'confirmed':
-        return getTranslated('confirmed', Get.context!);
-      case 'cancelled':
-        return getTranslated('canceled', Get.context!);
-      case 'completed':
-        return getTranslated('completed', Get.context!);
+        return context.strings.pending;
+      case "confirmed":
+        return context.strings.confirmed;
+      case "cancelled":
+        return context.strings.canceled;
+      case "completed":
+        return context.strings.completed;
       default:
         return status;
     }
@@ -488,14 +494,14 @@ class _BookingReservationsDetailsState
               ),
               const SizedBox(height: 12),
               Text(
-                "${getTranslated('remove_passenger', context)}",
+                context.strings.remove_passenger,
                 style: TextStyles().getSupTitleStyle(fontSize: 16),
               ),
               const SizedBox(height: 12),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20),
                 child: Text(
-                  "${getTranslated('remove_passenger_confirmation', context)}",
+                  context.strings.remove_passenger_confirmation,
                   style: TextStyles().getSupTitleStyle().copyWith(
                     fontSize: 16,
                     fontWeight: FontWeight.w300,
@@ -513,7 +519,7 @@ class _BookingReservationsDetailsState
                         onTap: () {
                           Navigator.pop(context);
                         },
-                        title: '${getTranslated('cancel', context)}',
+                        title: context.strings.cancel,
                         color: ColorResources.primaryColor2700,
                       ),
                     ),
@@ -533,7 +539,7 @@ class _BookingReservationsDetailsState
                                 reservationsId: widget.iD,
                               );
                             },
-                            title: '${getTranslated('yes_remove', context)}',
+                            title: context.strings.yes_remove,
                             textColor: const Color(0xffEF676B),
                             color: Colors.white,
                             loadColor: const Color(0xffEF676B),

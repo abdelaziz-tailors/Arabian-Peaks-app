@@ -1,11 +1,11 @@
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 
+import '../app/main.dart';
 
-import '../localization/language_constrants.dart';
-import '../main.dart';
-
-class ValidateCheck{
+class ValidateCheck {
   static String? validateEmail(String? value) {
-    const pattern = r"(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'"
+    const pattern =
+        r"(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'"
         r'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-'
         r'\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*'
         r'[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:(2(5[0-5]|[0-4]'
@@ -15,33 +15,36 @@ class ValidateCheck{
     final kEmailValid = RegExp(pattern);
     bool isValid = kEmailValid.hasMatch(value.toString());
     if (value!.isEmpty) {
-      return '\u26A0 ${getTranslated('email_is_required', Get.context!)}';
+      return '\u26A0 ${Get.context!.strings.email_is_required}';
     } else if (isValid == false) {
-      return '\u26A0 ${getTranslated("enter_valid_email_address", Get.context!)}';
+      return '\u26A0 ${Get.context!.strings.enter_valid_email_address}';
     }
     return null;
   }
 
   static String? validateEmptyText(String? value, String? message) {
     if (value == null || value.isEmpty) {
-      return getTranslated(message, Get.context!)??'This field is required';
+      return 'This field is required';
     }
     return null;
   }
 
   static String? validatePassword(String? value) {
-    if (value!.isEmpty) {
-      return '\u26A0 ${getTranslated('enter_password', Get.context!)}';
-    }else if(value.length < 8){
-      return '\u26A0 ${getTranslated('minimum_password_is_8_character', Get.context!)}';
+    if (value == null || value.isEmpty) {
+      return '\u26A0 ${Get.context!.strings.enter_password}';
+    } else if (!RegExp(
+      r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$',
+    ).hasMatch(value)) {
+      return '\u26A0 ${Get.context!.strings.password_is_not_strong}';
     }
     return null;
   }
+
   static String? validateConfirmPassword(String? value, String? password) {
     if (value == null || value.isEmpty) {
-      return getTranslated('confirm_password_must_be_required', Get.context!);
-    }else if(value != password){
-      return getTranslated('confirm_password_not_matched', Get.context!);
+      return Get.context!.strings.confirm_password_must_be_required;
+    } else if (value != password) {
+      return Get.context!.strings.confirm_password_not_matched;
     }
     return null;
   }

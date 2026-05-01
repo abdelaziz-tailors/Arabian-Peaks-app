@@ -1,18 +1,18 @@
+import 'package:arabian_peaks_app/core/helpers/utils/flutter_toast.dart';
 import 'package:arabian_peaks_app/features/reserve/controller/reserve_controller.dart';
-import 'package:arabian_peaks_app/utils/flutter_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/component/custom_text.dart';
 import '../../../shared/component/inputs/ new/ customTextFormField. dart.dart';
 import '../../../shared/component/inputs/custom_textfield_widget.dart';
 import '../../../shared/widgets/time_picker/check_time_picker_screen.dart';
 import '../../../shared/widgets/time_picker/date_time_provider.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 
 class ReserveForm extends StatefulWidget {
   final String id;
@@ -95,19 +95,19 @@ class _ReserveFormState extends State<ReserveForm> {
           children: [
             const SizedBox(height: 12),
             Text(
-              '${getTranslated('hi', context)}',
+              context.strings.hi,
               style: TextStyles().getRegularStyle(),
             ),
             const SizedBox(height: 12),
             Text(
-              '${getTranslated('required_fields_fill', context)}',
+              context.strings.required_fields_fill,
               style: TextStyles().getTitleStyle().copyWith(
                 fontSize: 16,
                 fontWeight: FontWeight.w300,
               ),
             ),
             const SizedBox(height: 12),
-            _buildTitle('${getTranslated('boat_name', context)}'),
+            _buildTitle(context.strings.boat_name),
             const SizedBox(height: 8),
             _buildTextField(
               widget.boatName,
@@ -122,10 +122,10 @@ class _ReserveFormState extends State<ReserveForm> {
               hoursDifferenceController: viewModel.hoursController,
             ),
             const SizedBox(height: 12),
-            _buildTitle('${getTranslated('passengers', context)}'),
+            _buildTitle(context.strings.passengers),
             const SizedBox(height: 8),
             _buildTextField(
-              '${getTranslated('enter_passengers', context)}',
+              context.strings.enter_passengers,
               controller: viewModel.passengersCountController,
               keyboardType: TextInputType.number,
               validator:
@@ -133,10 +133,10 @@ class _ReserveFormState extends State<ReserveForm> {
               formatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9]'))],
             ),
             const SizedBox(height: 12),
-            _buildTitle('${getTranslated('location', context)}'),
+            _buildTitle(context.strings.location),
             const SizedBox(height: 8),
             CustomTextFieldWidget(
-              hintText: '${getTranslated('location', context)}',
+              hintText: context.strings.location,
               controller: viewModel.locationController,
               borderColor: Colors.transparent,
               readOnly: true,
@@ -155,10 +155,10 @@ class _ReserveFormState extends State<ReserveForm> {
               },
             ),
             const SizedBox(height: 12),
-            _buildTitle('${getTranslated('port', context)}'),
+            _buildTitle(context.strings.port),
             const SizedBox(height: 8),
             _buildTextField(
-              '${getTranslated('port', context)}',
+              context.strings.port,
               readOnly: true,
               controller: viewModel.portController,
               validator: _validateRequiredField,
@@ -204,7 +204,7 @@ class _ReserveFormState extends State<ReserveForm> {
     return CustomButton(
       loading: context.watch<ReserveController>().reserveLoading,
       loadColor: Colors.white,
-      title: '${getTranslated('continue', context)}',
+      title: context.strings.continue_word,
       textColor: Colors.white,
       color: ColorResources.primaryColor2700,
       onTap: () {
@@ -218,7 +218,7 @@ class _ReserveFormState extends State<ReserveForm> {
               : viewModel.createReservation(context, boatId: widget.boatId);
         } else {
           FlutterToast.showToast(
-            '${getTranslated('required_fields_fill', context)}',
+            context.strings.required_fields_fill,
             type: ToastType.warning,
           );
         }
@@ -228,20 +228,20 @@ class _ReserveFormState extends State<ReserveForm> {
 
   String? _validateRequiredField(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return '${getTranslated('this_field_is_required', context)}';
+      return context.strings.this_field_is_required;
     }
     return null;
   }
 
   String? _validateNumberField(String? value, int? maxValue) {
     if (value == null || value.trim().isEmpty) {
-      return '${getTranslated('this_field_is_required', context)}';
+      return context.strings.this_field_is_required;
     }
     if (int.tryParse(value) == null || int.parse(value) <= 0) {
-      return '${getTranslated('valid_number', context)}';
+      return context.strings.valid_number;
     }
     if (maxValue != null && int.parse(value.trim()) > maxValue) {
-      return '${getTranslated('boat_capacity_is', context)} $maxValue ${getTranslated('passengers', context)}';
+      return '${context.strings.boat_capacity_is} $maxValue ${context.strings.passengers}';
     }
     return null;
   }
@@ -281,7 +281,7 @@ void _showCountryPicker(
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  "${getTranslated('select_location', context)}",
+                  context.strings.select_location,
                   style: TextStyles().getRegularStyle(),
                 ),
                 const SizedBox(height: 16),

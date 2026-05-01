@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import '../../../../data/datasource/remote/dio/dio_client.dart';
 import '../../../../data/datasource/remote/exception/api_error_handler.dart';
 import '../../../../data/models/api_response.dart';
-import '../../../../utils/app_constants.dart';
+import '../../../../core/helpers/utils/app_constants.dart';
 import 'wishlist_repo_interface.dart';
 
 class WishlistRepository implements WishlistRepositoryInterface {

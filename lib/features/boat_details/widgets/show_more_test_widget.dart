@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../localization/language_constrants.dart';
-import '../../../utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 
 
 class ShowMoreTextWidget extends StatefulWidget {
@@ -67,7 +67,7 @@ class _ShowMoreTextWidgetState extends State<ShowMoreTextWidget> {
               });
             },
             child: Text(
-              _isExpanded ? '${getTranslated('show_less', context)}' : '${getTranslated('show_more', context)}',
+              _isExpanded ? context.strings.show_less : context.strings.show_more,
               style: TextStyles().getTitleStyle().copyWith(
                 color: const Color(0xff146AA1),
                 fontWeight: FontWeight.w400,

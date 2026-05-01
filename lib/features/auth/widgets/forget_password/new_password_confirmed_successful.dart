@@ -1,10 +1,9 @@
-import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/material.dart';
-
-import '../../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../../shared/component/button/custom_button.dart';
-import '../../../../utils/custom_themes.dart';
-import '../../../../utils/dimensions.dart';
+import '../../../../core/helpers/utils/custom_themes.dart';
+import '../../../../core/helpers/utils/dimensions.dart';
 import '../../screens/login_screen.dart';
 
 class NewPasswordConfirmedSuccessful extends StatelessWidget {
@@ -39,7 +38,7 @@ class NewPasswordConfirmedSuccessful extends StatelessWidget {
                   height: 8,
                 ),
                 Text(
-                  '${getTranslated('congratulations', context)}',
+                  context.strings.congratulations,
                   style: TextStyles().getRegularStyle()
                       .copyWith(color: ColorResources.primaryColor700),
                 ),
@@ -50,7 +49,7 @@ class NewPasswordConfirmedSuccessful extends StatelessWidget {
                       Dimensions.paddingSizeLarge,
                       0),
                   child: Text(
-                    '${getTranslated('congratulations_successfully', context)}',
+                    context.strings.congratulations_successfully,
                       style: TextStyles().getSupDescriptionStyle().copyWith(),
                       textAlign: TextAlign.center),
                 ),
@@ -60,7 +59,7 @@ class NewPasswordConfirmedSuccessful extends StatelessWidget {
                     onTap: onTap?? ()  {
                       Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const LoginScreen()) , (route) => false);
                     },
-                    title: '${getTranslated('get_started', context)}',
+                    title: context.strings.get_started,
                     textColor: Colors.white,
                     color: ColorResources.primaryColor2700,
                   ),

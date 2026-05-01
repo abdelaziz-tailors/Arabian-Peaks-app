@@ -1,12 +1,12 @@
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/features/company/controller/company_controller.dart';
 import 'package:arabian_peaks_app/shared/component/appbars/custom_app_bar.dart';
 import 'package:arabian_peaks_app/shared/component/inputs/custom_textfield_widget.dart';
-import 'package:arabian_peaks_app/utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
-import '../../../localization/language_constrants.dart';
 
 class RegionsScreen extends StatefulWidget {
   final TextEditingController? controller;
@@ -39,14 +39,14 @@ class _RegionsScreenState extends State<RegionsScreen> {
     return Scaffold(
       appBar: CustomAppBar(
         showIcon: true,
-        title: '${getTranslated('city', context)}',
+        title: context.strings.city,
       ),
       body: Column(
         children: [
           Padding(
             padding: EdgeInsets.all(10),
             child: CustomTextFieldWidget(
-              hintText: "${getTranslated('search_for_region', context)}",
+              hintText: context.strings.search_for_region,
               onChanged: (query) => regionProvider.search(query),
             ),
           ),

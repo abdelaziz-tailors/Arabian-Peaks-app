@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
-import '../../../utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import '../controller/boat_details_controller.dart';
 
 class FeatureGrid extends StatelessWidget {
@@ -17,9 +17,9 @@ class FeatureGrid extends StatelessWidget {
     }
 
     final List<String> features = [
-      "${getTranslated('model', context)}: ${boatDetails.model}",
-      "${getTranslated('capacity', context)}: ${boatDetails.passengersCapacity} ${getTranslated('passenger', context)}",
-      "${getTranslated('shape', context)}: ${boatDetails.boatShape}",
+      "${context.strings.model}: ${boatDetails.model}",
+      "${context.strings.capacity}: ${boatDetails.passengersCapacity} ${context.strings.passenger}",
+      "${context.strings.shape}: ${boatDetails.boatShape}",
     ];
 
     return Padding(

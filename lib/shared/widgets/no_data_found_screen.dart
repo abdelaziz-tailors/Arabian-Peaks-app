@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../utils/custom_themes.dart';
+import '../../core/helpers/utils/custom_themes.dart';
 
 class NoDataFoundScreen extends StatelessWidget {
   const NoDataFoundScreen({super.key, required this.text, required this.desc,  this.icon});

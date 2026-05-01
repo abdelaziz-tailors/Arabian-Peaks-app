@@ -1,10 +1,10 @@
 import 'package:arabian_peaks_app/features/booking/controller/booking_controller.dart';
 import 'package:arabian_peaks_app/features/booking/screens/company_booking_screen.dart';
 import 'package:arabian_peaks_app/features/booking/widgets/bookings_app_bar.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../widgets/all_page_screen.dart';
 
 class BookingScreen extends StatefulWidget {
@@ -58,11 +58,11 @@ class _BookingScreenState extends State<BookingScreen>
                   isScrollable: true,
                   tabAlignment: TabAlignment.start,
                   tabs: [
-                    Tab(text: '${getTranslated("all", context)}'),
-                    Tab(text: '${getTranslated("pending", context)}'),
-                    Tab(text: '${getTranslated("confirmed", context)}'),
-                    Tab(text: '${getTranslated("completed", context)}'),
-                    Tab(text: '${getTranslated("canceled", context)}'),
+                    Tab(text: context.strings.all),
+                    Tab(text: context.strings.pending),
+                    Tab(text: context.strings.confirmed),
+                    Tab(text: context.strings.completed),
+                    Tab(text: context.strings.canceled),
                   ],
                   onTap: (val) {
                     Provider.of<BookingController>(

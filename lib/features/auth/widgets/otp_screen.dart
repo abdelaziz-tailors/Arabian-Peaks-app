@@ -1,12 +1,12 @@
 import 'package:arabian_peaks_app/features/auth/controller/auth_controller.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:pinput/pinput.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 
 
 class OtpScreen extends StatefulWidget {
@@ -82,7 +82,7 @@ class _OtpScreenState extends State<OtpScreen> with TickerProviderStateMixin {
           titleWidget: Center(
               child: Padding(
                 padding: EdgeInsetsDirectional.only(top: 5),
-                child: Text('${getTranslated('verification_code', context)}',
+                child: Text(context.strings.verification_code,
                     style: TextStyles().getSupTitleStyle()),
               )),
           showIcon: true,
@@ -97,12 +97,12 @@ class _OtpScreenState extends State<OtpScreen> with TickerProviderStateMixin {
               children: [
                 const SizedBox(height: 20),
                  Text(
-                  '${getTranslated('hi', context)}',
+                  context.strings.hi,
                   style:TextStyles().getTitleStyle(fontSize: 16),
                 ),
                 const SizedBox(height: 8),
                  Text(
-                  '${getTranslated('enter_verification_code', context)}',
+                  context.strings.enter_verification_code,
                    style:TextStyles().getSupDescriptionStyle(),
                 ),
                 const SizedBox(height: 12),
@@ -169,7 +169,7 @@ class _OtpScreenState extends State<OtpScreen> with TickerProviderStateMixin {
                       ),
                       validator: (pin) {
                         if (pin == null || pin.length < 4) {
-                          return '${getTranslated('enter_4_digits', context)}';
+                          return context.strings.enter_4_digits;
                         }
                         return null;
                       },
@@ -185,7 +185,7 @@ class _OtpScreenState extends State<OtpScreen> with TickerProviderStateMixin {
                     return CustomButton(
                       loadColor: Colors.white,
                       loading: viewModel.isLoading,
-                      title: '${getTranslated('verify', context)}',
+                      title: context.strings.verify,
                         textColor: Colors.white,
                         color: ColorResources.primaryColor600,
                         onTap: (){
@@ -202,7 +202,7 @@ class _OtpScreenState extends State<OtpScreen> with TickerProviderStateMixin {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                      Text(
-                      '${getTranslated('otp_not_received', context)}',
+                      context.strings.otp_not_received,
                       style: TextStyles().getTitleStyle(),
                     ),
                     SizedBox(width: 4,),
@@ -219,7 +219,7 @@ class _OtpScreenState extends State<OtpScreen> with TickerProviderStateMixin {
                             });
                           },
                           child:  Text(
-                            '${getTranslated('resend_code', context)}',
+                            context.strings.resend_code,
                             style:TextStyles().getTitleStyle(fontSize: 16).copyWith(
                               color: ColorResources.primaryColor700
                             ),

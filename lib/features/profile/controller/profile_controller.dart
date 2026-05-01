@@ -5,14 +5,14 @@ import 'package:arabian_peaks_app/features/auth/widgets/forget_password/new_pass
 import 'package:arabian_peaks_app/features/auth/widgets/otp_screen.dart';
 import 'package:arabian_peaks_app/features/profile/domain/domain/profile_repo_interface.dart';
 import 'package:arabian_peaks_app/helpers/api_checker.dart';
-import 'package:arabian_peaks_app/main.dart';
-import 'package:arabian_peaks_app/utils/app_constants.dart';
+import 'package:arabian_peaks_app/app/main.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/app_constants.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../data/models/api_response.dart';
-import '../../../utils/toast_helper.dart';
+import '../../../core/helpers/utils/toast_helper.dart';
 import '../domain/models/about_us_model.dart';
 import '../domain/models/profile_model.dart';
 import '../domain/models/terms_conditions_model.dart';

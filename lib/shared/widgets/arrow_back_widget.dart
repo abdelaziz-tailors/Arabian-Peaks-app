@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../main.dart';
+import '../../app/main.dart';
 
 class ArrowBackWidget extends StatelessWidget {
   final String icon ;

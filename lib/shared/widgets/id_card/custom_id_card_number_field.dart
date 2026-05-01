@@ -1,8 +1,8 @@
 import 'package:arabian_peaks_app/features/auth/controller/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
-import '../../../utils/custom_text.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import '../../../core/helpers/utils/custom_text.dart';
 import '../../component/inputs/ new/ customTextFormField. dart.dart';
 
 class CustomIdCardNumberField extends StatefulWidget {
@@ -39,16 +39,16 @@ class _CustomIdCardNumberFieldState extends State<CustomIdCardNumberField> {
     );
 
     if (value == null || value.isEmpty) {
-      return '${getTranslated('enter_id_number', context)}';
+      return context.strings.enter_id_number;
     }
     final int requiredLength =
         countryController.countryIDLengths[countryController.selectedCode] ??
         14;
     if (value.length != requiredLength) {
-      return '${getTranslated('id_number_exact_digits', context)} $requiredLength';
+      return '${context.strings.id_number_exact_digits} $requiredLength';
     }
     if (!RegExp(r'^\d+$').hasMatch(value)) {
-      return '${getTranslated('id_number_only_numbers', context)}';
+      return context.strings.id_number_only_numbers;
     }
     return null;
   }
@@ -60,13 +60,13 @@ class _CustomIdCardNumberFieldState extends State<CustomIdCardNumberField> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CustomText('${getTranslated('id_number', context)}'),
+          CustomText(context.strings.id_number),
           SizedBox(height: 8),
           CustomTextFormFiled(
             borderColor: Colors.white,
             textInputType: TextInputType.number,
             validator: validateID,
-            hintText: "${getTranslated('enter_passenger_id_number', context)}",
+            hintText: context.strings.enter_passenger_id_number,
             controller: widget.controller,
           ),
         ],

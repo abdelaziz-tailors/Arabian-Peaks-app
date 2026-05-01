@@ -1,11 +1,11 @@
 import 'package:arabian_peaks_app/features/boat_details/controller/boat_details_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/widgets/shimmer/ shimmer_loading. dart.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import '../../reserve/screens/reserve_screen.dart';
 import '../widgets/about_content_widget.dart';
 import '../widgets/page_view_widget.dart';
@@ -126,7 +126,7 @@ class _BoatDetailsScreenState extends State<BoatDetailsScreen> {
                                   ),
                                   SizedBox(height: 8),
                                   Text(
-                                    '${products.reviews?.length ?? 0} ${getTranslated('reviews', context)}',
+                                    '${products.reviews?.length ?? 0} ${context.strings.reviews}',
                                     style: TextStyles()
                                         .getTitleStyle()
                                         .copyWith(
@@ -152,7 +152,7 @@ class _BoatDetailsScreenState extends State<BoatDetailsScreen> {
                               child: Column(
                                 children: [
                                   Text(
-                                    '${getTranslated('about', context)}',
+                                    context.strings.about,
                                     style: TextStyles()
                                         .getTitleStyle(fontSize: 16)
                                         .copyWith(
@@ -184,7 +184,7 @@ class _BoatDetailsScreenState extends State<BoatDetailsScreen> {
                               child: Column(
                                 children: [
                                   Text(
-                                    '${getTranslated('reviews', context)}',
+                                    context.strings.reviews,
                                     style: TextStyles()
                                         .getTitleStyle(fontSize: 16)
                                         .copyWith(
@@ -254,7 +254,7 @@ class _BoatDetailsScreenState extends State<BoatDetailsScreen> {
                           ),
                         );
                       },
-                      title: '${getTranslated('reserve_now', context)}',
+                      title: context.strings.reserve_now,
                       color: ColorResources.primaryColor2700,
                       buttonRadius: 16,
                     ),

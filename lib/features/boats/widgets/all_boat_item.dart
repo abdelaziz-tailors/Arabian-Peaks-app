@@ -1,14 +1,14 @@
-import 'package:arabian_peaks_app/utils/colors.dart';
-import 'package:arabian_peaks_app/utils/images.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/images.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../../localization/language_constrants.dart' show getTranslated;
 import '../../../shared/component/button/custom_button.dart';
-import '../../../utils/custom_themes.dart';
-import '../../../utils/flutter_toast.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
+import '../../../core/helpers/utils/flutter_toast.dart';
 import '../../reserve/screens/reserve_screen.dart';
 import '../../wishlist/controller/wishlist_controller.dart';
 import '../domain/models/all_boat_model.dart';
@@ -144,7 +144,7 @@ class AllBoatItem extends StatelessWidget {
                     Flexible(
                       child: Text(
                         overflow: TextOverflow.ellipsis,
-                        '${allBoat.passengersCapacity ?? ''} ${getTranslated("passenger", context)}',
+                        '${allBoat.passengersCapacity ?? ''} ${context.strings.passenger}',
                         style: TextStyles().getTitleStyle().copyWith(
                           fontWeight: FontWeight.w300,
                         ),
@@ -219,7 +219,7 @@ class AllBoatItem extends StatelessWidget {
                           );
                         },
 
-                        title: '${getTranslated("reserve_now", context)}',
+                        title: context.strings.reserve_now,
                         color: ColorResources.primaryColor2700,
                       ),
                     ),

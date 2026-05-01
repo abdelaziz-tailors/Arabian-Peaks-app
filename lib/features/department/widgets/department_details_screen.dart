@@ -1,5 +1,5 @@
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/features/employees/controller/employees_controller.dart';
-import 'package:arabian_peaks_app/localization/language_constrants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
@@ -8,8 +8,8 @@ import 'package:arabian_peaks_app/features/department/controller/department_cont
 import 'package:arabian_peaks_app/features/department/widgets/update_department_screen.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import '../../employees/widgets/add_new_employee.dart';
 import '../../employees/widgets/employee_card_widget.dart';
 import '../domain/models/get_departments_model.dart';
@@ -49,7 +49,7 @@ class _DepartmentDetailsScreenState extends State<DepartmentDetailsScreen> {
             },
             child: SvgPicture.asset('assets/svg/EditIcon.svg',height: 30,width: 30,)),
         titleWidget: Text(
-          "${getTranslated('department_details', context)}",
+          context.strings.department_details,
           style: TextStyles().getRegularStyle(),
         ),
       ),
@@ -108,7 +108,7 @@ class _DepartmentDetailsScreenState extends State<DepartmentDetailsScreen> {
                     padding: const EdgeInsets.all(12.0),
                     child: Row(
                       children: [
-                        Text('${getTranslated('employees', context)}',
+                        Text(context.strings.employees,
                           style: TextStyles().getSupTitleStyle(fontSize: 16),
                         ),
                         const Spacer(),

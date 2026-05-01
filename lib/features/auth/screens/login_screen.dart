@@ -1,17 +1,17 @@
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/features/auth/controller/auth_controller.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../helpers/velidate_check.dart';
-import '../../../localization/language_constrants.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../../../shared/component/button/custom_button.dart';
 import '../../../shared/component/custom_text.dart';
 import '../../../shared/component/inputs/custom_text_form_field_password.dart';
 import '../../../shared/component/inputs/custom_textfield_widget.dart';
 import '../../../shared/component/dialog/log_out_confirmation_dialog_widget.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 import '../widgets/forget_password/forget_password_screen.dart';
 import '../widgets/sinup/signup_screen.dart';
 
@@ -64,7 +64,7 @@ class _LoginScreenState extends State<LoginScreen> {
         },
         child: Scaffold(
           appBar: CustomAppBar(
-            title: '${getTranslated("login", context)}',
+            title: context.strings.login,
             showIcon: true,
             isCenterTitle: true,
             onBackPress: () {
@@ -87,20 +87,20 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     SizedBox(height: 24),
                     Text(
-                      '${getTranslated('hi_welcome_back', context)}',
+                      context.strings.hi_welcome_back,
                       style: TextStyles().getRegularStyle(),
                     ),
                     SizedBox(height: 8),
                     Text(
-                      '${getTranslated('We_ve_been_missed', context)}',
+                      context.strings.we_ve_been_missed,
                       style: TextStyles().getSupDescriptionStyle(),
                     ),
                     SizedBox(height: 24),
-                    CustomText('${getTranslated('email_address', context)}'),
+                    CustomText(context.strings.email_address),
                     SizedBox(height: 8),
                     CustomTextFieldWidget(
-                      hintText: getTranslated('email_address', context),
-                      labelText: getTranslated('email_address', context),
+                      hintText: context.strings.email_address,
+                      labelText: context.strings.email_address,
                       focusNode: _emailNode,
                       nextFocus: _passNode,
                       isRequiredFill: true,
@@ -111,10 +111,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       validator: (value) => ValidateCheck.validateEmail(value),
                     ),
                     SizedBox(height: 12),
-                    CustomText('${getTranslated('password', context)}'),
+                    CustomText(context.strings.password),
                     SizedBox(height: 8),
                     CustomTextFormFiledPassword(
-                      hintText: getTranslated('enter_password', context),
+                      hintText: context.strings.enter_password,
                       controller: _passwordController,
                       validator:
                           (value) => ValidateCheck.validatePassword(value),
@@ -134,7 +134,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             );
                           },
                           child: Text(
-                            '${getTranslated('forget_password', context)}',
+                            context.strings.forget_password,
                             style: TextStyles()
                                 .getTitleStyle(fontSize: 16)
                                 .copyWith(
@@ -149,7 +149,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       loading: context.watch<AuthController>().isLoginLoading,
                       loadColor: Colors.white,
                       buttonRadius: 16,
-                      title: '${getTranslated('sign_in', context)}',
+                      title: context.strings.sign_in,
                       textColor: Colors.white,
                       color: ColorResources.primaryColor2700,
                       onTap: () {
@@ -168,7 +168,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          '${getTranslated("don't_have_an_account", context)}',
+                          context.strings.do_not_have_an_account,
                           style: TextStyles().getSupTitleStyle(fontSize: 16),
                         ),
                         SizedBox(width: 4),
@@ -182,7 +182,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             );
                           },
                           child: Text(
-                            '${getTranslated('sign_up', context)}',
+                            context.strings.sign_up,
                             style: TextStyles()
                                 .getTitleStyle(fontSize: 16)
                                 .copyWith(

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../localization/language_constrants.dart';
-import '../../../utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 
 class DepartmentNotFound  extends StatelessWidget {
   final String title ;
@@ -27,7 +27,7 @@ class DepartmentNotFound  extends StatelessWidget {
         ),
         Center(
           child: Text(
-            '${getTranslated('empty_list_message', context)}',
+            context.strings.empty_list_message,
             style: TextStyles().getSupDescriptionStyle(),
           ),
         ),

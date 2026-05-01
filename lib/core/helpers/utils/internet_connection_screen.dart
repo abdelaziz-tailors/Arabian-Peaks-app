@@ -1,7 +1,7 @@
-import 'package:arabian_peaks_app/localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/shared/component/button/custom_button.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
-import 'package:arabian_peaks_app/utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -51,7 +51,7 @@ class InternetConnectionScreen extends StatelessWidget {
             SizedBox(height: 24),
             Center(
               child: Text(
-                '${getTranslated('no_internet_connection', context)}',
+                context.strings.no_internet_connection,
                 style: TextStyles().getTitleStyle(fontSize: 16).colorWhite(),
               ),
             ),
@@ -59,7 +59,7 @@ class InternetConnectionScreen extends StatelessWidget {
             Center(
               child: Text(
                 textAlign: TextAlign.center,
-                '${getTranslated('please_make_sure_your_internet_service_is_available_and_try_again', context)}',
+                context.strings.please_make_sure_your_internet_service_is_available_and_try_again,
                 style: TextStyles().getSupTitleStyle(fontSize: 16).colorWhite(),
               ),
             ),
@@ -88,7 +88,7 @@ class InternetConnectionScreen extends StatelessWidget {
                     }
                   }
                 },
-                title: '${getTranslated('try_again', context)}',
+                title: context.strings.try_again,
                 textColor: Colors.white,
                 color: ColorResources.primaryColor,
               ),

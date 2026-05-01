@@ -1,12 +1,12 @@
 import 'package:arabian_peaks_app/features/booking/widgets/booking_item.dart';
 import 'package:arabian_peaks_app/shared/component/button/custom_button.dart';
 import 'package:arabian_peaks_app/shared/component/inputs/%20new/%20customTextFormField.%20dart.dart';
-import 'package:arabian_peaks_app/utils/colors.dart';
-import 'package:arabian_peaks_app/utils/custom_themes.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
-import '../../../localization/language_constrants.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../shared/component/appbars/custom_app_bar.dart';
 import '../controller/booking_controller.dart';
 import '../domain/models/booking_reservation_details_model.dart';
@@ -32,7 +32,7 @@ class _RatingBoatScreenState extends State<RatingBoatScreen> {
     return Scaffold(
       appBar: CustomAppBar(
         showIcon: true,
-        title: "${getTranslated('rate_boat', context)}",
+        title: context.strings.rate_boat,
       ),
       body: Consumer<BookingController>(
         builder: (context, viewModel, child) {
@@ -63,7 +63,7 @@ class _RatingBoatScreenState extends State<RatingBoatScreen> {
                     child: Center(child: Divider(color: Colors.grey.shade300)),
                   ),
                   Text(
-                    '${getTranslated('trip_feedback', context)}',
+                    context.strings.trip_feedback,
                     style: TextStyles().getSupTitleStyle(fontSize: 16),
                   ),
                   const SizedBox(height: 12),
@@ -94,7 +94,7 @@ class _RatingBoatScreenState extends State<RatingBoatScreen> {
                     child: CustomTextFormFiled(
                       controller: viewModel.reviewController,
                       borderColor: Colors.transparent,
-                      hintText: '${getTranslated('write_comment', context)}',
+                      hintText: context.strings.write_comment,
                       maxLines: 6,
                     ),
                   ),
@@ -109,7 +109,7 @@ class _RatingBoatScreenState extends State<RatingBoatScreen> {
                               Navigator.pop(context);
                             },
                             textColor: ColorResources.primaryColor2700,
-                            title: '${getTranslated('cancel', context)}',
+                            title: context.strings.cancel,
                             color: Colors.white,
                           ),
                         ),
@@ -130,7 +130,7 @@ class _RatingBoatScreenState extends State<RatingBoatScreen> {
                             },
                             textColor: Colors.white,
                             color: ColorResources.primaryColor2700,
-                            title: '${getTranslated('submit', context)}',
+                            title: context.strings.submit,
                           ),
                         ),
                       ],

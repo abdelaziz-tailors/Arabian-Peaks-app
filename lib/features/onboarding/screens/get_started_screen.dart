@@ -1,14 +1,14 @@
 
 import 'package:arabian_peaks_app/features/auth/screens/login_screen.dart';
 import 'package:arabian_peaks_app/features/auth/widgets/sinup/signup_screen.dart';
-import 'package:arabian_peaks_app/utils/images.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/images.dart';
 import 'package:flutter/material.dart';
 
-import '../../../localization/language_constrants.dart';
-import '../../../main.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
+import '../../../app/main.dart';
 import '../../../shared/component/button/custom_button.dart';
-import '../../../utils/colors.dart';
-import '../../../utils/custom_themes.dart';
+import '../../../core/helpers/utils/colors.dart';
+import '../../../core/helpers/utils/custom_themes.dart';
 
 class GetStartedScreen extends StatelessWidget {
   const GetStartedScreen({super.key});
@@ -40,7 +40,7 @@ class GetStartedScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Text(
-                  '${getTranslated('luxury_sea_adventure', context)}',
+                  context.strings.luxury_sea_adventure,
                   style: TextStyles().getRegularStyle(fontSize: 23).copyWith(
                     color: Colors.white,
                     letterSpacing: 0,
@@ -49,7 +49,7 @@ class GetStartedScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '${getTranslated('any_boat_any_trip', context)}',
+                  context.strings.any_boat_any_trip,
                   style: TextStyles().getTitleStyle(fontSize: 16).copyWith(
                       color: Colors.white
                   ),
@@ -60,7 +60,7 @@ class GetStartedScreen extends StatelessWidget {
                   onTap: (){
                     Navigator.of(Get.context!).push(MaterialPageRoute(builder: (BuildContext context) =>  SignUpScreen()));
                   },
-                  title: '${getTranslated('get_stated', context)}',
+                  title: context.strings.get_stated,
                   textColor: Colors.white,
                   color: ColorResources.primaryColor,
                 ),
@@ -72,7 +72,7 @@ class GetStartedScreen extends StatelessWidget {
                   },
                   child: Center(
                       child: Text(
-                          '${getTranslated('login', context)}',
+                          context.strings.login,
                         style: TextStyles().getRegularStyle().copyWith(
                           color: ColorResources.primaryColor
                         ),

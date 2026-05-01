@@ -139,25 +139,14 @@ class MockDioClient extends _i1.Mock implements _i7.DioClient {
       );
 
   @override
-  set countryCode(String? _countryCode) => super.noSuchMethod(
-        Invocation.setter(
-          #countryCode,
-          _countryCode,
-        ),
-        returnValueForMissingStub: null,
-      );
-
-  @override
   void updateHeader(
     String? token,
-    String? countryCode,
   ) =>
       super.noSuchMethod(
         Invocation.method(
           #updateHeader,
           [
             token,
-            countryCode,
           ],
         ),
         returnValueForMissingStub: null,

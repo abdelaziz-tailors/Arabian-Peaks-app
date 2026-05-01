@@ -28,7 +28,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 
-import '../utils/app_constants.dart';
+import '../core/helpers/utils/app_constants.dart';
 
 class AppLocalization {
   AppLocalization(this.locale);

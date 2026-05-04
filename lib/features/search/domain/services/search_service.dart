@@ -1,6 +1,6 @@
 import 'search_service_interface.dart';
 import '../domain/search_repo_interface.dart';
-import '../../../../data/models/api_response.dart';
+import '../../../../core/data/models/api_response.dart';
 
 class SearchService implements SearchServiceInterface {
    SearchRepositoryInterface repository;

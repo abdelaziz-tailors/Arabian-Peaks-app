@@ -27,7 +27,7 @@ if [ ! -f "$LOCALIZATION_CONTROLLER" ]; then
   cat <<EOT > "$LOCALIZATION_CONTROLLER"
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../data/datasource/remote/dio/dio_client.dart';
+import '../../core/data/datasource/remote/dio/dio_client.dart';
 import '../../core/helpers/utils/app_constants.dart';
 
 class LocalizationController extends ChangeNotifier {

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Path to the Dart file where you want to add the theme code (e.g., themes/light_theme.dart)
-THEME_FILE="lib/themes/light_theme.dart"
+THEME_FILE="lib/core/themes/light_theme.dart"
 
 # The light theme code to add
 LIGHT_THEME_CODE="

@@ -7,8 +7,8 @@ import 'package:shimmer/shimmer.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../shared/component/appbars/custom_app_bar.dart';
-import '../../../shared/widgets/no_data_found_screen.dart';
+import '../../../core/shared/component/appbars/custom_app_bar.dart';
+import '../../../core/shared/widgets/no_data_found_screen.dart';
 import '../../boat_details/screens/boat_details_screen.dart';
 import '../../reserve/screens/reserve_screen.dart';
 

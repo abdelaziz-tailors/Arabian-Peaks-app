@@ -2,7 +2,7 @@ import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/app/main.dart';
-import 'package:arabian_peaks_app/shared/component/button/custom_button.dart';
+import 'package:arabian_peaks_app/core/shared/component/button/custom_button.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
@@ -44,19 +44,16 @@ class BookingItem extends StatefulWidget {
 class _BookingItemState extends State<BookingItem> {
   String formatCustomDateRange(String isoDate) {
     try {
-      // تحويل النص إلى كائن DateTime مع التعامل مع التوقيت العالمي
       DateTime dateTime = DateTime.parse(isoDate).toLocal();
 
-      // تنسيق التاريخ بالشكل المطلوب (01 Dec 2024)
       String formattedDate = DateFormat(
         "dd-MM-yyyy",
         prefs?.getString('lang'),
       ).format(dateTime);
 
-      // إرجاع النتيجة بالشكل المطلوب
       return formattedDate;
     } catch (e) {
-      return "Invalid Date Format"; // في حالة حدوث خطأ
+      return "Invalid Date Format";
     }
   }
 
@@ -104,7 +101,6 @@ class _BookingItemState extends State<BookingItem> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadiusDirectional.circular(20),
-
                 border: Border.all(
                   color: Colors.white,
                   style: BorderStyle.none,
@@ -143,46 +139,49 @@ class _BookingItemState extends State<BookingItem> {
                     ),
                     Row(
                       children: [
-                        CachedNetworkImage(
-                          imageUrl: widget.image, // رابط افتراضي
-                          imageBuilder:
-                              (context, imageProvider) => Container(
-                                width: 110,
-                                height: 125,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(16),
-                                  image: DecorationImage(
-                                    image: imageProvider,
-                                    fit: BoxFit.cover,
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: CachedNetworkImage(
+                            imageUrl: widget.image,
+                            imageBuilder:
+                                (context, imageProvider) => Container(
+                                  width: 110,
+                                  height: 125,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(16),
+                                    image: DecorationImage(
+                                      image: imageProvider,
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
                                 ),
-                              ),
-                          placeholder:
-                              (context, url) => Shimmer.fromColors(
-                                baseColor: Colors.grey[300]!,
-                                highlightColor: Colors.grey[100]!,
-                                child: Container(
+                            placeholder:
+                                (context, url) => Shimmer.fromColors(
+                                  baseColor: Colors.grey[300]!,
+                                  highlightColor: Colors.grey[100]!,
+                                  child: Container(
+                                    width: 100,
+                                    height: 100,
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey,
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                  ),
+                                ),
+                            errorWidget:
+                                (context, url, error) => Container(
                                   width: 100,
                                   height: 100,
                                   decoration: BoxDecoration(
-                                    color: Colors.grey,
+                                    color: Colors.grey.shade300,
                                     borderRadius: BorderRadius.circular(16),
                                   ),
-                                ),
-                              ),
-                          errorWidget:
-                              (context, url, error) => Container(
-                                width: 100,
-                                height: 100,
-                                decoration: BoxDecoration(
-                                  color: Colors.grey.shade300,
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                child: const Icon(
-                                  Icons.error,
-                                  color: Colors.red,
-                                ),
-                              ), // في حالة فشل التحميل
+                                  child: Image.network(
+                                    'https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png',
+                                    fit: BoxFit.fill,
+                                  ),
+                                ), // في حالة فشل التحميل
+                          ),
                         ),
                         SizedBox(width: 8),
                         Column(
@@ -494,7 +493,7 @@ class _CompanyBookingItemState extends State<CompanyBookingItem> {
                     Row(
                       children: [
                         CachedNetworkImage(
-                          imageUrl: widget.image, // رابط افتراضي
+                          imageUrl: widget.image,
                           imageBuilder:
                               (context, imageProvider) => Container(
                                 width: 110,

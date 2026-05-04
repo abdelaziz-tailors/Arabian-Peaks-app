@@ -3,7 +3,7 @@ import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../shared/component/appbars/custom_app_bar.dart';
+import '../../../core/shared/component/appbars/custom_app_bar.dart';
 import '../widgets/all_page_screen.dart';
 
 class CompanyBookingScreen extends StatefulWidget {

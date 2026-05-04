@@ -1,5 +1,5 @@
 import "dart:io";
-import "package:arabian_peaks_app/app_loader.dart";
+import "package:arabian_peaks_app/app/app_loader.dart";
 import "package:arabian_peaks_app/core/helpers/localization/gen_l10n/app_localizations.dart";
 import "package:arabian_peaks_app/core/helpers/localization/l10n.dart";
 import "package:arabian_peaks_app/core/helpers/localization/locale_cubit.dart";
@@ -17,8 +17,8 @@ import "package:arabian_peaks_app/features/notification/controller/notification_
 import "package:arabian_peaks_app/features/passenger/controller/passenger_controller.dart";
 import "package:arabian_peaks_app/features/profile/controller/profile_controller.dart";
 import "package:arabian_peaks_app/features/reserve/controller/reserve_controller.dart";
-import "package:arabian_peaks_app/helpers/connectivity_service.dart";
-import "package:arabian_peaks_app/shared/widgets/time_picker/date_time_provider.dart";
+import "package:arabian_peaks_app/core/helpers/connectivity_service.dart";
+import "package:arabian_peaks_app/core/shared/widgets/time_picker/date_time_provider.dart";
 import "package:firebase_core/firebase_core.dart";
 import "package:firebase_messaging/firebase_messaging.dart";
 import "package:firebase_remote_config/firebase_remote_config.dart";
@@ -32,13 +32,13 @@ import "package:package_info_plus/package_info_plus.dart";
 import "package:permission_handler/permission_handler.dart";
 import "package:provider/provider.dart";
 import "package:shared_preferences/shared_preferences.dart";
-import "../di_container.dart" as di;
+import "../core/di_container.dart" as di;
 import "../features/company/domain/models/region_model.dart";
 import "../features/search/controller/search_controller.dart";
 import "../features/wishlist/controller/wishlist_controller.dart";
-import "../notification/my_notification.dart";
-import "../themes/controllers/theme_controller.dart";
-import "../themes/light_theme.dart";
+import "../core/notification/my_notification.dart";
+import "../core/themes/controllers/theme_controller.dart";
+import "../core/themes/light_theme.dart";
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =

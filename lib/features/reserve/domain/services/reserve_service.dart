@@ -1,6 +1,6 @@
 import '../repo/reserve_repo_interface.dart';
 import 'reserve_service_interface.dart';
-import '../../../../data/models/api_response.dart';
+import '../../../../core/data/models/api_response.dart';
 
 class ReserveService implements ReserveServiceInterface {
   final ReserveRepositoryInterface repository;

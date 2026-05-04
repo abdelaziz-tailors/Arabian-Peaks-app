@@ -35,7 +35,7 @@ class Employees {
   String? image;
   String? roleAtDepartment;
   String? registerOtp;
-  int? isActive;
+  String? isActive;
   String? createdAt;
   String? updatedAt;
   bool? isVerified;

@@ -1,3 +1,4 @@
+import 'package:arabian_peaks_app/core/data/datasource/remote/dio/dio_client.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
@@ -5,7 +6,6 @@ import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:arabian_peaks_app/features/auth/domain/domain/auth_repo.dart';
-import 'package:arabian_peaks_app/data/datasource/remote/dio/dio_client.dart';
 import 'auth_repo_test.mocks.dart'; // Import generated mocks
 
 @GenerateMocks([DioClient, SharedPreferences, FirebaseMessaging])

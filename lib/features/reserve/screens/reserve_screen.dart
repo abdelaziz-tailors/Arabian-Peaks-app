@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../shared/component/appbars/custom_app_bar.dart';
+import '../../../core/shared/component/appbars/custom_app_bar.dart';
 import '../widgets/reserve_form.dart';
 
 class ReserveScreen extends StatelessWidget {

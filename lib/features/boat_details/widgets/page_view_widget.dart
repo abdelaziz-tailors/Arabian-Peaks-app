@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:arabian_peaks_app/features/wishlist/controller/wishlist_controller.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -5,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../shared/widgets/arrow_back_widget.dart';
+import '../../../core/shared/widgets/arrow_back_widget.dart';
 import '../../../core/helpers/utils/custom_themes.dart';
 import '../../../core/helpers/utils/images.dart';
 import '../domain/models/get_boat_details_model.dart';
@@ -127,9 +129,11 @@ class _PageViewWidgetState extends State<PageViewWidget> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _buildIconButton('assets/svg/arrow_left.svg', () {
-          Navigator.pop(context);
-        }, Colors.black),
+        Transform.rotate(angle: context.isArabic ? pi : 0,
+          child: _buildIconButton('assets/svg/arrow_left.svg', () {
+            Navigator.pop(context);
+          }, Colors.black),
+        ),
         Text(
           context.strings.details,
           style: TextStyles().getTitleStyle().colorWhite(),

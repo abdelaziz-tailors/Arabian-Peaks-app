@@ -9,7 +9,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../../../shared/component/button/custom_button.dart';
+import '../../../core/shared/component/button/custom_button.dart';
 import '../../../core/helpers/utils/custom_themes.dart';
 import '../../boat_details/screens/boat_details_screen.dart';
 import '../../reserve/screens/reserve_screen.dart';

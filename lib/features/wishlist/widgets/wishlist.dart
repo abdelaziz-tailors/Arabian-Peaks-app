@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../shared/component/button/custom_button.dart';
+import '../../../core/shared/component/button/custom_button.dart';
 import '../domain/models/wishlist_model.dart';
 
 class Wishlist extends StatefulWidget {
@@ -154,7 +154,10 @@ class _WishlistState extends State<Wishlist> {
                   child: CachedNetworkImage(
                     fit: BoxFit.cover,
                     imageUrl: widget.image,
-                    errorWidget: (context, url, error) => Icon(Icons.error),
+                    errorWidget: (context, url, error) => Image.network(
+                      'https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png',
+                      fit: BoxFit.fill,
+                    ),
                   ),
                 ),
               ),

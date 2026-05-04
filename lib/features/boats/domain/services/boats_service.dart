@@ -1,6 +1,6 @@
 import 'boats_service_interface.dart';
 import '../domain/boats_repo_interface.dart';
-import '../../../../data/models/api_response.dart';
+import '../../../../core/data/models/api_response.dart';
 
 class BoatsService implements BoatsServiceInterface {
    BoatsRepositoryInterface boatsRepositoryInterface;

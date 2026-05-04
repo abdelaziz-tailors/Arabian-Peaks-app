@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../app/main.dart';
-import '../../../shared/component/button/custom_button.dart';
+import '../../../core/shared/component/button/custom_button.dart';
 import '../../../core/helpers/utils/colors.dart';
 import '../../../core/helpers/utils/custom_themes.dart';
 

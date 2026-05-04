@@ -1,5 +1,5 @@
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import 'package:arabian_peaks_app/shared/component/button/custom_button.dart';
+import 'package:arabian_peaks_app/core/shared/component/button/custom_button.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:flutter/material.dart';

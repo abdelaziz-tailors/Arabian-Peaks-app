@@ -6,3 +6,7 @@ extension MediaQueryValues on BuildContext {
   String get language => Localizations.localeOf(this).languageCode;
   bool get isArabic => language == 'ar';
 }
+
+extension StringExtension on String? {
+  bool isNullOrEmpty() => this == null || this == "";
+}

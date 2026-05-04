@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_svg/svg.dart';
 
-import '../../../shared/widgets/arrow_back_widget.dart';
+import '../../../core/shared/widgets/arrow_back_widget.dart';
 
 class CustomProfileOption extends StatelessWidget {
   const CustomProfileOption(

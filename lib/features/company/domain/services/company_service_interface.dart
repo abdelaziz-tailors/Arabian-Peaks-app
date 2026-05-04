@@ -1,4 +1,4 @@
-import '../../../../data/models/api_response.dart';
+import '../../../../core/data/models/api_response.dart';
 import '../models/region_model.dart';
 
 abstract class CompanyServiceInterface {

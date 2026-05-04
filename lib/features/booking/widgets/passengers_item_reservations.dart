@@ -1,6 +1,6 @@
 import 'package:arabian_peaks_app/features/booking/domain/models/booking_reservation_details_model.dart';
 import 'package:arabian_peaks_app/features/passenger/widgets/update_passenger.dart';
-import 'package:arabian_peaks_app/shared/widgets/id_card/id_card_passenger.dart';
+import 'package:arabian_peaks_app/core/shared/widgets/id_card/id_card_passenger.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import '../../../core/helpers/utils/colors.dart';

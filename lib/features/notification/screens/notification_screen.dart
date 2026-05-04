@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../shared/component/appbars/custom_app_bar.dart';
-import '../../../shared/widgets/animated_list_view_widget.dart';
+import '../../../core/shared/component/appbars/custom_app_bar.dart';
+import '../../../core/shared/widgets/animated_list_view_widget.dart';
 import '../../../core/helpers/utils/custom_themes.dart';
 import 'package:intl/intl.dart';
 class NotificationScreen extends StatefulWidget {

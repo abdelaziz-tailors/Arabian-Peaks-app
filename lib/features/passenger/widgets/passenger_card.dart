@@ -2,8 +2,8 @@ import 'package:arabian_peaks_app/features/passenger/widgets/passengers_itam.dar
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../shared/component/button/custom_button.dart';
-import '../../../shared/widgets/no_data_found_screen.dart';
+import '../../../core/shared/component/button/custom_button.dart';
+import '../../../core/shared/widgets/no_data_found_screen.dart';
 import '../../../core/helpers/utils/colors.dart';
 import '../../../core/helpers/utils/custom_themes.dart';
 import '../controller/passenger_controller.dart';

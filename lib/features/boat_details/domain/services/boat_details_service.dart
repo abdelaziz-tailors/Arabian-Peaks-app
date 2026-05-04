@@ -1,4 +1,4 @@
-import '../../../../data/models/api_response.dart';
+import '../../../../core/data/models/api_response.dart';
 import '../domain/boat_details_repo_interface.dart';
 import 'boat_details_service_interface.dart';
 

@@ -1,6 +1,6 @@
 import 'package:arabian_peaks_app/features/company/screens/regions_screen.dart';
 import 'package:arabian_peaks_app/features/search/controller/search_controller.dart';
-import 'package:arabian_peaks_app/shared/component/inputs/custom_textfield_widget.dart';
+import 'package:arabian_peaks_app/core/shared/component/inputs/custom_textfield_widget.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/images.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -8,9 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../shared/component/appbars/custom_app_bar.dart';
-import '../../../shared/component/button/custom_button.dart';
-import '../../../shared/widgets/no_data_found_screen.dart'
+import '../../../core/shared/component/appbars/custom_app_bar.dart';
+import '../../../core/shared/component/button/custom_button.dart';
+import '../../../core/shared/widgets/no_data_found_screen.dart'
     show NoDataFoundScreen;
 import '../../../core/helpers/utils/custom_themes.dart';
 import '../../boats/domain/models/all_boat_model.dart';
@@ -384,7 +384,11 @@ class _BoatItemState extends State<BoatItem> {
                     widget.boat.photos!.isNotEmpty
                         ? widget.boat.photos!.first
                         : 'assets/images/placeholder.webp',
-                errorWidget: (context, url, error) => Icon(Icons.error),
+                errorWidget:
+                    (context, url, error) => Image.network(
+                      'https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png',
+                      fit: BoxFit.fill,
+                    ),
                 height: 120,
                 width: 120,
                 fit: BoxFit.cover,

@@ -1,5 +1,5 @@
 
-import '../../../../data/models/api_response.dart';
+import '../../../../core/data/models/api_response.dart';
 import '../domain/auth_repo_interface.dart';
 import 'auth_service_interface.dart';
 

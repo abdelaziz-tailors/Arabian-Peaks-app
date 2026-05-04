@@ -1,7 +1,7 @@
 import 'package:arabian_peaks_app/features/passenger/widgets/update_passenger.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../../shared/widgets/id_card/id_card_passenger.dart';
+import '../../../core/shared/widgets/id_card/id_card_passenger.dart';
 import '../../../core/helpers/utils/colors.dart';
 import '../../../core/helpers/utils/custom_themes.dart';
 import '../../../core/helpers/utils/images.dart';

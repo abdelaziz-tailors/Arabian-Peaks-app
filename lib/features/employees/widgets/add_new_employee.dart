@@ -1,16 +1,16 @@
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/features/employees/controller/employees_controller.dart';
-import 'package:arabian_peaks_app/shared/component/inputs/custom_textfield_widget.dart';
+import 'package:arabian_peaks_app/core/shared/component/inputs/custom_textfield_widget.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../helpers/validator.dart';
-import '../../../shared/component/appbars/custom_app_bar.dart';
-import '../../../shared/component/button/custom_button.dart';
-import '../../../shared/component/custom_text.dart';
-import '../../../shared/component/inputs/ new/ customTextFormField. dart.dart';
-import '../../../shared/widgets/id_phone_validation_screen.dart';
+import '../../../core/helpers/validator.dart';
+import '../../../core/shared/component/appbars/custom_app_bar.dart';
+import '../../../core/shared/component/button/custom_button.dart';
+import '../../../core/shared/component/custom_text.dart';
+import '../../../core/shared/component/inputs/ new/ customTextFormField. dart.dart';
+import '../../../core/shared/widgets/id_phone_validation_screen.dart';
 import '../../../core/helpers/utils/colors.dart';
 import 'employees_pick_image.dart';
 

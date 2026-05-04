@@ -3,7 +3,7 @@ import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../shared/component/button/custom_button.dart';
+import '../../../core/shared/component/button/custom_button.dart';
 import '../../../core/helpers/utils/custom_themes.dart';
 import 'get_started_screen.dart';
 

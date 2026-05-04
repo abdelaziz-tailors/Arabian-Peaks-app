@@ -5,8 +5,8 @@ import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../shared/component/appbars/custom_app_bar.dart';
-import '../../../shared/component/button/custom_button.dart';
+import '../../../core/shared/component/appbars/custom_app_bar.dart';
+import '../../../core/shared/component/button/custom_button.dart';
 
 class EmployeesScreen extends StatelessWidget {
   const EmployeesScreen({super.key});

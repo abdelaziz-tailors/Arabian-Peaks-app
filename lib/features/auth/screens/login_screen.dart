@@ -4,13 +4,13 @@ import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../helpers/velidate_check.dart';
-import '../../../shared/component/appbars/custom_app_bar.dart';
-import '../../../shared/component/button/custom_button.dart';
-import '../../../shared/component/custom_text.dart';
-import '../../../shared/component/inputs/custom_text_form_field_password.dart';
-import '../../../shared/component/inputs/custom_textfield_widget.dart';
-import '../../../shared/component/dialog/log_out_confirmation_dialog_widget.dart';
+import '../../../core/helpers/velidate_check.dart';
+import '../../../core/shared/component/appbars/custom_app_bar.dart';
+import '../../../core/shared/component/button/custom_button.dart';
+import '../../../core/shared/component/custom_text.dart';
+import '../../../core/shared/component/inputs/custom_text_form_field_password.dart';
+import '../../../core/shared/component/inputs/custom_textfield_widget.dart';
+import '../../../core/shared/component/dialog/log_out_confirmation_dialog_widget.dart';
 import '../../../core/helpers/utils/custom_themes.dart';
 import '../widgets/forget_password/forget_password_screen.dart';
 import '../widgets/sinup/signup_screen.dart';
@@ -116,8 +116,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     CustomTextFormFiledPassword(
                       hintText: context.strings.enter_password,
                       controller: _passwordController,
-                      validator:
-                          (value) => ValidateCheck.validatePassword(value),
                     ),
                     SizedBox(height: 16),
                     Row(

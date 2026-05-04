@@ -5,9 +5,9 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _i9;
 
-import 'package:arabian_peaks_app/data/datasource/remote/dio/dio_client.dart'
+import 'package:arabian_peaks_app/core/data/datasource/remote/dio/dio_client.dart'
     as _i7;
-import 'package:arabian_peaks_app/data/datasource/remote/dio/logging_interceptor.dart'
+import 'package:arabian_peaks_app/core/data/datasource/remote/dio/logging_interceptor.dart'
     as _i2;
 import 'package:dio/dio.dart' as _i4;
 import 'package:firebase_core/firebase_core.dart' as _i5;
@@ -34,55 +34,30 @@ import 'package:shared_preferences/shared_preferences.dart' as _i3;
 
 class _FakeLoggingInterceptor_0 extends _i1.SmartFake
     implements _i2.LoggingInterceptor {
-  _FakeLoggingInterceptor_0(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeLoggingInterceptor_0(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 class _FakeSharedPreferences_1 extends _i1.SmartFake
     implements _i3.SharedPreferences {
-  _FakeSharedPreferences_1(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeSharedPreferences_1(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 class _FakeResponse_2<T> extends _i1.SmartFake implements _i4.Response<T> {
-  _FakeResponse_2(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeResponse_2(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 class _FakeFirebaseApp_3 extends _i1.SmartFake implements _i5.FirebaseApp {
-  _FakeFirebaseApp_3(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeFirebaseApp_3(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 class _FakeNotificationSettings_4 extends _i1.SmartFake
     implements _i6.NotificationSettings {
-  _FakeNotificationSettings_4(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeNotificationSettings_4(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 /// A class which mocks [DioClient].
@@ -94,63 +69,55 @@ class MockDioClient extends _i1.Mock implements _i7.DioClient {
   }
 
   @override
-  String get baseUrl => (super.noSuchMethod(
-        Invocation.getter(#baseUrl),
-        returnValue: _i8.dummyValue<String>(
-          this,
-          Invocation.getter(#baseUrl),
-        ),
-      ) as String);
+  String get baseUrl =>
+      (super.noSuchMethod(
+            Invocation.getter(#baseUrl),
+            returnValue: _i8.dummyValue<String>(
+              this,
+              Invocation.getter(#baseUrl),
+            ),
+          )
+          as String);
 
   @override
-  _i2.LoggingInterceptor get loggingInterceptor => (super.noSuchMethod(
-        Invocation.getter(#loggingInterceptor),
-        returnValue: _FakeLoggingInterceptor_0(
-          this,
-          Invocation.getter(#loggingInterceptor),
-        ),
-      ) as _i2.LoggingInterceptor);
+  _i2.LoggingInterceptor get loggingInterceptor =>
+      (super.noSuchMethod(
+            Invocation.getter(#loggingInterceptor),
+            returnValue: _FakeLoggingInterceptor_0(
+              this,
+              Invocation.getter(#loggingInterceptor),
+            ),
+          )
+          as _i2.LoggingInterceptor);
 
   @override
-  _i3.SharedPreferences get sharedPreferences => (super.noSuchMethod(
-        Invocation.getter(#sharedPreferences),
-        returnValue: _FakeSharedPreferences_1(
-          this,
-          Invocation.getter(#sharedPreferences),
-        ),
-      ) as _i3.SharedPreferences);
+  _i3.SharedPreferences get sharedPreferences =>
+      (super.noSuchMethod(
+            Invocation.getter(#sharedPreferences),
+            returnValue: _FakeSharedPreferences_1(
+              this,
+              Invocation.getter(#sharedPreferences),
+            ),
+          )
+          as _i3.SharedPreferences);
 
   @override
   set dio(_i4.Dio? _dio) => super.noSuchMethod(
-        Invocation.setter(
-          #dio,
-          _dio,
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.setter(#dio, _dio),
+    returnValueForMissingStub: null,
+  );
 
   @override
   set token(String? _token) => super.noSuchMethod(
-        Invocation.setter(
-          #token,
-          _token,
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.setter(#token, _token),
+    returnValueForMissingStub: null,
+  );
 
   @override
-  void updateHeader(
-    String? token,
-  ) =>
-      super.noSuchMethod(
-        Invocation.method(
-          #updateHeader,
-          [
-            token,
-          ],
-        ),
-        returnValueForMissingStub: null,
-      );
+  void updateHeader(String? token) => super.noSuchMethod(
+    Invocation.method(#updateHeader, [token]),
+    returnValueForMissingStub: null,
+  );
 
   @override
   _i9.Future<_i4.Response<dynamic>> get(
@@ -158,21 +125,19 @@ class MockDioClient extends _i1.Mock implements _i7.DioClient {
     Map<String, dynamic>? queryParameters,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #get,
-          [uri],
-          {#queryParameters: queryParameters},
-        ),
-        returnValue:
-            _i9.Future<_i4.Response<dynamic>>.value(_FakeResponse_2<dynamic>(
-          this,
-          Invocation.method(
-            #get,
-            [uri],
-            {#queryParameters: queryParameters},
-          ),
-        )),
-      ) as _i9.Future<_i4.Response<dynamic>>);
+            Invocation.method(#get, [uri], {#queryParameters: queryParameters}),
+            returnValue: _i9.Future<_i4.Response<dynamic>>.value(
+              _FakeResponse_2<dynamic>(
+                this,
+                Invocation.method(
+                  #get,
+                  [uri],
+                  {#queryParameters: queryParameters},
+                ),
+              ),
+            ),
+          )
+          as _i9.Future<_i4.Response<dynamic>>);
 
   @override
   _i9.Future<_i4.Response<dynamic>> post(
@@ -181,27 +146,23 @@ class MockDioClient extends _i1.Mock implements _i7.DioClient {
     Map<String, dynamic>? queryParameters,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #post,
-          [uri],
-          {
-            #data: data,
-            #queryParameters: queryParameters,
-          },
-        ),
-        returnValue:
-            _i9.Future<_i4.Response<dynamic>>.value(_FakeResponse_2<dynamic>(
-          this,
-          Invocation.method(
-            #post,
-            [uri],
-            {
-              #data: data,
-              #queryParameters: queryParameters,
-            },
-          ),
-        )),
-      ) as _i9.Future<_i4.Response<dynamic>>);
+            Invocation.method(
+              #post,
+              [uri],
+              {#data: data, #queryParameters: queryParameters},
+            ),
+            returnValue: _i9.Future<_i4.Response<dynamic>>.value(
+              _FakeResponse_2<dynamic>(
+                this,
+                Invocation.method(
+                  #post,
+                  [uri],
+                  {#data: data, #queryParameters: queryParameters},
+                ),
+              ),
+            ),
+          )
+          as _i9.Future<_i4.Response<dynamic>>);
 
   @override
   _i9.Future<_i4.Response<dynamic>> put(
@@ -210,27 +171,23 @@ class MockDioClient extends _i1.Mock implements _i7.DioClient {
     Map<String, dynamic>? queryParameters,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #put,
-          [uri],
-          {
-            #data: data,
-            #queryParameters: queryParameters,
-          },
-        ),
-        returnValue:
-            _i9.Future<_i4.Response<dynamic>>.value(_FakeResponse_2<dynamic>(
-          this,
-          Invocation.method(
-            #put,
-            [uri],
-            {
-              #data: data,
-              #queryParameters: queryParameters,
-            },
-          ),
-        )),
-      ) as _i9.Future<_i4.Response<dynamic>>);
+            Invocation.method(
+              #put,
+              [uri],
+              {#data: data, #queryParameters: queryParameters},
+            ),
+            returnValue: _i9.Future<_i4.Response<dynamic>>.value(
+              _FakeResponse_2<dynamic>(
+                this,
+                Invocation.method(
+                  #put,
+                  [uri],
+                  {#data: data, #queryParameters: queryParameters},
+                ),
+              ),
+            ),
+          )
+          as _i9.Future<_i4.Response<dynamic>>);
 
   @override
   _i9.Future<_i4.Response<dynamic>> delete(
@@ -239,44 +196,36 @@ class MockDioClient extends _i1.Mock implements _i7.DioClient {
     Map<String, dynamic>? queryParameters,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #delete,
-          [uri],
-          {
-            #data: data,
-            #queryParameters: queryParameters,
-          },
-        ),
-        returnValue:
-            _i9.Future<_i4.Response<dynamic>>.value(_FakeResponse_2<dynamic>(
-          this,
-          Invocation.method(
-            #delete,
-            [uri],
-            {
-              #data: data,
-              #queryParameters: queryParameters,
-            },
-          ),
-        )),
-      ) as _i9.Future<_i4.Response<dynamic>>);
+            Invocation.method(
+              #delete,
+              [uri],
+              {#data: data, #queryParameters: queryParameters},
+            ),
+            returnValue: _i9.Future<_i4.Response<dynamic>>.value(
+              _FakeResponse_2<dynamic>(
+                this,
+                Invocation.method(
+                  #delete,
+                  [uri],
+                  {#data: data, #queryParameters: queryParameters},
+                ),
+              ),
+            ),
+          )
+          as _i9.Future<_i4.Response<dynamic>>);
 
   @override
   _i9.Future<_i4.Response<dynamic>> getDownload(String? uri) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getDownload,
-          [uri],
-        ),
-        returnValue:
-            _i9.Future<_i4.Response<dynamic>>.value(_FakeResponse_2<dynamic>(
-          this,
-          Invocation.method(
-            #getDownload,
-            [uri],
-          ),
-        )),
-      ) as _i9.Future<_i4.Response<dynamic>>);
+            Invocation.method(#getDownload, [uri]),
+            returnValue: _i9.Future<_i4.Response<dynamic>>.value(
+              _FakeResponse_2<dynamic>(
+                this,
+                Invocation.method(#getDownload, [uri]),
+              ),
+            ),
+          )
+          as _i9.Future<_i4.Response<dynamic>>);
 }
 
 /// A class which mocks [SharedPreferences].
@@ -288,176 +237,118 @@ class MockSharedPreferences extends _i1.Mock implements _i3.SharedPreferences {
   }
 
   @override
-  Set<String> getKeys() => (super.noSuchMethod(
-        Invocation.method(
-          #getKeys,
-          [],
-        ),
-        returnValue: <String>{},
-      ) as Set<String>);
+  Set<String> getKeys() =>
+      (super.noSuchMethod(
+            Invocation.method(#getKeys, []),
+            returnValue: <String>{},
+          )
+          as Set<String>);
 
   @override
-  Object? get(String? key) => (super.noSuchMethod(Invocation.method(
-        #get,
-        [key],
-      )) as Object?);
+  Object? get(String? key) =>
+      (super.noSuchMethod(Invocation.method(#get, [key])) as Object?);
 
   @override
-  bool? getBool(String? key) => (super.noSuchMethod(Invocation.method(
-        #getBool,
-        [key],
-      )) as bool?);
+  bool? getBool(String? key) =>
+      (super.noSuchMethod(Invocation.method(#getBool, [key])) as bool?);
 
   @override
-  int? getInt(String? key) => (super.noSuchMethod(Invocation.method(
-        #getInt,
-        [key],
-      )) as int?);
+  int? getInt(String? key) =>
+      (super.noSuchMethod(Invocation.method(#getInt, [key])) as int?);
 
   @override
-  double? getDouble(String? key) => (super.noSuchMethod(Invocation.method(
-        #getDouble,
-        [key],
-      )) as double?);
+  double? getDouble(String? key) =>
+      (super.noSuchMethod(Invocation.method(#getDouble, [key])) as double?);
 
   @override
-  String? getString(String? key) => (super.noSuchMethod(Invocation.method(
-        #getString,
-        [key],
-      )) as String?);
+  String? getString(String? key) =>
+      (super.noSuchMethod(Invocation.method(#getString, [key])) as String?);
 
   @override
-  bool containsKey(String? key) => (super.noSuchMethod(
-        Invocation.method(
-          #containsKey,
-          [key],
-        ),
-        returnValue: false,
-      ) as bool);
+  bool containsKey(String? key) =>
+      (super.noSuchMethod(
+            Invocation.method(#containsKey, [key]),
+            returnValue: false,
+          )
+          as bool);
 
   @override
   List<String>? getStringList(String? key) =>
-      (super.noSuchMethod(Invocation.method(
-        #getStringList,
-        [key],
-      )) as List<String>?);
+      (super.noSuchMethod(Invocation.method(#getStringList, [key]))
+          as List<String>?);
 
   @override
-  _i9.Future<bool> setBool(
-    String? key,
-    bool? value,
-  ) =>
+  _i9.Future<bool> setBool(String? key, bool? value) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #setBool,
-          [
-            key,
-            value,
-          ],
-        ),
-        returnValue: _i9.Future<bool>.value(false),
-      ) as _i9.Future<bool>);
+            Invocation.method(#setBool, [key, value]),
+            returnValue: _i9.Future<bool>.value(false),
+          )
+          as _i9.Future<bool>);
 
   @override
-  _i9.Future<bool> setInt(
-    String? key,
-    int? value,
-  ) =>
+  _i9.Future<bool> setInt(String? key, int? value) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #setInt,
-          [
-            key,
-            value,
-          ],
-        ),
-        returnValue: _i9.Future<bool>.value(false),
-      ) as _i9.Future<bool>);
+            Invocation.method(#setInt, [key, value]),
+            returnValue: _i9.Future<bool>.value(false),
+          )
+          as _i9.Future<bool>);
 
   @override
-  _i9.Future<bool> setDouble(
-    String? key,
-    double? value,
-  ) =>
+  _i9.Future<bool> setDouble(String? key, double? value) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #setDouble,
-          [
-            key,
-            value,
-          ],
-        ),
-        returnValue: _i9.Future<bool>.value(false),
-      ) as _i9.Future<bool>);
+            Invocation.method(#setDouble, [key, value]),
+            returnValue: _i9.Future<bool>.value(false),
+          )
+          as _i9.Future<bool>);
 
   @override
-  _i9.Future<bool> setString(
-    String? key,
-    String? value,
-  ) =>
+  _i9.Future<bool> setString(String? key, String? value) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #setString,
-          [
-            key,
-            value,
-          ],
-        ),
-        returnValue: _i9.Future<bool>.value(false),
-      ) as _i9.Future<bool>);
+            Invocation.method(#setString, [key, value]),
+            returnValue: _i9.Future<bool>.value(false),
+          )
+          as _i9.Future<bool>);
 
   @override
-  _i9.Future<bool> setStringList(
-    String? key,
-    List<String>? value,
-  ) =>
+  _i9.Future<bool> setStringList(String? key, List<String>? value) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #setStringList,
-          [
-            key,
-            value,
-          ],
-        ),
-        returnValue: _i9.Future<bool>.value(false),
-      ) as _i9.Future<bool>);
+            Invocation.method(#setStringList, [key, value]),
+            returnValue: _i9.Future<bool>.value(false),
+          )
+          as _i9.Future<bool>);
 
   @override
-  _i9.Future<bool> remove(String? key) => (super.noSuchMethod(
-        Invocation.method(
-          #remove,
-          [key],
-        ),
-        returnValue: _i9.Future<bool>.value(false),
-      ) as _i9.Future<bool>);
+  _i9.Future<bool> remove(String? key) =>
+      (super.noSuchMethod(
+            Invocation.method(#remove, [key]),
+            returnValue: _i9.Future<bool>.value(false),
+          )
+          as _i9.Future<bool>);
 
   @override
-  _i9.Future<bool> commit() => (super.noSuchMethod(
-        Invocation.method(
-          #commit,
-          [],
-        ),
-        returnValue: _i9.Future<bool>.value(false),
-      ) as _i9.Future<bool>);
+  _i9.Future<bool> commit() =>
+      (super.noSuchMethod(
+            Invocation.method(#commit, []),
+            returnValue: _i9.Future<bool>.value(false),
+          )
+          as _i9.Future<bool>);
 
   @override
-  _i9.Future<bool> clear() => (super.noSuchMethod(
-        Invocation.method(
-          #clear,
-          [],
-        ),
-        returnValue: _i9.Future<bool>.value(false),
-      ) as _i9.Future<bool>);
+  _i9.Future<bool> clear() =>
+      (super.noSuchMethod(
+            Invocation.method(#clear, []),
+            returnValue: _i9.Future<bool>.value(false),
+          )
+          as _i9.Future<bool>);
 
   @override
-  _i9.Future<void> reload() => (super.noSuchMethod(
-        Invocation.method(
-          #reload,
-          [],
-        ),
-        returnValue: _i9.Future<void>.value(),
-        returnValueForMissingStub: _i9.Future<void>.value(),
-      ) as _i9.Future<void>);
+  _i9.Future<void> reload() =>
+      (super.noSuchMethod(
+            Invocation.method(#reload, []),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
+          )
+          as _i9.Future<void>);
 }
 
 /// A class which mocks [FirebaseMessaging].
@@ -469,104 +360,96 @@ class MockFirebaseMessaging extends _i1.Mock implements _i10.FirebaseMessaging {
   }
 
   @override
-  _i5.FirebaseApp get app => (super.noSuchMethod(
-        Invocation.getter(#app),
-        returnValue: _FakeFirebaseApp_3(
-          this,
-          Invocation.getter(#app),
-        ),
-      ) as _i5.FirebaseApp);
+  _i5.FirebaseApp get app =>
+      (super.noSuchMethod(
+            Invocation.getter(#app),
+            returnValue: _FakeFirebaseApp_3(this, Invocation.getter(#app)),
+          )
+          as _i5.FirebaseApp);
 
   @override
   set app(_i5.FirebaseApp? _app) => super.noSuchMethod(
-        Invocation.setter(
-          #app,
-          _app,
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.setter(#app, _app),
+    returnValueForMissingStub: null,
+  );
 
   @override
-  bool get isAutoInitEnabled => (super.noSuchMethod(
-        Invocation.getter(#isAutoInitEnabled),
-        returnValue: false,
-      ) as bool);
+  bool get isAutoInitEnabled =>
+      (super.noSuchMethod(
+            Invocation.getter(#isAutoInitEnabled),
+            returnValue: false,
+          )
+          as bool);
 
   @override
-  _i9.Stream<String> get onTokenRefresh => (super.noSuchMethod(
-        Invocation.getter(#onTokenRefresh),
-        returnValue: _i9.Stream<String>.empty(),
-      ) as _i9.Stream<String>);
+  _i9.Stream<String> get onTokenRefresh =>
+      (super.noSuchMethod(
+            Invocation.getter(#onTokenRefresh),
+            returnValue: _i9.Stream<String>.empty(),
+          )
+          as _i9.Stream<String>);
 
   @override
-  Map<dynamic, dynamic> get pluginConstants => (super.noSuchMethod(
-        Invocation.getter(#pluginConstants),
-        returnValue: <dynamic, dynamic>{},
-      ) as Map<dynamic, dynamic>);
+  Map<dynamic, dynamic> get pluginConstants =>
+      (super.noSuchMethod(
+            Invocation.getter(#pluginConstants),
+            returnValue: <dynamic, dynamic>{},
+          )
+          as Map<dynamic, dynamic>);
 
   @override
-  _i9.Future<_i6.RemoteMessage?> getInitialMessage() => (super.noSuchMethod(
-        Invocation.method(
-          #getInitialMessage,
-          [],
-        ),
-        returnValue: _i9.Future<_i6.RemoteMessage?>.value(),
-      ) as _i9.Future<_i6.RemoteMessage?>);
+  _i9.Future<_i6.RemoteMessage?> getInitialMessage() =>
+      (super.noSuchMethod(
+            Invocation.method(#getInitialMessage, []),
+            returnValue: _i9.Future<_i6.RemoteMessage?>.value(),
+          )
+          as _i9.Future<_i6.RemoteMessage?>);
 
   @override
-  _i9.Future<void> deleteToken() => (super.noSuchMethod(
-        Invocation.method(
-          #deleteToken,
-          [],
-        ),
-        returnValue: _i9.Future<void>.value(),
-        returnValueForMissingStub: _i9.Future<void>.value(),
-      ) as _i9.Future<void>);
+  _i9.Future<void> deleteToken() =>
+      (super.noSuchMethod(
+            Invocation.method(#deleteToken, []),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
+          )
+          as _i9.Future<void>);
 
   @override
-  _i9.Future<String?> getAPNSToken() => (super.noSuchMethod(
-        Invocation.method(
-          #getAPNSToken,
-          [],
-        ),
-        returnValue: _i9.Future<String?>.value(),
-      ) as _i9.Future<String?>);
+  _i9.Future<String?> getAPNSToken() =>
+      (super.noSuchMethod(
+            Invocation.method(#getAPNSToken, []),
+            returnValue: _i9.Future<String?>.value(),
+          )
+          as _i9.Future<String?>);
 
   @override
-  _i9.Future<String?> getToken({String? vapidKey}) => (super.noSuchMethod(
-        Invocation.method(
-          #getToken,
-          [],
-          {#vapidKey: vapidKey},
-        ),
-        returnValue: _i9.Future<String?>.value(),
-      ) as _i9.Future<String?>);
+  _i9.Future<String?> getToken({String? vapidKey}) =>
+      (super.noSuchMethod(
+            Invocation.method(#getToken, [], {#vapidKey: vapidKey}),
+            returnValue: _i9.Future<String?>.value(),
+          )
+          as _i9.Future<String?>);
 
   @override
-  _i9.Future<bool> isSupported() => (super.noSuchMethod(
-        Invocation.method(
-          #isSupported,
-          [],
-        ),
-        returnValue: _i9.Future<bool>.value(false),
-      ) as _i9.Future<bool>);
+  _i9.Future<bool> isSupported() =>
+      (super.noSuchMethod(
+            Invocation.method(#isSupported, []),
+            returnValue: _i9.Future<bool>.value(false),
+          )
+          as _i9.Future<bool>);
 
   @override
   _i9.Future<_i6.NotificationSettings> getNotificationSettings() =>
       (super.noSuchMethod(
-        Invocation.method(
-          #getNotificationSettings,
-          [],
-        ),
-        returnValue: _i9.Future<_i6.NotificationSettings>.value(
-            _FakeNotificationSettings_4(
-          this,
-          Invocation.method(
-            #getNotificationSettings,
-            [],
-          ),
-        )),
-      ) as _i9.Future<_i6.NotificationSettings>);
+            Invocation.method(#getNotificationSettings, []),
+            returnValue: _i9.Future<_i6.NotificationSettings>.value(
+              _FakeNotificationSettings_4(
+                this,
+                Invocation.method(#getNotificationSettings, []),
+              ),
+            ),
+          )
+          as _i9.Future<_i6.NotificationSettings>);
 
   @override
   _i9.Future<_i6.NotificationSettings> requestPermission({
@@ -580,27 +463,7 @@ class MockFirebaseMessaging extends _i1.Mock implements _i10.FirebaseMessaging {
     bool? providesAppNotificationSettings = false,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #requestPermission,
-          [],
-          {
-            #alert: alert,
-            #announcement: announcement,
-            #badge: badge,
-            #carPlay: carPlay,
-            #criticalAlert: criticalAlert,
-            #provisional: provisional,
-            #sound: sound,
-            #providesAppNotificationSettings: providesAppNotificationSettings,
-          },
-        ),
-        returnValue: _i9.Future<_i6.NotificationSettings>.value(
-            _FakeNotificationSettings_4(
-          this,
-          Invocation.method(
-            #requestPermission,
-            [],
-            {
+            Invocation.method(#requestPermission, [], {
               #alert: alert,
               #announcement: announcement,
               #badge: badge,
@@ -609,10 +472,25 @@ class MockFirebaseMessaging extends _i1.Mock implements _i10.FirebaseMessaging {
               #provisional: provisional,
               #sound: sound,
               #providesAppNotificationSettings: providesAppNotificationSettings,
-            },
-          ),
-        )),
-      ) as _i9.Future<_i6.NotificationSettings>);
+            }),
+            returnValue: _i9.Future<_i6.NotificationSettings>.value(
+              _FakeNotificationSettings_4(
+                this,
+                Invocation.method(#requestPermission, [], {
+                  #alert: alert,
+                  #announcement: announcement,
+                  #badge: badge,
+                  #carPlay: carPlay,
+                  #criticalAlert: criticalAlert,
+                  #provisional: provisional,
+                  #sound: sound,
+                  #providesAppNotificationSettings:
+                      providesAppNotificationSettings,
+                }),
+              ),
+            ),
+          )
+          as _i9.Future<_i6.NotificationSettings>);
 
   @override
   _i9.Future<void> sendMessage({
@@ -624,42 +502,36 @@ class MockFirebaseMessaging extends _i1.Mock implements _i10.FirebaseMessaging {
     int? ttl,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #sendMessage,
-          [],
-          {
-            #to: to,
-            #data: data,
-            #collapseKey: collapseKey,
-            #messageId: messageId,
-            #messageType: messageType,
-            #ttl: ttl,
-          },
-        ),
-        returnValue: _i9.Future<void>.value(),
-        returnValueForMissingStub: _i9.Future<void>.value(),
-      ) as _i9.Future<void>);
+            Invocation.method(#sendMessage, [], {
+              #to: to,
+              #data: data,
+              #collapseKey: collapseKey,
+              #messageId: messageId,
+              #messageType: messageType,
+              #ttl: ttl,
+            }),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
+          )
+          as _i9.Future<void>);
 
   @override
-  _i9.Future<void> setAutoInitEnabled(bool? enabled) => (super.noSuchMethod(
-        Invocation.method(
-          #setAutoInitEnabled,
-          [enabled],
-        ),
-        returnValue: _i9.Future<void>.value(),
-        returnValueForMissingStub: _i9.Future<void>.value(),
-      ) as _i9.Future<void>);
+  _i9.Future<void> setAutoInitEnabled(bool? enabled) =>
+      (super.noSuchMethod(
+            Invocation.method(#setAutoInitEnabled, [enabled]),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
+          )
+          as _i9.Future<void>);
 
   @override
   _i9.Future<void> setDeliveryMetricsExportToBigQuery(bool? enabled) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #setDeliveryMetricsExportToBigQuery,
-          [enabled],
-        ),
-        returnValue: _i9.Future<void>.value(),
-        returnValueForMissingStub: _i9.Future<void>.value(),
-      ) as _i9.Future<void>);
+            Invocation.method(#setDeliveryMetricsExportToBigQuery, [enabled]),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
+          )
+          as _i9.Future<void>);
 
   @override
   _i9.Future<void> setForegroundNotificationPresentationOptions({
@@ -668,36 +540,31 @@ class MockFirebaseMessaging extends _i1.Mock implements _i10.FirebaseMessaging {
     bool? sound = false,
   }) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #setForegroundNotificationPresentationOptions,
-          [],
-          {
-            #alert: alert,
-            #badge: badge,
-            #sound: sound,
-          },
-        ),
-        returnValue: _i9.Future<void>.value(),
-        returnValueForMissingStub: _i9.Future<void>.value(),
-      ) as _i9.Future<void>);
+            Invocation.method(
+              #setForegroundNotificationPresentationOptions,
+              [],
+              {#alert: alert, #badge: badge, #sound: sound},
+            ),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
+          )
+          as _i9.Future<void>);
 
   @override
-  _i9.Future<void> subscribeToTopic(String? topic) => (super.noSuchMethod(
-        Invocation.method(
-          #subscribeToTopic,
-          [topic],
-        ),
-        returnValue: _i9.Future<void>.value(),
-        returnValueForMissingStub: _i9.Future<void>.value(),
-      ) as _i9.Future<void>);
+  _i9.Future<void> subscribeToTopic(String? topic) =>
+      (super.noSuchMethod(
+            Invocation.method(#subscribeToTopic, [topic]),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
+          )
+          as _i9.Future<void>);
 
   @override
-  _i9.Future<void> unsubscribeFromTopic(String? topic) => (super.noSuchMethod(
-        Invocation.method(
-          #unsubscribeFromTopic,
-          [topic],
-        ),
-        returnValue: _i9.Future<void>.value(),
-        returnValueForMissingStub: _i9.Future<void>.value(),
-      ) as _i9.Future<void>);
+  _i9.Future<void> unsubscribeFromTopic(String? topic) =>
+      (super.noSuchMethod(
+            Invocation.method(#unsubscribeFromTopic, [topic]),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
+          )
+          as _i9.Future<void>);
 }

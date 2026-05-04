@@ -8,7 +8,7 @@ import 'package:arabian_peaks_app/features/profile/widgets/contact_us_screen.dar
 import 'package:arabian_peaks_app/features/profile/widgets/emp_company_wid.dart';
 import 'package:arabian_peaks_app/features/profile/widgets/setting_section_screen.dart';
 import 'package:arabian_peaks_app/features/profile/widgets/terms_screen.dart';
-import 'package:arabian_peaks_app/shared/widgets/no_data_found_screen.dart';
+import 'package:arabian_peaks_app/core/shared/widgets/no_data_found_screen.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -16,8 +16,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../shared/component/button/custom_button.dart';
-import '../../../shared/widgets/arrow_back_widget.dart';
+import '../../../core/shared/component/button/custom_button.dart';
+import '../../../core/shared/widgets/arrow_back_widget.dart';
 import '../../../core/helpers/utils/colors.dart';
 import 'package:http/http.dart' as http;
 import '../../department/screens/department_screen.dart';
@@ -151,8 +151,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ? NoDataFoundScreen(
                           text: context.strings.no_company_found,
 
-                          desc:
-                              context.strings.please_add_company_first,
+                          desc: context.strings.please_add_company_first,
                         )
                         : _buildCompanyProfile()
                     : _buildProfile(),
@@ -216,103 +215,94 @@ class _ProfileScreenState extends State<ProfileScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
       ),
-      padding: EdgeInsets.symmetric(horizontal: 22),
       child: Row(
+        spacing: 16,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Expanded(
-            child: GestureDetector(
-              onTap: () {
-                Provider.of<ProfileController>(context, listen: false)
-                    .isSwitched = !Provider.of<ProfileController>(
-                      context,
-                      listen: false,
-                    ).isSwitched;
-                setState(() {});
-              },
-              child: Padding(
-                padding: const EdgeInsets.only(top: 8.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text(
-                      context.strings.personal,
+          InkWell(
+            onTap: () {
+              Provider.of<ProfileController>(context, listen: false)
+                  .isSwitched = true;
+              setState(() {});
+            },
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(top: 8.0, start: 22),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    context.strings.personal,
 
-                      style: TextStyles().getSupTitleStyle().copyWith(
-                        color:
-                            !Provider.of<ProfileController>(
-                                  context,
-                                  listen: false,
-                                ).isSwitched
-                                ? Colors.black
-                                : ColorResources.primaryColor600,
-                      ),
-                    ),
-                    const Spacer(),
-                    Container(
-                      width:
+                    style: TextStyles().getSupTitleStyle().copyWith(
+                      color:
                           !Provider.of<ProfileController>(
                                 context,
                                 listen: false,
                               ).isSwitched
-                              ? 0
-                              : 152,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: ColorResources.primaryColor600,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
+                              ? Colors.black
+                              : ColorResources.primaryColor600,
                     ),
-                  ],
-                ),
+                  ),
+                  Container(
+                    width: 152,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color:
+                          !Provider.of<ProfileController>(
+                                context,
+                                listen: false,
+                              ).isSwitched
+                              ? Colors.transparent
+                              : ColorResources.primaryColor600,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
-          SizedBox(width: 16),
-          Expanded(
-            child: GestureDetector(
-              onTap: () {
-                Provider.of<ProfileController>(context, listen: false)
-                    .isSwitched = !Provider.of<ProfileController>(
-                      context,
-                      listen: false,
-                    ).isSwitched;
-                setState(() {});
-              },
-              child: Padding(
-                padding: const EdgeInsets.only(top: 8.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text(
-                      context.strings.company,
+          InkWell(
+            onTap: () {
+              Provider.of<ProfileController>(context, listen: false)
+                  .isSwitched = false;
+              setState(() {});
+            },
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(top: 8.0, end: 22),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    context.strings.company,
 
-                      style: TextStyles().getSupTitleStyle().copyWith(
-                        color:
-                            Provider.of<ProfileController>(
-                                  context,
-                                  listen: false,
-                                ).isSwitched
-                                ? Colors.black
-                                : ColorResources.primaryColor600,
-                      ),
-                    ),
-                    const Spacer(),
-                    Container(
-                      width:
+                    style: TextStyles().getSupTitleStyle().copyWith(
+                      color:
                           Provider.of<ProfileController>(
                                 context,
                                 listen: false,
                               ).isSwitched
-                              ? 0
-                              : 152,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: ColorResources.primaryColor600,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
+                              ? Colors.black
+                              : ColorResources.primaryColor600,
                     ),
-                  ],
-                ),
+                  ),
+                  const Spacer(),
+                  Container(
+                    width: 152,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color:
+                          Provider.of<ProfileController>(
+                                context,
+                                listen: false,
+                              ).isSwitched
+                              ? Colors.transparent
+                              : ColorResources.primaryColor600,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

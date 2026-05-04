@@ -76,7 +76,7 @@ class _BookingScreenState extends State<BookingScreen>
                     controller: _tabController,
                     physics: const NeverScrollableScrollPhysics(),
                     children: [
-                      _buildTabScreen(''), // استخدم دالة لإضافة RefreshIndicator
+                      _buildTabScreen(''),
                       _buildTabScreen('pending'),
                       _buildTabScreen('confirmed'),
                       _buildTabScreen('completed'),
@@ -102,7 +102,7 @@ class _BookingScreenState extends State<BookingScreen>
           listen: false,
         ).fetchReservations(context, status: status);
       },
-      child: AllPageScreen(status: status), // تأكد أن الشاشة تحتوي على ListView
+      child: AllPageScreen(status: status),
     );
   }
 

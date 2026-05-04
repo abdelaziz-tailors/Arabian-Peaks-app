@@ -13,19 +13,19 @@ fi
 # 🏗️ إنشاء المجلدات الأساسية داخل lib/
 mkdir -p lib/{data,helpers,interfaces,localization,themes,notification,utils}
 mkdir -p lib/notification/controllers
-mkdir -p lib/themes/controllers
+mkdir -p lib/core/themes/controllers
 mkdir -p lib/localization/{controllers,models}
 mkdir -p lib/data/{datasource,models}
 mkdir -p lib/data/datasource/{local,remote}
 mkdir -p lib/data/datasource/remote/{dio,exception}
-mkdir -p lib/shared/widgets
+mkdir -p lib/core/shared/widgets
 # 📄 إنشاء الملفات الأساسية داخل lib/
 touch lib/di_container.dart
 touch lib/core/helpers/utils/{size_utils.dart,app_constants.dart,strings.dart,colors.dart,images.dart,custom_themes.dart}
 touch lib/notification/controllers/notification_controller.dart
 touch lib/notification/my_notification.dart
-touch lib/themes/
-touch lib/interfaces/repo_interface.dart
+touch lib/core/themes/
+touch lib/core/interfaces/repo_interface.dart
 touch lib/helpers/api_checker.dart
 touch lib/data/datasource/remote/exception/api_error_handler.dart
 echo -e "${GREEN}✅ Project structure created successfully!${NC}"

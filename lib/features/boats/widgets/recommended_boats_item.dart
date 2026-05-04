@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../../shared/component/button/custom_button.dart';
+import '../../../core/shared/component/button/custom_button.dart';
 import '../../../core/helpers/utils/custom_themes.dart';
 import '../../reserve/screens/reserve_screen.dart';
 import '../../wishlist/controller/wishlist_controller.dart';
@@ -129,7 +129,10 @@ class RecommendedBoatsItem extends StatelessWidget {
                         ),
                       ),
                     ),
-                errorWidget: (context, url, error) => Icon(Icons.error),
+                errorWidget: (context, url, error) => Image.network(
+                  'https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png',
+                  fit: BoxFit.fill,
+                ),
                 height: 150,
                 width: 120,
                 fit: BoxFit.cover,

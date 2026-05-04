@@ -7,9 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../../../shared/component/appbars/custom_app_bar.dart';
-import '../../../shared/component/button/custom_button.dart';
-import '../../../shared/widgets/animated_list_view_widget.dart';
+import '../../../core/shared/component/appbars/custom_app_bar.dart';
+import '../../../core/shared/component/button/custom_button.dart';
+import '../../../core/shared/widgets/animated_list_view_widget.dart';
 import '../../../core/helpers/utils/custom_themes.dart';
 import '../widgets/department_card.dart';
 import '../widgets/department_not_found_widget.dart';

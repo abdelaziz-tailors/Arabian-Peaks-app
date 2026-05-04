@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:arabian_peaks_app/features/booking/domain/models/booking_reservation_details_model.dart';
 import 'package:arabian_peaks_app/features/wishlist/controller/wishlist_controller.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -6,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../shared/widgets/arrow_back_widget.dart';
+import '../../../core/shared/widgets/arrow_back_widget.dart';
 import '../../../core/helpers/utils/custom_themes.dart';
 import '../../../core/helpers/utils/images.dart';
 
@@ -14,7 +16,7 @@ class SliderViewWidget extends StatefulWidget {
   final List<String> images;
   final bool fav;
   final int id;
-  final BookingReservationDetails data ;
+  final BookingReservationDetails data;
   const SliderViewWidget({
     super.key,
     required this.images,
@@ -41,10 +43,11 @@ class _SliderViewWidgetState extends State<SliderViewWidget> {
     setState(() {
       _isFav = !_isFav;
     });
-    Provider.of<WishlistController>(context, listen: false)
-        .wishlistToggle(context, widget.data) ;
+    Provider.of<WishlistController>(
+      context,
+      listen: false,
+    ).wishlistToggle(context, widget.data);
     Navigator.pop(context);
-
   }
 
   @override
@@ -54,9 +57,10 @@ class _SliderViewWidgetState extends State<SliderViewWidget> {
       child: Stack(
         children: [
           CarouselSlider(
-            items: widget.images.isNotEmpty
-                ? widget.images.map((e) => _buildImageContainer(e)).toList()
-                : [_buildPlaceholder()],
+            items:
+                widget.images.isNotEmpty
+                    ? widget.images.map((e) => _buildImageContainer(e)).toList()
+                    : [_buildPlaceholder()],
             options: CarouselOptions(
               autoPlay: widget.images.isNotEmpty,
               enlargeCenterPage: true,
@@ -75,12 +79,7 @@ class _SliderViewWidgetState extends State<SliderViewWidget> {
             left: MediaQuery.of(context).size.width / 2 - 20,
             child: _buildIndicator(),
           ),
-          Positioned(
-            top: 52,
-            left: 16,
-            right: 16,
-            child: _buildTopBar(),
-          ),
+          Positioned(top: 52, left: 16, right: 16, child: _buildTopBar()),
         ],
       ),
     );
@@ -128,9 +127,12 @@ class _SliderViewWidgetState extends State<SliderViewWidget> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _buildIconButton('assets/svg/arrow_left.svg', () {
-          Navigator.pop(context);
-        }, Colors.black),
+        Transform.rotate(
+          angle: context.isArabic ? pi : 0,
+          child: _buildIconButton(Images.arrowLeft, () {
+            Navigator.pop(context);
+          }, Colors.black),
+        ),
         Text(
           context.strings.details,
           style: TextStyles().getTitleStyle().colorWhite(),
@@ -150,7 +152,7 @@ class _SliderViewWidgetState extends State<SliderViewWidget> {
       child: Container(
         padding: EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha:0.45),
+          color: Colors.white.withValues(alpha: 0.45),
           borderRadius: BorderRadius.circular(12),
         ),
         child: ArrowBackWidget(icon: asset, height: 22, width: 22),

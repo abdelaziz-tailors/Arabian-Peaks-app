@@ -2,7 +2,7 @@ import 'package:arabian_peaks_app/features/company/domain/models/region_model.da
 
 import 'company_service_interface.dart';
 import '../domain/company_repo_interface.dart';
-import '../../../../data/models/api_response.dart';
+import '../../../../core/data/models/api_response.dart';
 
 class CompanyService implements CompanyServiceInterface {
   final CompanyRepositoryInterface repository;

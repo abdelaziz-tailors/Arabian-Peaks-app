@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../../shared/component/button/custom_button.dart';
+import '../../../core/shared/component/button/custom_button.dart';
 import '../../../core/helpers/utils/custom_themes.dart';
 import '../../../core/helpers/utils/flutter_toast.dart';
 import '../../reserve/screens/reserve_screen.dart';

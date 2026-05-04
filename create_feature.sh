@@ -51,7 +51,7 @@ EOF
 
 # Repository Interface file
 cat <<EOF > $FEATURE_PATH/domain/domain/${FEATURE_NAME}_repo_interface.dart
-import '../../../../data/models/api_response.dart';
+import '../../../../core/data/models/api_response.dart';
 
 abstract class ${CAP_FEATURE_NAME}RepositoryInterface {
   Future<ApiResponse> fetchData();
@@ -61,9 +61,9 @@ EOF
 # Repository Implementation file
 cat <<EOF > $FEATURE_PATH/domain/domain/${FEATURE_NAME}_repo.dart
 import 'package:dio/dio.dart';
-import '../../../../data/datasource/remote/dio/dio_client.dart';
-import '../../../../data/datasource/remote/exception/api_error_handler.dart';
-import '../../../../data/models/api_response.dart';
+import '../../../../core/data/datasource/remote/dio/dio_client.dart';
+import '../../../../core/data/datasource/remote/exception/api_error_handler.dart';
+import '../../../../core/data/models/api_response.dart';
 import '${CAP_FEATURE_NAME}_repo_interface.dart';
 
 class ${CAP_FEATURE_NAME}Repository implements ${CAP_FEATURE_NAME}RepositoryInterface {
@@ -84,7 +84,7 @@ EOF
 
 # Service Interface file
 cat <<EOF > $FEATURE_PATH/domain/services/${FEATURE_NAME}_service_interface.dart
-import '../../../../data/models/api_response.dart';
+import '../../../../core/data/models/api_response.dart';
 
 abstract class ${CAP_FEATURE_NAME}ServiceInterface {
   Future<ApiResponse> fetchData();
@@ -95,7 +95,7 @@ EOF
 cat <<EOF > $FEATURE_PATH/domain/services/${FEATURE_NAME}_service.dart
 import '${FEATURE_NAME}_service_interface.dart';
 import '../domain/${FEATURE_NAME}_repo_interface.dart';
-import '../../../../data/models/api_response.dart';
+import '../../../../core/data/models/api_response.dart';
 
 class ${CAP_FEATURE_NAME}Service implements ${CAP_FEATURE_NAME}ServiceInterface {
   final ${CAP_FEATURE_NAME}RepositoryInterface repository;

@@ -2,12 +2,12 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:arabian_peaks_app/features/department/controller/department_controller.dart';
-import 'package:arabian_peaks_app/helpers/api_checker.dart';
+import 'package:arabian_peaks_app/core/helpers/api_checker.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-import '../../../data/models/api_response.dart';
+import '../../../core/data/models/api_response.dart';
 import '../../../app/main.dart';
 import '../../../core/helpers/utils/toast_helper.dart';
 import '../domain/domain/employees_repo_interface.dart';

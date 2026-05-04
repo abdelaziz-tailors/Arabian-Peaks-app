@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../data/models/api_response.dart';
-import '../../../helpers/api_checker.dart';
+import '../../../core/data/models/api_response.dart';
+import '../../../core/helpers/api_checker.dart';
 import '../../boats/domain/models/all_boat_model.dart';
 import '../domain/domain/search_repo_interface.dart';
 

@@ -3,15 +3,15 @@ import 'package:arabian_peaks_app/features/profile/controller/profile_controller
 import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../helpers/validator.dart';
-import '../../../../helpers/velidate_check.dart';
+import '../../../../core/helpers/validator.dart';
+import '../../../../core/helpers/velidate_check.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../../shared/component/appbars/custom_app_bar.dart';
-import '../../../../shared/component/button/custom_button.dart';
-import '../../../../shared/component/custom_text.dart';
-import '../../../../shared/component/inputs/ new/ customTextFormField. dart.dart';
-import '../../../../shared/component/inputs/custom_text_form_field_password.dart';
-import '../../../../shared/widgets/id_phone_validation_screen.dart';
+import '../../../../core/shared/component/appbars/custom_app_bar.dart';
+import '../../../../core/shared/component/button/custom_button.dart';
+import '../../../../core/shared/component/custom_text.dart';
+import '../../../../core/shared/component/inputs/ new/ customTextFormField. dart.dart';
+import '../../../../core/shared/component/inputs/custom_text_form_field_password.dart';
+import '../../../../core/shared/widgets/id_phone_validation_screen.dart';
 import '../../../../core/helpers/utils/custom_themes.dart';
 import '../../../../core/helpers/utils/toast_helper.dart';
 import '../../screens/login_screen.dart';
@@ -33,10 +33,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         FocusManager.instance.primaryFocus?.unfocus();
       },
       child: Scaffold(
-        appBar: CustomAppBar(
-          showIcon: true,
-          title: context.strings.sign_up,
-        ),
+        appBar: CustomAppBar(showIcon: true, title: context.strings.sign_up),
         body: Form(
           key: _formKey,
           child: SingleChildScrollView(

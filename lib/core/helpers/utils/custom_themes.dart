@@ -1,7 +1,7 @@
 import 'package:arabian_peaks_app/core/resources/font_manager.dart';
 import 'package:arabian_peaks_app/app/main.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
-import 'package:arabian_peaks_app/themes/controllers/theme_controller.dart';
+import 'package:arabian_peaks_app/core/themes/controllers/theme_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

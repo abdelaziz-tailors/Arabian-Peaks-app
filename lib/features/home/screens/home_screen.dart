@@ -1,5 +1,6 @@
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/features/notification/controller/notification_controller.dart';
+import 'package:arabian_peaks_app/features/notification/screens/notification_screen.dart';
 import 'package:arabian_peaks_app/features/search/controller/search_controller.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +13,6 @@ import '../../auth/controller/auth_controller.dart';
 import '../../boats/controller/boats_controller.dart';
 import '../../boats/screens/best_boats.dart';
 import '../../boats/screens/recommended_boats.dart';
-import '../../notification/screens/notification_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

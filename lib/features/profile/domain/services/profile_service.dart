@@ -1,6 +1,6 @@
 import 'profile_service_interface.dart';
 import '../domain/profile_repo_interface.dart';
-import '../../../../data/models/api_response.dart';
+import '../../../../core/data/models/api_response.dart';
 
 class ProfileService implements ProfileServiceInterface {
   final ProfileRepositoryInterface repository;

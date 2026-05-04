@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../shared/widgets/no_data_found_screen.dart';
+import '../../../core/shared/widgets/no_data_found_screen.dart';
 import 'booking_item.dart';
 
 class AllPageScreen extends StatefulWidget {

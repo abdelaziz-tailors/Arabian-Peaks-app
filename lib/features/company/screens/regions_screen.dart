@@ -1,7 +1,7 @@
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/features/company/controller/company_controller.dart';
-import 'package:arabian_peaks_app/shared/component/appbars/custom_app_bar.dart';
-import 'package:arabian_peaks_app/shared/component/inputs/custom_textfield_widget.dart';
+import 'package:arabian_peaks_app/core/shared/component/appbars/custom_app_bar.dart';
+import 'package:arabian_peaks_app/core/shared/component/inputs/custom_textfield_widget.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';

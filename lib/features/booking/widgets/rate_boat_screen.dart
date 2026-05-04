@@ -1,13 +1,13 @@
 import 'package:arabian_peaks_app/features/booking/widgets/booking_item.dart';
-import 'package:arabian_peaks_app/shared/component/button/custom_button.dart';
-import 'package:arabian_peaks_app/shared/component/inputs/%20new/%20customTextFormField.%20dart.dart';
+import 'package:arabian_peaks_app/core/shared/component/button/custom_button.dart';
+import 'package:arabian_peaks_app/core/shared/component/inputs/%20new/%20customTextFormField.%20dart.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../shared/component/appbars/custom_app_bar.dart';
+import '../../../core/shared/component/appbars/custom_app_bar.dart';
 import '../controller/booking_controller.dart';
 import '../domain/models/booking_reservation_details_model.dart';
 

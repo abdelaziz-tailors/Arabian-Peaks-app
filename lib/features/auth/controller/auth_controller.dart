@@ -1,15 +1,16 @@
+import 'package:arabian_peaks_app/core/helpers/utils/preferences_helper.dart';
 import 'package:arabian_peaks_app/features/auth/domain/models/countries_model.dart';
 import 'package:arabian_peaks_app/features/auth/screens/login_screen.dart';
 import 'package:arabian_peaks_app/features/home/controller/home_controller.dart';
 import 'package:arabian_peaks_app/features/home/widgets/bottom_nav_bar.dart';
-import 'package:arabian_peaks_app/helpers/api_checker.dart';
+import 'package:arabian_peaks_app/core/helpers/api_checker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../../data/models/api_response.dart';
+import '../../../core/data/models/api_response.dart';
 import '../../../app/main.dart';
-import '../../../shared/widgets/show_custom_snakbar_widget.dart';
+import '../../../core/shared/widgets/show_custom_snakbar_widget.dart';
 import '../../../core/helpers/utils/toast_helper.dart';
 import '../../company/screens/company_screen.dart';
 import '../domain/domain/auth_repo_interface.dart';
@@ -91,6 +92,10 @@ class AuthController with ChangeNotifier {
           showCustomSnackBar(
             '${responseModel.response!.data['message']}',
             context,
+          );
+          PreferencesHelper.saveUserRole(
+            responseModel.response?.data['data']['user']['roleAtDepartment'] ??
+                '',
           );
           Navigator.pushAndRemoveUntil(
             context,
@@ -324,6 +329,7 @@ class AuthController with ChangeNotifier {
           (route) => false,
         );
         sharedPreferences?.remove('token');
+        PreferencesHelper.clearToLogout();
         ToastHelper.showSuccess('${responseModel.response?.data['message']}');
         Provider.of<HomeController>(context, listen: false).setCurrentIndex(0);
       }

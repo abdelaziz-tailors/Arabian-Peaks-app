@@ -1,6 +1,6 @@
 import 'notification_service_interface.dart';
 import '../domain/notification_repo_interface.dart';
-import '../../../../data/models/api_response.dart';
+import '../../../../core/data/models/api_response.dart';
 
 class NotificationService implements NotificationServiceInterface {
   final NotificationRepositoryInterface repository;

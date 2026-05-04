@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Define the Dart file path for the dark theme
-FILE_PATH="lib/themes/dark_theme.dart"
+FILE_PATH="lib/core/themes/dark_theme.dart"
 
 # Check if the file already exists
 if [ -f "$FILE_PATH" ]; then

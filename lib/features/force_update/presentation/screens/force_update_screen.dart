@@ -1,6 +1,6 @@
 import 'package:arabian_peaks_app/core/widgets/custom_image.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import 'package:arabian_peaks_app/shared/component/button/custom_button.dart';
+import 'package:arabian_peaks_app/core/shared/component/button/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:url_launcher/url_launcher.dart';

@@ -1,6 +1,6 @@
 import 'booking_service_interface.dart';
 import '../domain/booking_repo_interface.dart';
-import '../../../../data/models/api_response.dart';
+import '../../../../core/data/models/api_response.dart';
 
 class BookingService implements BookingServiceInterface {
   final BookingRepositoryInterface repository;

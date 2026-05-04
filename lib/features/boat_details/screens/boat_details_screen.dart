@@ -2,8 +2,8 @@ import 'package:arabian_peaks_app/features/boat_details/controller/boat_details_
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../shared/component/button/custom_button.dart';
-import '../../../shared/widgets/shimmer/ shimmer_loading. dart.dart';
+import '../../../core/shared/component/button/custom_button.dart';
+import '../../../core/shared/widgets/shimmer/ shimmer_loading. dart.dart';
 import '../../../core/helpers/utils/colors.dart';
 import '../../../core/helpers/utils/custom_themes.dart';
 import '../../reserve/screens/reserve_screen.dart';

@@ -3,11 +3,11 @@ import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../helpers/validator.dart';
-import '../../../../shared/component/appbars/custom_app_bar.dart';
-import '../../../../shared/component/button/custom_button.dart';
-import '../../../../shared/component/custom_text.dart';
-import '../../../../shared/component/inputs/ new/ customTextFormField. dart.dart';
+import '../../../../core/helpers/validator.dart';
+import '../../../../core/shared/component/appbars/custom_app_bar.dart';
+import '../../../../core/shared/component/button/custom_button.dart';
+import '../../../../core/shared/component/custom_text.dart';
+import '../../../../core/shared/component/inputs/ new/ customTextFormField. dart.dart';
 import '../../controller/auth_controller.dart';
 
 

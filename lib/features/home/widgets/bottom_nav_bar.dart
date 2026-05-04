@@ -9,7 +9,7 @@ import 'package:provider/provider.dart';
 import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.dart';
 
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../shared/component/dialog/log_out_confirmation_dialog_widget.dart';
+import '../../../core/shared/component/dialog/log_out_confirmation_dialog_widget.dart';
 import '../../../core/helpers/utils/custom_themes.dart';
 import '../../../core/helpers/utils/images.dart';
 import '../../search/screens/search_screen.dart';

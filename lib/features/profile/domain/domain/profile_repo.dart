@@ -1,9 +1,9 @@
 import 'package:arabian_peaks_app/app/main.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/app_constants.dart';
 import 'package:dio/dio.dart';
-import '../../../../data/datasource/remote/dio/dio_client.dart';
-import '../../../../data/datasource/remote/exception/api_error_handler.dart';
-import '../../../../data/models/api_response.dart';
+import '../../../../core/data/datasource/remote/dio/dio_client.dart';
+import '../../../../core/data/datasource/remote/exception/api_error_handler.dart';
+import '../../../../core/data/models/api_response.dart';
 import 'profile_repo_interface.dart';
 
 class ProfileRepository implements ProfileRepositoryInterface {

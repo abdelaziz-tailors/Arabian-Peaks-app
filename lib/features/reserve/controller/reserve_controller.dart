@@ -1,4 +1,4 @@
-import 'package:arabian_peaks_app/helpers/api_checker.dart';
+import 'package:arabian_peaks_app/core/helpers/api_checker.dart';
 import 'package:flutter/material.dart';
 import '../../../app/main.dart';
 import '../../../core/helpers/utils/flutter_toast.dart';

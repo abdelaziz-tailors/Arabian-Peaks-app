@@ -1,8 +1,7 @@
-import 'package:arabian_peaks_app/data/models/api_response.dart';
+import 'package:arabian_peaks_app/core/data/models/api_response.dart';
 import 'package:dio/dio.dart';
-
-import '../../../../data/datasource/remote/dio/dio_client.dart';
-import '../../../../data/datasource/remote/exception/api_error_handler.dart';
+import '../../../../core/data/datasource/remote/dio/dio_client.dart';
+import '../../../../core/data/datasource/remote/exception/api_error_handler.dart';
 import 'home_repo_interface.dart';
 
  class HomeRepository implements HomeRepositoryInterface {

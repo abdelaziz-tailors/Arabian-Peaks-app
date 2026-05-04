@@ -5,8 +5,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
-import '../../../shared/component/appbars/custom_app_bar.dart';
-import '../../../shared/widgets/social_media_button.dart';
+import '../../../core/shared/component/appbars/custom_app_bar.dart';
+import '../../../core/shared/widgets/social_media_button.dart';
 import '../../../core/helpers/utils/custom_themes.dart';
 
 class AboutUsScreen extends StatefulWidget {

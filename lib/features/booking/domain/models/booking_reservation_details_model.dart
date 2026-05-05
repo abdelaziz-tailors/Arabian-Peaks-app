@@ -357,16 +357,16 @@ class Passengers {
 
 class Creator {
   int? id;
-  String? name;
+  String? fullName;
   String? email;
   String? phone;
   String? image;
 
-  Creator({this.id, this.name, this.email, this.phone, this.image});
+  Creator({this.id, this.fullName, this.email, this.phone, this.image});
 
   Creator.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    name = json['name'];
+    fullName = json['fullName'];
     email = json['email'];
     phone = json['phone'];
     image = json['image'];
@@ -375,7 +375,7 @@ class Creator {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
-    data['name'] = name;
+    data['fullName'] = fullName;
     data['email'] = email;
     data['phone'] = phone;
     data['image'] = image;

@@ -51,10 +51,11 @@ class ReservationCreator extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        creator?.name ?? '',
-                        style: TextStyles()
-                            .getSupTitleStyle(fontSize: 13)
-                            .copyWith(color: ColorResources.primaryColor2700),
+                        creator?.fullName ?? '',
+                        style: TextStyle(
+                          color: ColorResources.primaryColor2700,
+                          fontSize: 16,
+                        ),
                       ),
                       const SizedBox(height: 4),
                       Text(

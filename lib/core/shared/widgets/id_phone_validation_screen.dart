@@ -14,10 +14,10 @@ class CountryCodeFormatter extends TextInputFormatter {
 
   @override
   TextEditingValue formatEditUpdate(
-      TextEditingValue oldValue,
-      TextEditingValue newValue,
-      ) {
-    String cleanedText = newValue.text.replaceAll(RegExp(r'[^\d]'), '');
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    String cleanedText = newValue.text.replaceAll(RegExp(r'\D'), '');
     String codeDigits = countryCode.replaceAll('+', '');
 
     if (cleanedText.startsWith(codeDigits)) {
@@ -37,7 +37,8 @@ class IDPhoneValidationScreen extends StatefulWidget {
   const IDPhoneValidationScreen({super.key, this.controller});
 
   @override
-  State<IDPhoneValidationScreen> createState() => _IDPhoneValidationScreenState();
+  State<IDPhoneValidationScreen> createState() =>
+      _IDPhoneValidationScreenState();
 }
 
 class _IDPhoneValidationScreenState extends State<IDPhoneValidationScreen> {
@@ -49,7 +50,8 @@ class _IDPhoneValidationScreenState extends State<IDPhoneValidationScreen> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final controller = Provider.of<AuthController>(context, listen: false);
-      String? phoneNumber = widget.controller?.text ?? controller.signupPhoneController.text;
+      String? phoneNumber =
+          widget.controller?.text ?? controller.signupPhoneController.text;
 
       if (!_handledInitialPhone && phoneNumber.isNotEmpty) {
         _handledInitialPhone = true;
@@ -66,19 +68,21 @@ class _IDPhoneValidationScreenState extends State<IDPhoneValidationScreen> {
         }
 
         // fallback لدولة افتراضية
-        if (controller.selectedCode.isEmpty && controller.countries.isNotEmpty) {
+        if (controller.selectedCode.isEmpty &&
+            controller.countries.isNotEmpty) {
           controller.selectedCode = "+966";
-          controller.selectedCountry = controller.countries.firstWhere(
+          controller.selectedCountry =
+              controller.countries.firstWhere(
                 (c) => c["code"] == "+966",
-            orElse: () => controller.countries.first,
-          )["name"]!;
+                orElse: () => controller.countries.first,
+              )["name"]!;
         }
       }
     });
   }
 
   void _updatePhoneNumber(AuthController controller, String phoneNumber) {
-    String cleanedPhone = phoneNumber.replaceAll(RegExp(r'[^\d]'), '');
+    String cleanedPhone = phoneNumber.replaceAll(RegExp(r'\D'), '');
     String codeDigits = controller.selectedCode.replaceAll('+', '');
 
     if (cleanedPhone.startsWith(codeDigits)) {
@@ -100,14 +104,15 @@ class _IDPhoneValidationScreenState extends State<IDPhoneValidationScreen> {
     String selectedCode = controller.selectedCode;
     int requiredLength = controller.countryPhoneLengths[selectedCode] ?? 10;
 
-    String cleanedValue = value.replaceAll(RegExp(r'[^\d]'), '');
+    String cleanedValue = value.replaceAll(RegExp(r'\D'), '');
     String codeDigits = selectedCode.replaceAll('+', '');
 
     if (cleanedValue.startsWith(codeDigits)) {
       cleanedValue = cleanedValue.substring(codeDigits.length);
     }
 
-    if ((cleanedValue.length == requiredLength && RegExp(r'^[1-9]\d*$').hasMatch(cleanedValue)) ||
+    if ((cleanedValue.length == requiredLength &&
+            RegExp(r'^[1-9]\d*$').hasMatch(cleanedValue)) ||
         (cleanedValue.length == requiredLength + 1 &&
             cleanedValue.startsWith('0') &&
             RegExp(r'^0[1-9]\d*$').hasMatch(cleanedValue))) {
@@ -130,17 +135,16 @@ class _IDPhoneValidationScreenState extends State<IDPhoneValidationScreen> {
             builder: (context, controller, child) {
               return Row(
                 children: [
-                   CountryPickerDropdown(
-                     phoneNumber: widget.controller,
-                   ),
+                  CountryPickerDropdown(phoneNumber: widget.controller),
                   const SizedBox(width: 10),
                   Expanded(
                     child: CustomTextFormFiled(
                       key: ValueKey(controller.selectedCode),
                       hintText:
-                      '${context.strings.enter_phone_number} (e.g., ${controller.selectedCode == "+20" ? "1012345678 or 01012345678" : "123456789"})',
+                          '${context.strings.enter_phone_number} (e.g., ${controller.selectedCode == "+20" ? "1012345678 or 01012345678" : "123456789"})',
                       validator: validatePhone,
-                      controller: widget.controller ?? controller.signupPhoneController,
+                      controller:
+                          widget.controller ?? controller.signupPhoneController,
                       textInputType: TextInputType.phone,
                       formatter: [
                         FilteringTextInputFormatter.allow(RegExp(r'[0-9\s]')),

@@ -10,7 +10,7 @@ class PreferencesHelper {
   static saveUserRole(String role) async =>
       await preferences?.setString('USER ROLE', role);
 
-  static getUserRole() => preferences?.getString('USER ROLE');
+  static String? getUserRole() => preferences?.getString('USER ROLE');
 
   static clearToLogout() => preferences?.clear();
 }

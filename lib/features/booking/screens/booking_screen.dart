@@ -1,3 +1,4 @@
+import 'package:arabian_peaks_app/core/helpers/utils/preferences_helper.dart';
 import 'package:arabian_peaks_app/features/booking/controller/booking_controller.dart';
 import 'package:arabian_peaks_app/features/booking/screens/company_booking_screen.dart';
 import 'package:arabian_peaks_app/features/booking/widgets/bookings_app_bar.dart';
@@ -32,63 +33,61 @@ class _BookingScreenState extends State<BookingScreen>
 
   @override
   Widget build(BuildContext context) {
+    final String? role = PreferencesHelper.getUserRole();
+    final bool isCompany = role != null && role != 'normal';
     return Scaffold(
       appBar: const BookingsAppBar(),
-      body: Consumer<BookingController>(
-        builder: (_, controller, _) {
-          return controller.currentMainTab == 1? CompanyBookingScreen(
-            showIcon: false,
-            showAppBar: false,
-          ): RefreshIndicator(
-            backgroundColor: ColorResources.primaryColor2700,
-            color: Colors.white,
-            onRefresh: () async {
-              await Provider.of<BookingController>(
-                context,
-                listen: false,
-              ).fetchReservations(context, status: '');
-            },
-            child: Column(
-              children: [
-                TabBar(
-                  controller: _tabController,
-                  indicatorColor: ColorResources.primaryColor2700,
-                  labelColor: ColorResources.primaryColor2700,
-                  unselectedLabelColor: Colors.black54,
-                  isScrollable: true,
-                  tabAlignment: TabAlignment.start,
-                  tabs: [
-                    Tab(text: context.strings.all),
-                    Tab(text: context.strings.pending),
-                    Tab(text: context.strings.confirmed),
-                    Tab(text: context.strings.completed),
-                    Tab(text: context.strings.canceled),
+      body:
+          isCompany
+              ? CompanyBookingScreen(showIcon: false, showAppBar: false)
+              : RefreshIndicator(
+                backgroundColor: ColorResources.primaryColor2700,
+                color: Colors.white,
+                onRefresh: () async {
+                  await Provider.of<BookingController>(
+                    context,
+                    listen: false,
+                  ).fetchReservations(context, status: '');
+                },
+                child: Column(
+                  children: [
+                    TabBar(
+                      controller: _tabController,
+                      indicatorColor: ColorResources.primaryColor2700,
+                      labelColor: ColorResources.primaryColor2700,
+                      unselectedLabelColor: Colors.black54,
+                      isScrollable: true,
+                      tabAlignment: TabAlignment.start,
+                      tabs: [
+                        Tab(text: context.strings.all),
+                        Tab(text: context.strings.pending),
+                        Tab(text: context.strings.confirmed),
+                        Tab(text: context.strings.completed),
+                        Tab(text: context.strings.canceled),
+                      ],
+                      onTap: (val) {
+                        Provider.of<BookingController>(
+                          context,
+                          listen: false,
+                        ).bookingReservationModel?.data?.clear();
+                      },
+                    ),
+                    Expanded(
+                      child: TabBarView(
+                        controller: _tabController,
+                        physics: const NeverScrollableScrollPhysics(),
+                        children: [
+                          _buildTabScreen(''),
+                          _buildTabScreen('pending'),
+                          _buildTabScreen('confirmed'),
+                          _buildTabScreen('completed'),
+                          _buildTabScreen('cancelled'),
+                        ],
+                      ),
+                    ),
                   ],
-                  onTap: (val) {
-                    Provider.of<BookingController>(
-                      context,
-                      listen: false,
-                    ).bookingReservationModel?.data?.clear();
-                  },
                 ),
-                Expanded(
-                  child: TabBarView(
-                    controller: _tabController,
-                    physics: const NeverScrollableScrollPhysics(),
-                    children: [
-                      _buildTabScreen(''),
-                      _buildTabScreen('pending'),
-                      _buildTabScreen('confirmed'),
-                      _buildTabScreen('completed'),
-                      _buildTabScreen('cancelled'),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          );
-        }
-      ),
+              ),
     );
   }
 

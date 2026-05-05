@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'dart:io';
 import 'package:arabian_peaks_app/core/di_container.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/preferences_helper.dart';
 import 'package:arabian_peaks_app/features/auth/widgets/forget_password/new_password_confirmed_successful.dart';
 import 'package:arabian_peaks_app/features/auth/widgets/otp_screen.dart';
 import 'package:arabian_peaks_app/features/profile/domain/domain/profile_repo_interface.dart';
@@ -81,7 +82,9 @@ class ProfileController with ChangeNotifier {
         responseModel.response?.statusCode == 200) {
       _isLoading = false;
       _myProfileModel = ProfileModel.fromJson(responseModel.response!.data);
-
+      await PreferencesHelper.saveUserRole(
+        responseModel.response?.data['data']['roleAtDepartment'],
+      );
       checkAccountVerification(context);
     } else {
       ApiChecker.checkApi(responseModel);

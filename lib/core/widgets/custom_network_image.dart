@@ -10,7 +10,9 @@ class CustomNetworkImage extends StatelessWidget {
     this.radius,
     this.fit,
     this.loadingSize,
-    this.withLoading = true, this.blurColor,
+    this.withLoading = true,
+    this.blurColor,
+    this.errorImage,
   });
   final String url;
   final double? width, height, loadingSize;
@@ -18,6 +20,7 @@ class CustomNetworkImage extends StatelessWidget {
   final BoxFit? fit;
   final bool withLoading;
   final Color? blurColor;
+  final String? errorImage;
 
   @override
   Widget build(BuildContext context) {
@@ -28,34 +31,49 @@ class CustomNetworkImage extends StatelessWidget {
           height: height ?? 102,
           width: width ?? 102,
           imageUrl: url,
-          errorWidget: (context, url, error) =>
-              const ClipOval(child: Icon(Icons.error)),
-          progressIndicatorBuilder: withLoading
-              ? (context, url, progress) => SizedBox(
-                  width: (loadingSize ?? 170) + 10,
-                  child: const Center(child: CircularProgressIndicator()),
-                )
-              : null,
-          imageBuilder: (context, imageProvider) => Container(
-            padding: EdgeInsets.zero,
-            margin: EdgeInsets.zero,
-            width: width ?? 148,
-            height: height ?? 131,
-            decoration: BoxDecoration(
-              borderRadius: radius is BorderRadiusGeometry
-                  ? radius
-                  : BorderRadius.circular(radius ?? 8),
-              image: DecorationImage(image: imageProvider, fit: fit ?? BoxFit.fill),
-            ),
-          ),
+          errorWidget:
+              (_, _, _) =>
+                  errorImage != null
+                      ? ClipRRect(
+                    borderRadius: BorderRadius.circular(radius ?? 12),
+                    child: Image.network(
+                          errorImage!,
+                          height: height ?? 102,
+                          width: width ?? 102, fit: fit ?? BoxFit.contain
+                        ),
+                      )
+                      : const ClipOval(child: Icon(Icons.error)),
+          progressIndicatorBuilder:
+              withLoading
+                  ? (context, url, progress) => SizedBox(
+                    width: (loadingSize ?? 170) + 10,
+                    child: const Center(child: CircularProgressIndicator()),
+                  )
+                  : null,
+          imageBuilder:
+              (_, imageProvider) => Container(
+                padding: EdgeInsets.zero,
+                margin: EdgeInsets.zero,
+                width: width ?? 148,
+                height: height ?? 131,
+                decoration: BoxDecoration(
+                  borderRadius:
+                      radius is BorderRadiusGeometry
+                          ? radius
+                          : BorderRadius.circular(radius ?? 8),
+                  image: DecorationImage(
+                    image: imageProvider,
+                    fit: fit ?? BoxFit.fill,
+                  ),
+                ),
+              ),
         ),
-        if(blurColor != null)Container(
-          height: height, width: width,
-          decoration: BoxDecoration(
-            color: blurColor,
-            borderRadius: radius
+        if (blurColor != null)
+          Container(
+            height: height,
+            width: width,
+            decoration: BoxDecoration(color: blurColor, borderRadius: radius),
           ),
-        )
       ],
     );
   }

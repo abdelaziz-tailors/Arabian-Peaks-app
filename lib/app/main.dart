@@ -33,6 +33,7 @@ import "package:permission_handler/permission_handler.dart";
 import "package:provider/provider.dart";
 import "package:shared_preferences/shared_preferences.dart";
 import "../core/di_container.dart" as di;
+import "../core/helpers/utils/preferences_helper.dart";
 import "../features/company/domain/models/region_model.dart";
 import "../features/search/controller/search_controller.dart";
 import "../features/wishlist/controller/wishlist_controller.dart";
@@ -125,9 +126,8 @@ Future<ForceUpdateInfo> _initializeRemoteConfig() async {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
+  await PreferencesHelper.init();
   await Firebase.initializeApp();
-
   prefs = await SharedPreferences.getInstance();
   await Hive.initFlutter();
   Hive.registerAdapter(RegionModelAdapter());

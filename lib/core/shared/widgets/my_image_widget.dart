@@ -27,7 +27,7 @@ class MyImageWidget extends StatelessWidget {
           return Image.network(
             errorImage ??
                 'https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png',
-            fit: BoxFit.fill,
+            fit: BoxFit.cover,
           );
         },
       ),

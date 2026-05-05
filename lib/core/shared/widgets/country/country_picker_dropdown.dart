@@ -18,7 +18,10 @@ class CountryPickerDropdown extends StatefulWidget {
 
 class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
   void _showCountryPicker(BuildContext context) async {
-    final countryController = Provider.of<AuthController>(context, listen: false);
+    final countryController = Provider.of<AuthController>(
+      context,
+      listen: false,
+    );
     String tempSelectedCode = countryController.selectedCode;
 
     final String? code = await showModalBottomSheet(
@@ -64,7 +67,9 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
                                 color: ColorResources.white,
                                 borderRadius: BorderRadius.circular(10),
                               ),
-                              child: SvgPicture.asset('assets/svg/CloseIcon.svg'),
+                              child: SvgPicture.asset(
+                                'assets/svg/CloseIcon.svg',
+                              ),
                             ),
                           ),
                         ],
@@ -75,66 +80,98 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
                       ),
                       const SizedBox(height: 16),
                       Expanded(
-                        child: countryController.countries.isEmpty
-                            ? const Center(child: Text("No countries available"))
-                            : ListView.builder(
-                          controller: scrollController,
-                          itemCount: countryController.countries.length,
-                          itemBuilder: (context, index) {
-                            var country = countryController.countries[index];
-                            bool isSelected = tempSelectedCode == country["code"];
+                        child:
+                            countryController.countries.isEmpty
+                                ? const Center(
+                                  child: Text("No countries available"),
+                                )
+                                : ListView.builder(
+                                  controller: scrollController,
+                                  itemCount: countryController.countries.length,
+                                  itemBuilder: (context, index) {
+                                    var country =
+                                        countryController.countries[index];
+                                    bool isSelected =
+                                        tempSelectedCode == country["code"];
 
-                            return GestureDetector(
-                              onTap: () {
-                                setState(() {
-                                  tempSelectedCode = country["code"]!;
-                                });
-                              },
-                              child: Container(
-                                margin: const EdgeInsets.symmetric(vertical: 6),
-                                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(
-                                    color: isSelected
-                                        ? ColorResources.primaryColor2700
-                                        : Colors.grey.shade300,
-                                  ),
-                                  color: isSelected
-                                      ? Colors.blue.withValues(alpha:0.1)
-                                      : Colors.white,
-                                ),
-                                child: Row(
-                                  children: [
-                                    CachedNetworkImage(
-                                      imageUrl: country["flag"]!,
-                                      width: 24,
-                                      height: 24,
-                                    ),
-                                    const SizedBox(width: 12),
-                                    Text(
-                                      country["code"] ?? "",
-                                      style: TextStyles().getSupDescriptionStyle(),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Expanded(
-                                      child: Text(
-                                        country["name"] ?? "",
-                                        style: TextStyles().getSupDescriptionStyle(fontSize: 13),
+                                    return GestureDetector(
+                                      onTap: () {
+                                        setState(() {
+                                          tempSelectedCode = country["code"]!;
+                                        });
+                                      },
+                                      child: Container(
+                                        margin: const EdgeInsets.symmetric(
+                                          vertical: 6,
+                                        ),
+                                        padding: const EdgeInsets.symmetric(
+                                          vertical: 12,
+                                          horizontal: 16,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                            10,
+                                          ),
+                                          border: Border.all(
+                                            color:
+                                                isSelected
+                                                    ? ColorResources
+                                                        .primaryColor2700
+                                                    : Colors.grey.shade300,
+                                          ),
+                                          color:
+                                              isSelected
+                                                  ? Colors.blue.withValues(
+                                                    alpha: 0.1,
+                                                  )
+                                                  : Colors.white,
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            CachedNetworkImage(
+                                              imageUrl:
+                                                  country["flag"] ??
+                                                  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbFLBJ1tPBbZ5ipQKJFuBFYICLZE4IXGI49g&s',
+                                              width: 24,
+                                              height: 24,
+                                              errorWidget:
+                                                  (_, _, _) => Image.network(
+                                                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbFLBJ1tPBbZ5ipQKJFuBFYICLZE4IXGI49g&s',
+                                                    width: 24,
+                                                    height: 24,
+                                                  ),
+                                            ),
+                                            const SizedBox(width: 12),
+                                            Text(
+                                              country["code"] ?? "",
+                                              style:
+                                                  TextStyles()
+                                                      .getSupDescriptionStyle(),
+                                            ),
+                                            const SizedBox(width: 8),
+                                            Expanded(
+                                              child: Text(
+                                                country["name"] ?? "",
+                                                style: TextStyles()
+                                                    .getSupDescriptionStyle(
+                                                      fontSize: 13,
+                                                    ),
+                                              ),
+                                            ),
+                                            if (isSelected)
+                                              Icon(
+                                                Icons.check_circle,
+                                                color:
+                                                    ColorResources
+                                                        .primaryColor2700,
+                                                size: 24,
+                                              ),
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                    if (isSelected)
-                                      Icon(
-                                        Icons.check_circle,
-                                        color: ColorResources.primaryColor2700,
-                                        size: 24,
-                                      ),
-                                  ],
+                                    );
+                                  },
                                 ),
-                              ),
-                            );
-                          },
-                        ),
                       ),
                       const SizedBox(height: 16),
                       CustomButton(
@@ -159,11 +196,11 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
       setState(() {
         countryController.selectedCode = code;
         if (countryController.countries.isNotEmpty) {
-          countryController.selectedCountry = countryController.countries
-              .firstWhere(
+          countryController.selectedCountry =
+              countryController.countries.firstWhere(
                 (country) => country["code"] == code,
-            orElse: () => countryController.countries.first,
-          )["name"]!;
+                orElse: () => countryController.countries.first,
+              )["name"]!;
         }
       });
     }
@@ -184,10 +221,11 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
         // fallback
         if (controller.selectedCode.isEmpty) {
           controller.selectedCode = "+20";
-          controller.selectedCountry = controller.countries.firstWhere(
+          controller.selectedCountry =
+              controller.countries.firstWhere(
                 (c) => c["code"] == "+20",
-            orElse: () => controller.countries.first,
-          )["name"]!;
+                orElse: () => controller.countries.first,
+              )["name"]!;
         }
       }
     });
@@ -195,7 +233,10 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
 
   @override
   Widget build(BuildContext context) {
-    final countryController = Provider.of<AuthController>(context, listen: false);
+    final countryController = Provider.of<AuthController>(
+      context,
+      listen: false,
+    );
 
     if (countryController.countries.isEmpty) {
       return Skeletonizer(
@@ -212,7 +253,7 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
 
     // fallback
     final selectedCountry = countryController.countries.firstWhere(
-          (country) => country["code"] == countryController.selectedCode,
+      (country) => country["code"] == countryController.selectedCode,
       orElse: () => countryController.countries.first,
     );
 
@@ -225,7 +266,7 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha:0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 18,
               spreadRadius: 0,
               offset: const Offset(0, 2),
@@ -238,13 +279,12 @@ class _CountryPickerDropdownState extends State<CountryPickerDropdown> {
               imageUrl: selectedCountry["flag"] ?? "",
               width: 24,
               height: 24,
-              errorWidget: (context, url, error) {
-                return const Icon(
-                  Icons.error,
-                  color: Colors.red,
-                  size: 24,
-                );
-              },
+              errorWidget:
+                  (_, _, _) => Image.network(
+                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbFLBJ1tPBbZ5ipQKJFuBFYICLZE4IXGI49g&s',
+                    width: 24,
+                    height: 24,
+                  ),
             ),
             const SizedBox(width: 4),
             Text(

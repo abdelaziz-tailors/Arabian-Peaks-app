@@ -1849,6 +1849,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Passengers'**
   String get no_passengers;
+
+  /// No description provided for @reservation_creator.
+  ///
+  /// In en, this message translates to:
+  /// **'Reservation Creator'**
+  String get reservation_creator;
 }
 
 class _AppLocalizationsDelegate

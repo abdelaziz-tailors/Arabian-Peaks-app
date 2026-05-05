@@ -918,4 +918,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get no_passengers => 'No Passengers';
+
+  @override
+  String get reservation_creator => 'Reservation Creator';
 }

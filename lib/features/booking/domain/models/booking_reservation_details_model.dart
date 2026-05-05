@@ -44,10 +44,14 @@ class BookingReservationDetails {
   String? acceptedPassengersCount;
   String? pendingPassengersCount;
   String? rejectedPassengersCount;
-  num? totalHours; // Changed from double? to num?
+  num? totalHours;
   Locations? location;
   Boat? boat;
   List<Passengers>? passengers;
+
+  // ✅ NEW
+  Creator? creator;
+  Port? port;
 
   BookingReservationDetails({
     this.id,
@@ -70,6 +74,8 @@ class BookingReservationDetails {
     this.location,
     this.boat,
     this.passengers,
+    this.creator, // ✅
+    this.port, // ✅
   });
 
   BookingReservationDetails.fromJson(Map<String, dynamic> json) {
@@ -90,7 +96,6 @@ class BookingReservationDetails {
     pendingPassengersCount = json['pendingPassengersCount'];
     rejectedPassengersCount = json['rejectedPassengersCount'];
 
-    // Handling the totalHours field that could be an int or a double
     totalHours =
         json['totalHours'] is int
             ? (json['totalHours'] as int).toDouble()
@@ -98,7 +103,15 @@ class BookingReservationDetails {
 
     location =
         json['location'] != null ? Locations.fromJson(json['location']) : null;
+
     boat = json['boat'] != null ? Boat.fromJson(json['boat']) : null;
+
+    // ✅ NEW
+    creator =
+        json['creator'] != null ? Creator.fromJson(json['creator']) : null;
+
+    port = json['port'] != null ? Port.fromJson(json['port']) : null;
+
     if (json['passengers'] != null) {
       passengers = <Passengers>[];
       json['passengers'].forEach((v) {
@@ -109,6 +122,7 @@ class BookingReservationDetails {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
+
     data['id'] = id;
     data['code'] = code;
     data['creatorId'] = creatorId;
@@ -126,15 +140,18 @@ class BookingReservationDetails {
     data['pendingPassengersCount'] = pendingPassengersCount;
     data['rejectedPassengersCount'] = rejectedPassengersCount;
     data['totalHours'] = totalHours;
-    if (location != null) {
-      data['location'] = location!.toJson();
-    }
-    if (boat != null) {
-      data['boat'] = boat!.toJson();
-    }
+
+    if (location != null) data['location'] = location!.toJson();
+    if (boat != null) data['boat'] = boat!.toJson();
+
+    // ✅ NEW
+    if (creator != null) data['creator'] = creator!.toJson();
+    if (port != null) data['port'] = port!.toJson();
+
     if (passengers != null) {
       data['passengers'] = passengers!.map((v) => v.toJson()).toList();
     }
+
     return data;
   }
 }
@@ -191,7 +208,7 @@ class Boat {
     bestBoat = json['bestBoat'];
     portId = json['portId'];
     boatShape = json['boatShape'];
-    photos = json['photos'].cast<String>();
+    photos = json['photos'] != null ? List<String>.from(json['photos']) : [];
     rating = json['rating'];
     isFavourite = json['isFavourite'];
     port = json['port'] != null ? Port.fromJson(json['port']) : null;
@@ -334,6 +351,34 @@ class Passengers {
     data['createdAt'] = createdAt;
     data['updatedAt'] = updatedAt;
     data['deletedAt'] = deletedAt;
+    return data;
+  }
+}
+
+class Creator {
+  int? id;
+  String? name;
+  String? email;
+  String? phone;
+  String? image;
+
+  Creator({this.id, this.name, this.email, this.phone, this.image});
+
+  Creator.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    name = json['name'];
+    email = json['email'];
+    phone = json['phone'];
+    image = json['image'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['email'] = email;
+    data['phone'] = phone;
+    data['image'] = image;
     return data;
   }
 }

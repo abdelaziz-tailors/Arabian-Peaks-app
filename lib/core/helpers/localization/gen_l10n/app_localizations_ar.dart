@@ -916,4 +916,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get no_passengers => 'لا يوجد مسافرون';
+
+  @override
+  String get reservation_creator => 'منشئ الحجز';
 }

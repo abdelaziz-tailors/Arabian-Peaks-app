@@ -293,5 +293,6 @@
   "confirm_password_must_be_required": "يجب تأكيد كلمة السر",
   "confirm_password_not_matched": "كلمتا السر غير متطابقتين",
   "or_with_zero": "أو بصفر",
-  "no_passengers": "لا يوجد مسافرون"
+  "no_passengers": "لا يوجد مسافرون",
+  "reservation_creator": "منشئ الحجز"
 }

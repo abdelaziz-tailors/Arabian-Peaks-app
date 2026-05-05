@@ -22,13 +22,17 @@ class RegionModelAdapter extends TypeAdapter<RegionModel> {
       arabicTitle: fields[2] as String,
       parentId: fields[3] as int,
       isActive: fields[4] as bool,
+      code: fields[5] as String?,
+      flag: fields[6] as String?,
+      phoneLength: fields[7] as int?,
+      phoneLengthWithZero: fields[8] as int?,
     );
   }
 
   @override
   void write(BinaryWriter writer, RegionModel obj) {
     writer
-      ..writeByte(5)
+      ..writeByte(9)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -38,7 +42,15 @@ class RegionModelAdapter extends TypeAdapter<RegionModel> {
       ..writeByte(3)
       ..write(obj.parentId)
       ..writeByte(4)
-      ..write(obj.isActive);
+      ..write(obj.isActive)
+      ..writeByte(5)
+      ..write(obj.code)
+      ..writeByte(6)
+      ..write(obj.flag)
+      ..writeByte(7)
+      ..write(obj.phoneLength)
+      ..writeByte(8)
+      ..write(obj.phoneLengthWithZero);
   }
 
   @override

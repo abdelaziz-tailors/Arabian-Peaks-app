@@ -217,92 +217,94 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       child: Row(
         spacing: 16,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          InkWell(
-            onTap: () {
-              Provider.of<ProfileController>(context, listen: false)
-                  .isSwitched = true;
-              setState(() {});
-            },
-            child: Padding(
-              padding: const EdgeInsetsDirectional.only(top: 8.0, start: 22),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    context.strings.personal,
+          Expanded(
+            child: InkWell(
+              onTap: () {
+                Provider.of<ProfileController>(context, listen: false)
+                    .isSwitched = true;
+                setState(() {});
+              },
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(top: 8.0, start: 22),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const Spacer(flex: 1),
+                    Text(
+                      context.strings.personal,
 
-                    style: TextStyles().getSupTitleStyle().copyWith(
-                      color:
-                          !Provider.of<ProfileController>(
-                                context,
-                                listen: false,
-                              ).isSwitched
-                              ? Colors.black
-                              : ColorResources.primaryColor600,
+                      style: TextStyles().getSupTitleStyle().copyWith(
+                        color:
+                            !Provider.of<ProfileController>(
+                                  context,
+                                  listen: false,
+                                ).isSwitched
+                                ? Colors.black
+                                : ColorResources.primaryColor600,
+                      ),
                     ),
-                  ),
-                  Container(
-                    width: 152,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color:
-                          !Provider.of<ProfileController>(
-                                context,
-                                listen: false,
-                              ).isSwitched
-                              ? Colors.transparent
-                              : ColorResources.primaryColor600,
-                      borderRadius: BorderRadius.circular(4),
+                    const Spacer(flex: 2),
+                    Container(
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color:
+                            !Provider.of<ProfileController>(
+                                  context,
+                                  listen: false,
+                                ).isSwitched
+                                ? Colors.transparent
+                                : ColorResources.primaryColor600,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
-          InkWell(
-            onTap: () {
-              Provider.of<ProfileController>(context, listen: false)
-                  .isSwitched = false;
-              setState(() {});
-            },
-            child: Padding(
-              padding: const EdgeInsetsDirectional.only(top: 8.0, end: 22),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    context.strings.company,
+          Expanded(
+            child: InkWell(
+              onTap: () {
+                Provider.of<ProfileController>(context, listen: false)
+                    .isSwitched = false;
+                setState(() {});
+              },
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(top: 8.0, end: 22),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const Spacer(flex: 1),
+                    Text(
+                      context.strings.company,
 
-                    style: TextStyles().getSupTitleStyle().copyWith(
-                      color:
-                          Provider.of<ProfileController>(
-                                context,
-                                listen: false,
-                              ).isSwitched
-                              ? Colors.black
-                              : ColorResources.primaryColor600,
+                      style: TextStyles().getSupTitleStyle().copyWith(
+                        color:
+                            Provider.of<ProfileController>(
+                                  context,
+                                  listen: false,
+                                ).isSwitched
+                                ? Colors.black
+                                : ColorResources.primaryColor600,
+                      ),
                     ),
-                  ),
-                  const Spacer(),
-                  Container(
-                    width: 152,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color:
-                          Provider.of<ProfileController>(
-                                context,
-                                listen: false,
-                              ).isSwitched
-                              ? Colors.transparent
-                              : ColorResources.primaryColor600,
-                      borderRadius: BorderRadius.circular(4),
+                    const Spacer(flex: 2),
+                    Container(
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color:
+                            Provider.of<ProfileController>(
+                                  context,
+                                  listen: false,
+                                ).isSwitched
+                                ? Colors.transparent
+                                : ColorResources.primaryColor600,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

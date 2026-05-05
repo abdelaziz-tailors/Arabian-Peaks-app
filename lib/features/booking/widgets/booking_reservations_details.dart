@@ -1,8 +1,11 @@
 import 'package:arabian_peaks_app/features/booking/controller/booking_controller.dart';
-import 'package:arabian_peaks_app/features/booking/widgets/passengers_item_reservations.dart';
+import 'package:arabian_peaks_app/features/booking/domain/models/booking_reservation_details_model.dart';
 import 'package:arabian_peaks_app/features/booking/widgets/rate_boat_screen.dart';
+import 'package:arabian_peaks_app/features/booking/widgets/reservation_creator.dart';
+import 'package:arabian_peaks_app/features/booking/widgets/reservation_passengers.dart';
 import 'package:arabian_peaks_app/features/booking/widgets/slider_view_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:provider/provider.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../app/main.dart';
@@ -12,8 +15,6 @@ import '../../../core/helpers/utils/colors.dart';
 import '../../../core/helpers/utils/custom_themes.dart';
 import '../../../core/helpers/utils/flutter_toast.dart';
 import 'package:intl/intl.dart';
-
-import '../../passenger/controller/passenger_controller.dart';
 import '../../reserve/screens/reserve_screen.dart';
 
 class BookingReservationsDetails extends StatefulWidget {
@@ -51,10 +52,9 @@ class _BookingReservationsDetailsState
         prefs?.getString('lang'),
       ).format(dateTime);
 
-      // إرجاع النتيجة بالشكل المطلوب
       return formattedDate;
     } catch (e) {
-      return "Invalid Date Format"; // في حالة حدوث خطأ
+      return "Invalid Date Format";
     }
   }
 
@@ -72,6 +72,8 @@ class _BookingReservationsDetailsState
         final booking = viewModel.bookingReservationDetailsModel?.data;
         final passengers =
             viewModel.bookingReservationDetailsModel?.data?.passengers ?? [];
+        final Creator? creator =
+            viewModel.bookingReservationDetailsModel?.data?.creator;
         final load = context.watch<BookingController>().isLoading;
         return load
             ? const ShimmerLoading()
@@ -199,29 +201,11 @@ class _BookingReservationsDetailsState
                             ),
                           ),
                           SizedBox(height: 12),
-                          ListView.builder(
-                            padding: EdgeInsets.zero,
-                            physics: const NeverScrollableScrollPhysics(),
-                            shrinkWrap: true,
-                            itemCount: passengers.length,
-                            itemBuilder: (context, index) {
-                              final passenger = passengers[index];
-                              return Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 16),
-                                child: Padding(
-                                  padding: const EdgeInsets.only(bottom: 8.0),
-                                  child: PassengersItemReservations(
-                                    reservationsId: '${widget.iD}',
-                                    passenger: passenger,
-                                    onDelete:
-                                        () => _showDeleteSheet(
-                                          context,
-                                          passengerId: passenger.id,
-                                        ),
-                                  ),
-                                ),
-                              );
-                            },
+                          ReservationCreator(creator: creator),
+                          const Gap(12),
+                          ReservationPassengers(
+                            passengers: passengers,
+                            id: widget.iD.toString(),
                           ),
                           SizedBox(height: 80),
                         ],
@@ -448,113 +432,5 @@ class _BookingReservationsDetailsState
       default:
         return status;
     }
-  }
-
-  void _showDeleteSheet(BuildContext context, {required passengerId}) {
-    showModalBottomSheet(
-      backgroundColor: const Color(0xffFCFCFC),
-      context: context,
-      builder: (BuildContext context) {
-        return SizedBox(
-          height: 250,
-          child: Column(
-            children: [
-              const SizedBox(height: 12),
-              Center(
-                child: Container(
-                  height: 4,
-                  width: 72,
-                  decoration: BoxDecoration(
-                    color: ColorResources.primaryColor2700,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16),
-                child: Row(
-                  children: [
-                    Container(),
-                    const Spacer(),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.of(context).pop();
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(width: 1.5),
-                        ),
-                        child: const Icon(Icons.close, color: Colors.black),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                context.strings.remove_passenger,
-                style: TextStyles().getSupTitleStyle(fontSize: 16),
-              ),
-              const SizedBox(height: 12),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Text(
-                  context.strings.remove_passenger_confirmation,
-                  style: TextStyles().getSupTitleStyle().copyWith(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w300,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Expanded(
-                      child: CustomButton(
-                        onTap: () {
-                          Navigator.pop(context);
-                        },
-                        title: context.strings.cancel,
-                        color: ColorResources.primaryColor2700,
-                      ),
-                    ),
-                    SizedBox(width: 12),
-                    Expanded(
-                      child: Consumer<PassengerController>(
-                        builder: (
-                          BuildContext context,
-                          PassengerController value,
-                          Widget? child,
-                        ) {
-                          return CustomButton(
-                            onTap: () {
-                              value.deletePassenger(
-                                context,
-                                id: passengerId,
-                                reservationsId: widget.iD,
-                              );
-                            },
-                            title: context.strings.yes_remove,
-                            textColor: const Color(0xffEF676B),
-                            color: Colors.white,
-                            loadColor: const Color(0xffEF676B),
-                            loading: value.removePassengersLoading,
-                          );
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
   }
 }

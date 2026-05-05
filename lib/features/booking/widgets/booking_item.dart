@@ -178,7 +178,7 @@ class _BookingItemState extends State<BookingItem> {
                                   ),
                                   child: Image.network(
                                     'https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png',
-                                    fit: BoxFit.fill,
+                                    fit: BoxFit.cover,
                                   ),
                                 ), // في حالة فشل التحميل
                           ),

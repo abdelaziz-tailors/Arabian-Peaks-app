@@ -129,10 +129,11 @@ class RecommendedBoatsItem extends StatelessWidget {
                         ),
                       ),
                     ),
-                errorWidget: (context, url, error) => Image.network(
-                  'https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png',
-                  fit: BoxFit.fill,
-                ),
+                errorWidget:
+                    (context, url, error) => Image.network(
+                      'https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png',
+                      fit: BoxFit.cover,
+                    ),
                 height: 150,
                 width: 120,
                 fit: BoxFit.cover,

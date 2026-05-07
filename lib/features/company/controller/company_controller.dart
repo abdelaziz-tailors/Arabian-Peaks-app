@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:arabian_peaks_app/core/di_container.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/di_container.dart';
 import 'package:arabian_peaks_app/features/company/domain/domain/company_repo_interface.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/app_constants.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
@@ -9,7 +9,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../core/data/models/api_response.dart';
-import '../../../core/helpers/api_checker.dart';
+import '../../../core/helpers/utils/api_checker.dart';
 import '../../../app/main.dart';
 import '../../../core/shared/component/dialog/congratulations_dialog.dart';
 import '../../../core/helpers/utils/toast_helper.dart';

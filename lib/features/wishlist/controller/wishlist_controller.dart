@@ -3,7 +3,7 @@ import 'package:arabian_peaks_app/core/shared/widgets/show_custom_snakbar_widget
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/data/models/api_response.dart';
-import '../../../core/helpers/api_checker.dart';
+import '../../../core/helpers/utils/api_checker.dart';
 import '../domain/domain/wishlist_repo_interface.dart';
 import '../domain/models/wishlist_model.dart';
 

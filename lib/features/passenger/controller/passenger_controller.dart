@@ -1,9 +1,9 @@
 import 'dart:io';
-import 'package:arabian_peaks_app/core/di_container.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/di_container.dart';
 import 'package:arabian_peaks_app/features/booking/controller/booking_controller.dart';
 import 'package:dio/dio.dart';
 import 'package:intl/intl.dart';
-import 'package:arabian_peaks_app/core/helpers/api_checker.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/api_checker.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -80,7 +80,7 @@ class PassengerController with ChangeNotifier {
     return responseModel;
   }
 
-  Future<void> addPassengers(BuildContext context) async {
+  Future<void> addPassengers(BuildContext context, int passengersCount) async {
     final dio = sl.get<Dio>();
 
     final reservationId = prefs?.getString('reservationId');
@@ -130,7 +130,9 @@ class PassengerController with ChangeNotifier {
         if (context.mounted) {
           Navigator.pushAndRemoveUntil(
             context,
-            MaterialPageRoute(builder: (_) => const PassengersDetails()),
+            MaterialPageRoute(builder: (_) => PassengersDetails(
+              passengersCount: passengersCount
+            )),
             (route) => false,
           );
         }

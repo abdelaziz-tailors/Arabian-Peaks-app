@@ -16,5 +16,6 @@ abstract class BookingRepositoryInterface implements RepositoryInterface {
   Future<ApiResponse> changeReservationStatus({
     required int id,
     required String status,
+    String? reason,
   });
 }

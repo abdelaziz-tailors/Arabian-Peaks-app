@@ -1,5 +1,8 @@
+import 'package:arabian_peaks_app/core/shared/component/button/custom_button.dart';
+import 'package:arabian_peaks_app/core/shared/component/inputs/custom_textfield_widget.dart';
 import 'package:arabian_peaks_app/features/booking/controller/booking_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
@@ -82,16 +85,83 @@ class _AllPageScreenState extends State<AllPageScreen> {
                                 status: "pending",
                               );
                             },
-                            rejectOnTap: () {
-                              Provider.of<BookingController>(
-                                context,
-                                listen: false,
-                              ).changeReservationStatus(
-                                context,
-                                id: products[index].id!,
-                                status: "cancelled",
-                              );
-                            },
+                            rejectOnTap:
+                                () => showDialog(
+                                  context: context,
+                                  builder: (_) {
+                                    final provider =
+                                        Provider.of<BookingController>(
+                                          context,
+                                          listen: false,
+                                        );
+
+                                    return Dialog(
+                                      backgroundColor: const Color(0xffFCFCFC),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                      child: Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 16,
+                                          vertical: 24,
+                                        ),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          spacing: 8,
+                                          children: [
+                                            Text(
+                                              context
+                                                  .strings
+                                                  .why_do_u_want_to_cancel_reservation,
+                                              textAlign: TextAlign.center,
+                                            ),
+                                            Form(
+                                              key: provider.formKey,
+                                              child: CustomTextFieldWidget(
+                                                controller:
+                                                    provider.reasonController,
+                                                hintText:
+                                                    context
+                                                        .strings
+                                                        .cancellation_reason,
+                                                maxLines: 3,
+                                                validator: (reason) {
+                                                  if (reason?.trim() == null ||
+                                                      (reason?.trim().isEmpty ??
+                                                          true)) {
+                                                    return context
+                                                        .strings
+                                                        .cancellation_reason_is_required;
+                                                  }
+                                                  return null;
+                                                },
+                                              ),
+                                            ),
+                                            const Gap(4),
+                                            CustomButton(
+                                              onTap:
+                                                  () => provider
+                                                      .validateToCancelReservation(
+                                                        context,
+                                                        products[index].id!,
+                                                      ),
+                                              title:
+                                                  context
+                                                      .strings
+                                                      .cancel_reservation,
+                                              color: Colors.red,
+                                            ),
+                                            CustomButton(
+                                              onTap:
+                                                  () => Navigator.pop(context),
+                                              title: context.strings.back,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
                             isLoading:
                                 Provider.of<BookingController>(
                                   context,
@@ -104,10 +174,12 @@ class _AllPageScreenState extends State<AllPageScreen> {
                             endDate: products[index].endTime ?? '',
                             location:
                                 '${products[index].locations?.title ?? ''} - ${products[index].boat?.port?.name ?? ''}',
-                            acceptedPassengersCount:
-                                int.parse(products[index].acceptedPassengersCount ?? '0'),
-                            rejectedPassengersCount:
-                                int.parse(products[index].rejectedPassengersCount ?? '0'),
+                            acceptedPassengersCount: int.parse(
+                              products[index].acceptedPassengersCount ?? '0',
+                            ),
+                            rejectedPassengersCount: int.parse(
+                              products[index].rejectedPassengersCount ?? '0',
+                            ),
                             passengers: int.parse(
                               products[index].passengersCount ?? '0',
                             ),
@@ -121,10 +193,12 @@ class _AllPageScreenState extends State<AllPageScreen> {
                             endDate: products[index].endTime ?? '',
                             location:
                                 '${products[index].locations?.title ?? ''} - ${products[index].boat?.port?.name ?? ''}',
-                            acceptedPassengersCount:
-                                int.parse(products[index].acceptedPassengersCount ?? '0'),
-                            rejectedPassengersCount:
-                                int.parse(products[index].rejectedPassengersCount ?? '0'),
+                            acceptedPassengersCount: int.parse(
+                              products[index].acceptedPassengersCount ?? '0',
+                            ),
+                            rejectedPassengersCount: int.parse(
+                              products[index].rejectedPassengersCount ?? '0',
+                            ),
                             passengers: int.parse(
                               products[index].passengersCount ?? '0',
                             ),

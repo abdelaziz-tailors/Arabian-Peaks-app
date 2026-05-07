@@ -292,5 +292,11 @@
   "confirm_password_not_matched": "Passwords Mismatch",
   "or_with_zero": "or with zero",
   "no_passengers": "No Passengers",
-  "reservation_creator": "Reservation Creator"
+  "reservation_creator": "Reservation Creator",
+  "why_do_u_want_to_cancel_reservation": "Why do you want to cancel reservation?",
+  "cancellation_reason": "Cancellation reason",
+  "cancel_reservation": "Cancel Reservation",
+  "back": "Back",
+  "cancellation_reason_is_required": "Cancellation reason is required",
+  "remaining": "Remaining"
 }

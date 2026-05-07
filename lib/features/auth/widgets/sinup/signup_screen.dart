@@ -3,8 +3,8 @@ import 'package:arabian_peaks_app/features/profile/controller/profile_controller
 import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/helpers/validator.dart';
-import '../../../../core/helpers/velidate_check.dart';
+import '../../../../core/helpers/utils/validator.dart';
+import '../../../../core/helpers/utils/velidate_check.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import '../../../../core/shared/component/appbars/custom_app_bar.dart';
 import '../../../../core/shared/component/button/custom_button.dart';

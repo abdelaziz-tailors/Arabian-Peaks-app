@@ -35,11 +35,14 @@ class CustomNetworkImage extends StatelessWidget {
               (_, _, _) =>
                   errorImage != null
                       ? ClipRRect(
-                    borderRadius: BorderRadius.circular(radius ?? 12),
-                    child: Image.network(
+                        borderRadius: BorderRadius.circular(
+                          radius is num ? radius.toDouble() : 12,
+                        ),
+                        child: Image.network(
                           errorImage!,
                           height: height ?? 102,
-                          width: width ?? 102, fit: fit ?? BoxFit.contain
+                          width: width ?? 102,
+                          fit: fit ?? BoxFit.contain,
                         ),
                       )
                       : const ClipOval(child: Icon(Icons.error)),
@@ -60,7 +63,9 @@ class CustomNetworkImage extends StatelessWidget {
                   borderRadius:
                       radius is BorderRadiusGeometry
                           ? radius
-                          : BorderRadius.circular(radius ?? 8),
+                          : BorderRadius.circular(
+                            radius is int ? radius.toDouble() : 8,
+                          ),
                   image: DecorationImage(
                     image: imageProvider,
                     fit: fit ?? BoxFit.fill,

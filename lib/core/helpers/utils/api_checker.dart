@@ -3,10 +3,10 @@ import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/features/auth/screens/login_screen.dart';
 import 'package:flutter/material.dart';
 
-import '../../core/data/models/api_response.dart';
-import '../../core/data/models/error_response.dart';
-import '../../app/main.dart';
-import '../../core/shared/widgets/show_custom_snakbar_widget.dart';
+import '../../data/models/api_response.dart';
+import '../../data/models/error_response.dart';
+import '../../../app/main.dart';
+import '../../shared/widgets/show_custom_snakbar_widget.dart';
 
 class ApiChecker {
   static void checkApi(ApiResponse apiResponse) {

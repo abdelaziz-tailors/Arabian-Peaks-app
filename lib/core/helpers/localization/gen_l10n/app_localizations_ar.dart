@@ -919,4 +919,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reservation_creator => 'منشئ الحجز';
+
+  @override
+  String get why_do_u_want_to_cancel_reservation => 'لماذا تريد أن تلغي الحجز؟';
+
+  @override
+  String get cancellation_reason => 'سبب الإلغاء';
+
+  @override
+  String get cancel_reservation => 'الغي الحجز';
+
+  @override
+  String get back => 'رجوع';
+
+  @override
+  String get cancellation_reason_is_required => 'سبب الإلغاء مطلوب';
+
+  @override
+  String get remaining => 'Remaining';
 }

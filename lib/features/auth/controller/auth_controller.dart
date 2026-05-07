@@ -3,7 +3,7 @@ import 'package:arabian_peaks_app/features/auth/domain/models/countries_model.da
 import 'package:arabian_peaks_app/features/auth/screens/login_screen.dart';
 import 'package:arabian_peaks_app/features/home/controller/home_controller.dart';
 import 'package:arabian_peaks_app/features/home/widgets/bottom_nav_bar.dart';
-import 'package:arabian_peaks_app/core/helpers/api_checker.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/api_checker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

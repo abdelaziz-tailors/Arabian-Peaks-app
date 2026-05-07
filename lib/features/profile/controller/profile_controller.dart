@@ -1,11 +1,11 @@
 import 'dart:developer';
 import 'dart:io';
-import 'package:arabian_peaks_app/core/di_container.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/di_container.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/preferences_helper.dart';
 import 'package:arabian_peaks_app/features/auth/widgets/forget_password/new_password_confirmed_successful.dart';
 import 'package:arabian_peaks_app/features/auth/widgets/otp_screen.dart';
 import 'package:arabian_peaks_app/features/profile/domain/domain/profile_repo_interface.dart';
-import 'package:arabian_peaks_app/core/helpers/api_checker.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/api_checker.dart';
 import 'package:arabian_peaks_app/app/main.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/app_constants.dart';
 import 'package:dio/dio.dart';

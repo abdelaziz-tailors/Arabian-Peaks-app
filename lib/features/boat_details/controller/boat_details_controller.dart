@@ -1,6 +1,6 @@
 import 'package:arabian_peaks_app/features/boat_details/domain/models/get_boat_details_model.dart';
 import 'package:flutter/material.dart';
-import '../../../core/helpers/api_checker.dart';
+import '../../../core/helpers/utils/api_checker.dart';
 import '../domain/domain/boat_details_repo_interface.dart';
 
 class BoatDetailsController with ChangeNotifier {

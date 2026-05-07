@@ -2,6 +2,7 @@ import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/custom_themes.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:arabian_peaks_app/app/main.dart';
+import 'package:arabian_peaks_app/core/helpers/utils/preferences_helper.dart';
 import 'package:arabian_peaks_app/core/shared/component/button/custom_button.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -611,7 +612,12 @@ class _CompanyBookingItemState extends State<CompanyBookingItem> {
                       child:
                           widget.isLoading
                               ? SizedBox()
-                              : (widget.status == 'waiting_head_approve')
+                              : ((widget.status == 'Waiting Head Approve' ||
+                                      widget.status ==
+                                          'في انتظار موافقة رئيس القسم') &&
+                                  (PreferencesHelper.getUserRole() == 'owner' ||
+                                      PreferencesHelper.getUserRole() ==
+                                          'head'))
                               ? Row(
                                 children: [
                                   Expanded(

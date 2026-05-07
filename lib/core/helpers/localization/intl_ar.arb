@@ -294,5 +294,11 @@
   "confirm_password_not_matched": "كلمتا السر غير متطابقتين",
   "or_with_zero": "أو بصفر",
   "no_passengers": "لا يوجد مسافرون",
-  "reservation_creator": "منشئ الحجز"
+  "reservation_creator": "منشئ الحجز",
+  "why_do_u_want_to_cancel_reservation": "لماذا تريد أن تلغي الحجز؟",
+  "cancellation_reason": "سبب الإلغاء",
+  "cancel_reservation": "الغي الحجز",
+  "back": "رجوع",
+  "cancellation_reason_is_required": "سبب الإلغاء مطلوب",
+  "remaining": "Remaining"
 }

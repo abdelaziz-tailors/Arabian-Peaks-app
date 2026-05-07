@@ -94,10 +94,7 @@ class _ReserveFormState extends State<ReserveForm> {
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           children: [
             const SizedBox(height: 12),
-            Text(
-              context.strings.hi,
-              style: TextStyles().getRegularStyle(),
-            ),
+            Text(context.strings.hi, style: TextStyles().getRegularStyle()),
             const SizedBox(height: 12),
             Text(
               context.strings.required_fields_fill,

@@ -921,4 +921,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reservation_creator => 'Reservation Creator';
+
+  @override
+  String get why_do_u_want_to_cancel_reservation =>
+      'Why do you want to cancel reservation?';
+
+  @override
+  String get cancellation_reason => 'Cancellation reason';
+
+  @override
+  String get cancel_reservation => 'Cancel Reservation';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get cancellation_reason_is_required =>
+      'Cancellation reason is required';
+
+  @override
+  String get remaining => 'Remaining';
 }

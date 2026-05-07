@@ -52,7 +52,7 @@ class _CompanyBookingScreenState extends State<CompanyBookingScreen> {
         child: Column(
           children: [
             Expanded(
-              child: _buildTabScreen(''), // استخدم دالة لإضافة RefreshIndicator
+              child: _buildTabScreen(''),
             ),
           ],
         ),
@@ -73,7 +73,7 @@ class _CompanyBookingScreenState extends State<CompanyBookingScreen> {
       child: AllPageScreen(
         status: status,
         isCompany: true,
-      ), // تأكد أن الشاشة تحتوي على ListView
+      ),
     );
   }
 }

@@ -48,7 +48,7 @@ class BookingRepository implements BookingRepositoryInterface {
   Future<ApiResponse> getCompanyReservationRepo() async {
     try {
       Response response = await dioClient!.get(
-        AppConstants.kCompanyReservations, // Pass status as query parameter
+        AppConstants.kReservations, // Pass status as query parameter
       );
       return ApiResponse.withSuccess(response);
     } catch (e) {
@@ -74,14 +74,15 @@ class BookingRepository implements BookingRepositoryInterface {
   @override
   Future<ApiResponse> changeReservationStatus({
     required int id,
-    required String status,
+    required String status, String? reason
   }) async {
     try {
       Response response = await dioClient!.put(
-        AppConstants.kCompanyReservations,
+        AppConstants.kUpdateReservationStatus,
         data: {
           "id": id,
           "status": status,
+          'cancel_reason': reason
         },
       );
       return ApiResponse.withSuccess(response);

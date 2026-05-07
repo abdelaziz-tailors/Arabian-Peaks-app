@@ -17,7 +17,7 @@ import "package:arabian_peaks_app/features/notification/controller/notification_
 import "package:arabian_peaks_app/features/passenger/controller/passenger_controller.dart";
 import "package:arabian_peaks_app/features/profile/controller/profile_controller.dart";
 import "package:arabian_peaks_app/features/reserve/controller/reserve_controller.dart";
-import "package:arabian_peaks_app/core/helpers/connectivity_service.dart";
+import "package:arabian_peaks_app/core/helpers/utils/connectivity_service.dart";
 import "package:arabian_peaks_app/core/shared/widgets/time_picker/date_time_provider.dart";
 import "package:firebase_core/firebase_core.dart";
 import "package:firebase_messaging/firebase_messaging.dart";
@@ -32,7 +32,7 @@ import "package:package_info_plus/package_info_plus.dart";
 import "package:permission_handler/permission_handler.dart";
 import "package:provider/provider.dart";
 import "package:shared_preferences/shared_preferences.dart";
-import "../core/di_container.dart" as di;
+import "../core/helpers/utils/di_container.dart" as di;
 import "../core/helpers/utils/preferences_helper.dart";
 import "../features/company/domain/models/region_model.dart";
 import "../features/search/controller/search_controller.dart";

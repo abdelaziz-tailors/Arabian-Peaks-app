@@ -124,12 +124,14 @@ class BookingController with ChangeNotifier {
     BuildContext context, {
     required int id,
     required String status,
+    String? reason,
   }) async {
     _reservationStatusIsLoading = true;
     notifyListeners();
     ApiResponse response = await repositoryInterface.changeReservationStatus(
       id: id,
       status: status,
+      reason: reason,
     );
     try {
       if (response.response != null && response.response?.statusCode == 200) {
@@ -155,5 +157,19 @@ class BookingController with ChangeNotifier {
     if (index == currentMainTab) return;
     currentMainTab = index;
     notifyListeners();
+  }
+
+  var formKey = GlobalKey<FormState>();
+  TextEditingController reasonController = TextEditingController();
+  validateToCancelReservation(BuildContext context, int id) {
+    if (formKey.currentState!.validate()) {
+      Navigator.pop(context);
+      changeReservationStatus(
+        context,
+        id: id,
+        status: 'cancelled',
+        reason: reasonController.text.trim(),
+      );
+    }
   }
 }

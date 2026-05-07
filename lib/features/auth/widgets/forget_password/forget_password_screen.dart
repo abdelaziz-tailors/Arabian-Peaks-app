@@ -3,7 +3,7 @@ import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/helpers/validator.dart';
+import '../../../../core/helpers/utils/validator.dart';
 import '../../../../core/shared/component/appbars/custom_app_bar.dart';
 import '../../../../core/shared/component/button/custom_button.dart';
 import '../../../../core/shared/component/custom_text.dart';

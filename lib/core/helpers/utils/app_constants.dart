@@ -1,15 +1,14 @@
-
-
 class AppConstants {
   static const String appName = "Arabian Peaks";
-  static const String baseUrl = "https://arabianbeaks.arabian11.thetailors.tech/api/";
+  static const String baseUrl =
+      "https://arabianbeaks.arabian11.thetailors.tech/api/";
   static const String userLoginToken = "token";
   static const String theme = 'theme';
   static const String countryCode = "country_code";
   static const String lang = 'lang';
   static const String dioLang = 'Accept-Language';
   static const String languageCode = 'language_code';
-// ----------------------------- Auth ---------------------------------------  //
+  // ----------------------------- Auth ---------------------------------------  //
   static const String tokenUri = "v1/update-fcm-token";
   static const String kLoginURL = "v1/login";
   static const String kRegisterURL = "v1/register";
@@ -23,7 +22,6 @@ class AppConstants {
   static const String kContactUsURL = "v1/contact-us";
   static const String kTerms = "v1/terms-conditions";
   static const String kChangePasswordURL = "v1/change-password";
-
 
   // ------------------- Notifications ----------------------- //
   static const String kNotificationURL = "v1/notifications";
@@ -43,8 +41,10 @@ class AppConstants {
   // ------------------- reservations ----------------------- //
 
   static const String kReservations = "v1/reservations";
+  static const String kUpdateReservationStatus =
+      "v1/company/reservations/update-status";
 
-  static const String kCompanyReservations = "v1/company/reservations";
+  // static const String kCompanyReservations = "v1/company/reservations";
 
   // ------------------- passengers ----------------------- //
 
@@ -65,5 +65,4 @@ class AppConstants {
   // ------------------------- Departments --------------------------- //
   static const String kAllDepartment = "v1/me/departments";
   static const String kDepartmentURL = "v1/departments";
-
 }

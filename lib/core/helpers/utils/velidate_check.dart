@@ -1,6 +1,6 @@
 import 'package:arabian_peaks_app/core/helpers/utils/extensions.dart';
 
-import '../../app/main.dart';
+import '../../../app/main.dart';
 
 class ValidateCheck {
   static String? validateEmail(String? value) {

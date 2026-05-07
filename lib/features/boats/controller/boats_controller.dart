@@ -1,7 +1,7 @@
 import 'package:arabian_peaks_app/features/boats/domain/domain/boats_repo_interface.dart';
 import 'package:flutter/material.dart';
 import '../../../core/data/models/api_response.dart';
-import '../../../core/helpers/api_checker.dart';
+import '../../../core/helpers/utils/api_checker.dart';
 import '../domain/models/all_boat_model.dart';
 import '../domain/models/best_boats_model.dart';
 import '../domain/models/recommended_boats.dart';

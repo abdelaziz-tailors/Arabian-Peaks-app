@@ -17,7 +17,7 @@ class BookingsAppBar extends StatelessWidget implements PreferredSizeWidget {
     return CustomAppBar(
       title:
           isCompany
-              ? context.strings.company_registration
+              ? context.strings.company_reservations
               : context.strings.booking,
     );
   }

@@ -3,7 +3,7 @@ import 'package:arabian_peaks_app/app/main.dart';
 import 'package:arabian_peaks_app/core/helpers/utils/toast_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../core/helpers/validator.dart';
+import '../../../core/helpers/utils/validator.dart';
 import '../../../core/shared/component/appbars/custom_app_bar.dart';
 import '../../../core/shared/component/button/custom_button.dart';
 import '../../../core/shared/component/custom_text.dart';
@@ -19,7 +19,12 @@ import '../controller/passenger_controller.dart';
 
 class AddPassengerScreen extends StatefulWidget {
   final bool? newPassenger;
-  const AddPassengerScreen({super.key, this.newPassenger});
+  final int passengersCount;
+  const AddPassengerScreen({
+    super.key,
+    this.newPassenger,
+    required this.passengersCount,
+  });
 
   @override
   State<AddPassengerScreen> createState() => _AddPassengerScreenState();
@@ -54,9 +59,7 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
         canPop: widget.newPassenger != null,
         onPopInvokedWithResult: (didPop, result) {
           if (!didPop) {
-            ToastHelper.showWarning(
-              context.strings.add_passenger_first,
-            );
+            ToastHelper.showWarning(context.strings.add_passenger_first);
           }
         },
         child: Scaffold(
@@ -124,10 +127,7 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 12),
-        Text(
-          context.strings.hi,
-          style: TextStyles().getRegularStyle(),
-        ),
+        Text(context.strings.hi, style: TextStyles().getRegularStyle()),
         const SizedBox(height: 12),
         Text(
           context.strings.required_fields_fill,
@@ -179,7 +179,7 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
         color: ColorResources.primaryColor2700,
         onTap: () {
           if (_formKey.currentState!.validate()) {
-            viewmodel.addPassengers(context);
+            viewmodel.addPassengers(context, widget.passengersCount);
           }
         },
       ),
@@ -192,9 +192,8 @@ class _AddPassengerScreenState extends State<AddPassengerScreen> {
           () => Get.navigator!.push(
             MaterialPageRoute(
               builder:
-                  (context) => IdCardWidget(
-                    appBarTitle: context.strings.add_passenger,
-                  ),
+                  (context) =>
+                      IdCardWidget(appBarTitle: context.strings.add_passenger),
             ),
           ),
       child: Container(

@@ -79,98 +79,98 @@ class _CustomUploadIdBackState extends State<CustomUploadIdBack> {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Center(
-          child: SizedBox(
-            height: 190,
-            width: 300,
-            child: Center(
-              child: DottedBorder(
-                dashPattern: const [10, 10],
-                color: ColorResources.primaryColor600.withValues(alpha: 0.5),
-                child: Container(
-                  height: 116,
-                  width: 232,
-                  decoration: BoxDecoration(
-                    color: ColorResources.primaryColor2700.withValues(
-                      alpha: 0.07,
+    return InkWell(
+      onTap: () {
+        showModalBottomSheet(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: const Color(0xffFCFCFC),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(50),
+            ),
+          ),
+          builder: (context) {
+            return DraggableScrollableSheet(
+              expand: false,
+              initialChildSize: 0.3, // نصف الشاشة
+              maxChildSize: 0.5, // أقصى ارتفاع للشاشة
+              minChildSize: 0.3, // أقل ارتفاع
+              builder:
+                  (_, controller) =>
+                  _buildFilterUI(controller, context),
+            );
+          },
+        );
+      },
+      child: Stack(
+        children: [
+          Center(
+            child: SizedBox(
+              height: 190,
+              width: 300,
+              child: Center(
+                child: DottedBorder(
+                  dashPattern: const [10, 10],
+                  color: ColorResources.primaryColor600.withValues(alpha: 0.5),
+                  child: Container(
+                    height: 116,
+                    width: 232,
+                    decoration: BoxDecoration(
+                      color: ColorResources.primaryColor2700.withValues(
+                        alpha: 0.07,
+                      ),
+                      borderRadius: BorderRadius.circular(8),
                     ),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Consumer<PassengerController>(
-                    builder: (context, passengerController, child) {
-                      String? imagePath = passengerController.idCardBack;
+                    child: Consumer<PassengerController>(
+                      builder: (context, passengerController, child) {
+                        String? imagePath = passengerController.idCardBack;
 
-                      if (imagePath != null && File(imagePath).existsSync()) {
-                        return Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8),
-                            image: DecorationImage(
-                              fit: BoxFit.cover,
-                              image: FileImage(
-                                File(imagePath),
-                              ), // تحميل الصورة المحلية
+                        if (imagePath != null && File(imagePath).existsSync()) {
+                          return Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              image: DecorationImage(
+                                fit: BoxFit.cover,
+                                image: FileImage(
+                                  File(imagePath),
+                                ), // تحميل الصورة المحلية
+                              ),
                             ),
-                          ),
-                        );
-                      } else if (_idBackNet != null && _idBackNet!.isNotEmpty) {
-                        return Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8),
-                            image: DecorationImage(
-                              fit: BoxFit.cover,
-                              image: CachedNetworkImageProvider(
-                                _idBackNet!,
-                              ), // تحميل الصورة من الإنترنت
+                          );
+                        } else if (_idBackNet != null && _idBackNet!.isNotEmpty) {
+                          return Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              image: DecorationImage(
+                                fit: BoxFit.cover,
+                                image: CachedNetworkImageProvider(
+                                  _idBackNet!,
+                                ), // تحميل الصورة من الإنترنت
+                              ),
                             ),
-                          ),
-                        );
-                      } else {
-                        return const SizedBox(); // لا يوجد صورة
-                      }
-                    },
+                          );
+                        } else {
+                          return const SizedBox(); // لا يوجد صورة
+                        }
+                      },
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
-        Positioned(
-          top: 140,
-          right: 110,
-          bottom: 20,
-          child: Container(
-            decoration: BoxDecoration(
-              color: ColorResources.white,
-              borderRadius: BorderRadius.all(Radius.circular(16)),
-            ),
-            width: 136,
-            height: 44,
-            child: GestureDetector(
-              onTap: () {
-                showModalBottomSheet(
-                  context: context,
-                  isScrollControlled: true,
-                  backgroundColor: const Color(0xffFCFCFC),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(50),
-                    ),
-                  ),
-                  builder: (context) {
-                    return DraggableScrollableSheet(
-                      expand: false,
-                      initialChildSize: 0.3, // نصف الشاشة
-                      maxChildSize: 0.5, // أقصى ارتفاع للشاشة
-                      minChildSize: 0.3, // أقل ارتفاع
-                      builder:
-                          (_, controller) =>
-                              _buildFilterUI(controller, context),
-                    );
-                  },
-                );
-              },
+          Positioned(
+            top: 140,
+            right: 110,
+            bottom: 20,
+            child: Container(
+              decoration: BoxDecoration(
+                color: ColorResources.white,
+                borderRadius: BorderRadius.all(Radius.circular(16)),
+              ),
+              width: 136,
+              height: 44,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 spacing: 10,
@@ -186,8 +186,8 @@ class _CustomUploadIdBackState extends State<CustomUploadIdBack> {
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

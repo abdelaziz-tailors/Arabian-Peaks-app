@@ -1855,6 +1855,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reservation Creator'**
   String get reservation_creator;
+
+  /// No description provided for @why_do_u_want_to_cancel_reservation.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do you want to cancel reservation?'**
+  String get why_do_u_want_to_cancel_reservation;
+
+  /// No description provided for @cancellation_reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation reason'**
+  String get cancellation_reason;
+
+  /// No description provided for @cancel_reservation.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Reservation'**
+  String get cancel_reservation;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @cancellation_reason_is_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation reason is required'**
+  String get cancellation_reason_is_required;
+
+  /// No description provided for @remaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get remaining;
 }
 
 class _AppLocalizationsDelegate

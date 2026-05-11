@@ -81,7 +81,6 @@ class _UpdatePassengerState extends State<UpdatePassenger> {
                   const SizedBox(height: 12,),
                   _buildDateField(context.strings.expire_date, viewmodel.nationalExpiryController,initialDate: DateTime.parse(widget.exDate)),
                   const SizedBox(height: 12,),
-
                   _buildIdCardSection(),
                   _buildSubmitButton(viewmodel),
 

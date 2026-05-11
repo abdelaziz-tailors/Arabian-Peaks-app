@@ -1,3 +1,4 @@
+import 'package:arabian_peaks_app/core/helpers/utils/preferences_helper.dart';
 import 'package:arabian_peaks_app/features/auth/controller/auth_controller.dart';
 import 'package:arabian_peaks_app/features/company/controller/company_controller.dart';
 import 'package:arabian_peaks_app/features/company/screens/company_screen.dart';
@@ -96,6 +97,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final company = Provider.of<CompanyController>(context);
+    final dep =
+        Provider.of<ProfileController>(
+          context,
+        ).myProfileModel?.data?.department?.name;
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -189,6 +194,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             )
                         : _buildCompany(
                           company.getMyProfileCompany?.data?.description ?? '',
+                          dep: dep,
                         )
                     : _buildTabs(),
               ],
@@ -583,7 +589,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _buildCompany(String bio) {
+  Widget _buildCompany(String bio, {String? dep}) {
     return Column(
       children: [
         Container(
@@ -615,18 +621,51 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         SizedBox(height: 16),
         // Departments
-        GestureDetector(
-          onTap: () {
-            Navigator.push(
-              context,
-              PageRouteBuilder(
-                pageBuilder: (context, animation, secondaryAnimation) {
-                  return DepartmentsScreen();
-                },
+        if (PreferencesHelper.getUserRole()?.toLowerCase() == 'owner')
+          GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                PageRouteBuilder(
+                  pageBuilder: (context, animation, secondaryAnimation) {
+                    return DepartmentsScreen();
+                  },
+                ),
+              );
+            },
+            child: Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.1),
+                    blurRadius: 15,
+                    spreadRadius: 0,
+                    offset: Offset(0, 4),
+                  ),
+                ],
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
               ),
-            );
-          },
-          child: Container(
+              padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+              child: Row(
+                children: [
+                  Text(
+                    context.strings.departments,
+                    style: TextStyles().getSupTitleStyle(fontSize: 16),
+                  ),
+                  const Spacer(),
+                  ArrowBackWidget(
+                    height: 24,
+                    width: 24,
+                    icon: 'assets/svg/arrow_right.svg',
+                  ),
+                ],
+              ),
+            ),
+          )
+        else if (PreferencesHelper.getUserRole()?.toLowerCase() == 'head')
+          Container(
             width: double.infinity,
             decoration: BoxDecoration(
               boxShadow: [
@@ -641,22 +680,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
               borderRadius: BorderRadius.circular(12),
             ),
             padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 4,
               children: [
                 Text(
                   context.strings.departments,
                   style: TextStyles().getSupTitleStyle(fontSize: 16),
                 ),
-                const Spacer(),
-                ArrowBackWidget(
-                  height: 24,
-                  width: 24,
-                  icon: 'assets/svg/arrow_right.svg',
+                Text(
+                  dep ?? '',
+                  style: TextStyles().getSupTitleStyle(fontSize: 12),
                 ),
               ],
             ),
           ),
-        ),
         // SizedBox(height: 16),
         //
         // // company reservations

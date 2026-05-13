@@ -664,7 +664,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
           )
-        else if (PreferencesHelper.getUserRole()?.toLowerCase() == 'head' || PreferencesHelper.getUserRole()?.toLowerCase() == 'head')
+        else if (PreferencesHelper.getUserRole()?.toLowerCase() == 'head' ||
+            PreferencesHelper.getUserRole()?.toLowerCase() == 'head')
           Container(
             width: double.infinity,
             decoration: BoxDecoration(
@@ -684,8 +685,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 4,
               children: [
-                Text(PreferencesHelper.getUserRole()?.toLowerCase() == 'owner'?
-                  context.strings.departments: context.strings.department,
+                Text(
+                  PreferencesHelper.getUserRole()?.toLowerCase() == 'owner'
+                      ? context.strings.departments
+                      : context.strings.department,
                   style: TextStyles().getSupTitleStyle(fontSize: 16),
                 ),
                 Text(

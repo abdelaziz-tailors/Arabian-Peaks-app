@@ -936,5 +936,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cancellation_reason_is_required => 'سبب الإلغاء مطلوب';
 
   @override
-  String get remaining => 'Remaining';
+  String get remaining => 'متبقي';
+
+  @override
+  String get department => 'القسم';
 }

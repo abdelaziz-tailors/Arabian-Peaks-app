@@ -298,5 +298,6 @@
   "cancel_reservation": "Cancel Reservation",
   "back": "Back",
   "cancellation_reason_is_required": "Cancellation reason is required",
-  "remaining": "Remaining"
+  "remaining": "Remaining",
+  "department": "Department"
 }

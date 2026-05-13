@@ -300,5 +300,6 @@
   "cancel_reservation": "الغي الحجز",
   "back": "رجوع",
   "cancellation_reason_is_required": "سبب الإلغاء مطلوب",
-  "remaining": "Remaining"
+  "remaining": "متبقي",
+  "department": "القسم"
 }

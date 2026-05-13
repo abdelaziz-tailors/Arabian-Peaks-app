@@ -26,7 +26,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final double? titleSize;
   final Color? bottomColor;
   final Widget? centerLogo;
-  final IconData? iconBack;
 
   const CustomAppBar({
     super.key,
@@ -47,7 +46,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.color,
     this.actions,
     this.onBackPress,
-    this.iconBack,
     this.titleSize,
     this.topColor,
     this.topColorIcon,

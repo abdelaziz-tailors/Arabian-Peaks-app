@@ -6,6 +6,7 @@ import 'package:arabian_peaks_app/features/passenger/controller/passenger_contro
 import 'package:arabian_peaks_app/core/helpers/utils/colors.dart';
 import 'package:arabian_peaks_app/features/passenger/widgets/custom_upload_id_back.dart';
 import 'package:arabian_peaks_app/features/passenger/widgets/custom_upload_id_front.dart';
+import 'package:arabian_peaks_app/features/view_image/presentation/screens/view_image_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide Get;
 import 'package:provider/provider.dart';
@@ -54,17 +55,36 @@ class IdCardWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 spacing: 8,
                 children: [
-                  CustomNetworkImage(
-                    url: idFrontNet ?? '',
-                    fit: BoxFit.cover,
-                    width: (context.width - 72) / 2,
-                    height: 80,
+                  InkWell(
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder:
+                                (_) => ViewImageScreen(image: idFrontNet ?? ''),
+                          ),
+                        ),
+                    child: CustomNetworkImage(
+                      url: idFrontNet ?? '',
+                      fit: BoxFit.cover,
+                      width: (context.width - 72) / 2,
+                      height: 80,
+                    ),
                   ),
-                  CustomNetworkImage(
-                    url: idBackNet ?? '',
-                    fit: BoxFit.cover,
-                    width: (context.width - 72) / 2,
-                    height: 80,
+                  InkWell(
+                    onTap:
+                        () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder:
+                            (_) => ViewImageScreen(image: idBackNet ?? ''),
+                      ),
+                    ),child: CustomNetworkImage(
+                      url: idBackNet ?? '',
+                      fit: BoxFit.cover,
+                      width: (context.width - 72) / 2,
+                      height: 80,
+                    ),
                   ),
                 ],
               ),

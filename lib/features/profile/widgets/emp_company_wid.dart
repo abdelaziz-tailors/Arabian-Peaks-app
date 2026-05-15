@@ -13,10 +13,12 @@ class EmpCompanyWid extends StatelessWidget {
       spacing: 12,
       children: [
         CustomNetworkImage(
-          url: company?.logo ?? '',
+          url:
+              company?.logo ??
+              'https://d2jhcfgvzjqsa8.cloudfront.net/storage/2022/04/download.png',
           width: double.infinity,
           height: 150,
-          fit: BoxFit.cover,
+          fit: BoxFit.cover, errorImage: 'https://d2jhcfgvzjqsa8.cloudfront.net/storage/2022/04/download.png'
         ),
         CompanyInfoTile(title: company?.name ?? '', value: 'Company Name'),
         CompanyInfoTile(

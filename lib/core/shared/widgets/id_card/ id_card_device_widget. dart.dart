@@ -65,7 +65,9 @@ class IdCardWidget extends StatelessWidget {
                           ),
                         ),
                     child: CustomNetworkImage(
-                      url: idFrontNet ?? '',
+                      url:
+                          idFrontNet ??
+                          'https://static.vecteezy.com/system/resources/thumbnails/054/466/097/small/employee-identification-card-design-with-and-text-placeholder-vector.jpg',
                       fit: BoxFit.cover,
                       width: (context.width - 72) / 2,
                       height: 80,
@@ -74,13 +76,16 @@ class IdCardWidget extends StatelessWidget {
                   InkWell(
                     onTap:
                         () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder:
-                            (_) => ViewImageScreen(image: idBackNet ?? ''),
-                      ),
-                    ),child: CustomNetworkImage(
-                      url: idBackNet ?? '',
+                          context,
+                          MaterialPageRoute(
+                            builder:
+                                (_) => ViewImageScreen(image: idBackNet ?? ''),
+                          ),
+                        ),
+                    child: CustomNetworkImage(
+                      url:
+                          idBackNet ??
+                          'https://static.vecteezy.com/system/resources/thumbnails/054/466/097/small/employee-identification-card-design-with-and-text-placeholder-vector.jpg',
                       fit: BoxFit.cover,
                       width: (context.width - 72) / 2,
                       height: 80,
